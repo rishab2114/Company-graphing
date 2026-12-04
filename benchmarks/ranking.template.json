@@ -1,0 +1,8 @@
+{
+  "_about": "Ranked output from an external baseline (e.g. an LLM research tool). knowledge_cutoff is the model's training cutoff: cases decided on or before it are treated as contaminated and excluded from this ranker's score.",
+  "name": "llm-deep-research",
+  "knowledge_cutoff": "YYYY-MM-DD",
+  "rankings": {
+    "example-company-2023-entry": ["industry_id_ranked_first", "industry_id_ranked_second"]
+  }
+}
