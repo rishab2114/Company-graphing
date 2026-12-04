@@ -88,7 +88,7 @@ so reviewers cannot tell arms apart by style.
 1. `benchmarks/exp1/PREREGISTRATION.md`: everything above, committed before the key
    hash and before any arm runs.
 2. `stratos/evidence.py`: `EvidenceAtom` with context keys (spec
-   `docs/specs/ontology-v0.1.md` §3), `check_context(atom, question) ->
+   `docs/specs/stratos-schema-v0.2.md` §3), `check_context(atom, question) ->
    match | wrong_context | unverified`, with the per-key results.
 3. `stratos/certificate.py`: one unit-economics calculation (annual cash flow and
    payback for a robot fleet under an ownership model and revenue split), an
@@ -128,6 +128,11 @@ Changed: `stratos/cli.py`, `DISCUSSION.md`.
 - By 2027-01-20: blinded scoring and adjudication.
 - By 2027-01-31: report and DISCUSSION.md entry.
 If fewer than 8 cases are scored by 2027-01-20, report the true n as a pilot.
+
+### Update 2026-12-05 (owner request: sector-agnostic, multi-sector)
+- Cases span 6 sectors and 12 markets; template Q5 (certified unit economics) added to Q1–Q4.
+- Built ahead of the hand-run pilot at the owner's request: `stats`, `evidence` (gate + guard), `certificate`, `exp1` scoring and CLI. The E2 pilot gate still controls any further product code (card renderer, graph changes).
+- Seed: 24 cases (4 pilot including 2 Fabrica-derived, 20 main). The plan's 12-case main set is now up to 20, which helps power; the person-hours estimate rises with it.
 
 ## Review record
 

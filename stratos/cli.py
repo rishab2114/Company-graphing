@@ -12,6 +12,9 @@ from .baselines import similarity_ranking
 from .discovery import MAX_DEPTH, SearchLimitError, discover, served_industries, threats
 from .graph import GraphError, KnowledgeGraph
 from .spillover import propagate
+from . import certificate as cert
+from . import evidence as ev
+from . import exp1
 
 DISCLAIMER = (
     "Scores rank hypotheses by how well the graph supports them. They use "
@@ -123,6 +126,70 @@ def _cmd_benchmark(args) -> int:
     return 0
 
 
+def _cmd_exp1_validate(args) -> int:
+    cases = exp1.load_cases(args.cases)
+    print(f"{len(cases)} case(s) valid")
+    return 0
+
+
+def _cmd_exp1_coverage(args) -> int:
+    cov = exp1.coverage(exp1.load_cases(args.cases), args.min_per_cell)
+    print(json.dumps(cov, indent=2))
+    return 0
+
+
+def _cmd_exp1_seal(args) -> int:
+    print(f"{exp1.seal_key(args.key)}  {args.key}")
+    return 0
+
+
+def _cmd_exp1_verify(args) -> int:
+    with open(args.sha_file, encoding="utf-8") as fh:
+        expected = fh.read()
+    if not exp1.verify_key(args.key, expected):
+        raise SystemExit("stratos: key does not match the sealed hash")
+    print("key matches the sealed hash")
+    return 0
+
+
+def _cmd_exp1_score(args) -> int:
+    with open(args.scores, encoding="utf-8") as fh:
+        data = json.load(fh)
+    sha = None
+    if args.key_sha:
+        with open(args.key_sha, encoding="utf-8") as fh:
+            sha = fh.read().strip().split()[0]
+    result = exp1.score(data, sha)
+    cov = exp1.coverage(exp1.load_cases(args.cases)) if args.cases else None
+    if args.report:
+        with open(args.report, "w", encoding="utf-8") as fh:
+            fh.write(exp1.report_markdown(result, cov))
+        print(f"wrote {args.report}: decision {result['decision']['result']}")
+    else:
+        print(json.dumps(result, indent=2))
+    return 0
+
+
+def _cmd_exp1_certify(args) -> int:
+    ledger = cert.load_ledger(args.ledger)
+    checks, atoms = [], []
+    if args.atoms:
+        bundle = ev.load_public_json(args.atoms)
+        atoms = bundle.get("atoms", [])
+        question = bundle.get("question", {"context": {}})
+        checks = [ev.verify_evidence_compatibility(a, question) for a in atoms]
+    print(json.dumps(cert.certify(ledger, checks, atoms), indent=2))
+    return 0
+
+
+def _cmd_exp1_gate(args) -> int:
+    bundle = ev.load_public_json(args.atoms)
+    question = bundle.get("question", {"context": {}})
+    out = [ev.verify_evidence_compatibility(a, question) for a in bundle.get("atoms", [])]
+    print(json.dumps(out, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="stratos", description="STRATOS opportunity discovery prototype")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -161,10 +228,40 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("-k", type=_positive, default=3)
     s.set_defaults(func=_cmd_benchmark)
 
+    e = sub.add_parser("exp1", help="Experiment 1: blinded error-catching benchmark")
+    esub = e.add_subparsers(dest="exp1_cmd", required=True)
+    s = esub.add_parser("validate", help="check every case file in a folder")
+    s.add_argument("cases")
+    s.set_defaults(func=_cmd_exp1_validate)
+    s = esub.add_parser("coverage", help="counts by sector, template, market, and gaps to fill")
+    s.add_argument("cases")
+    s.add_argument("--min-per-cell", type=_positive, default=1)
+    s.set_defaults(func=_cmd_exp1_coverage)
+    s = esub.add_parser("seal-key", help="print the SHA-256 of a key file (commit only the hash)")
+    s.add_argument("key")
+    s.set_defaults(func=_cmd_exp1_seal)
+    s = esub.add_parser("verify-key", help="check a key file against the committed hash")
+    s.add_argument("key")
+    s.add_argument("sha_file")
+    s.set_defaults(func=_cmd_exp1_verify)
+    s = esub.add_parser("score", help="score reviewer labels and apply the decision rule")
+    s.add_argument("scores")
+    s.add_argument("--key-sha", help="file holding the sealed key hash; must match scores.key_sha256")
+    s.add_argument("--cases", help="case folder, to add dataset coverage to the report")
+    s.add_argument("--report", help="write a Markdown report here")
+    s.set_defaults(func=_cmd_exp1_score)
+    s = esub.add_parser("certify", help="economic certificate from a ledger (two code paths)")
+    s.add_argument("ledger")
+    s.add_argument("--atoms", help="JSON with 'question' and 'atoms' to gate the inputs")
+    s.set_defaults(func=_cmd_exp1_certify)
+    s = esub.add_parser("gate", help="context-key compatibility check for evidence atoms")
+    s.add_argument("atoms")
+    s.set_defaults(func=_cmd_exp1_gate)
+
     args = p.parse_args(argv)
     try:
         return args.func(args)
-    except (GraphError, SearchLimitError, ValueError) as exc:
+    except (GraphError, SearchLimitError, ValueError, OSError) as exc:
         raise SystemExit(f"stratos: {exc}")
 
 

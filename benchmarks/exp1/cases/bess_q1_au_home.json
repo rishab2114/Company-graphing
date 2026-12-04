@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "bess_q1_au_home",
+  "sector": "battery_storage",
+  "template": "Q1",
+  "jurisdictions": [
+    "AU"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which Australian programmes support home battery purchases in 2026-27, who receives the support, and does any of it flow directly to battery makers?",
+  "set": "pilot",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

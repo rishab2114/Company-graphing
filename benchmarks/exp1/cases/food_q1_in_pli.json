@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "food_q1_in_pli",
+  "sector": "food_processing_automation",
+  "template": "Q1",
+  "jurisdictions": [
+    "IN"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which Indian food-processing incentive schemes can a foreign automation supplier benefit from directly, and which only through local manufacturers?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

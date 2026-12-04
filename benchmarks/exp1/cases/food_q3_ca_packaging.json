@@ -1,0 +1,17 @@
+{
+  "schema": "exp1-case/1",
+  "id": "food_q3_ca_packaging",
+  "sector": "food_processing_automation",
+  "template": "Q3",
+  "jurisdictions": [
+    "CA",
+    "US"
+  ],
+  "as_of": "2026-12-05",
+  "question": "If meat-processing automation accelerates in Canada and the US, which complementary and upstream segments benefit within two hops?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

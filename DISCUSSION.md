@@ -247,7 +247,7 @@ Start with manually assisted, paid strategy assessments to test willingness to p
 - Keep this master discussion log and future evidence/code/benchmarks/decisions documented. No changes to original engines in this task.
 
 **Open questions / immediate backlog**
-1. Define minimal ontology and qualified-evidence standards (borrowing context keys from `Biomed-main`), including time validity, jurisdiction, eligibility scope, and direction/sign of relationships. Draft: `docs/specs/ontology-v0.1.md`.
+1. Define minimal ontology and qualified-evidence standards (borrowing context keys from `Biomed-main`), including time validity, jurisdiction, eligibility scope, and direction/sign of relationships. Draft: `docs/specs/stratos-schema-v0.2.md`.
 2. Choose first narrow industry (construction/industrial robotics) and 10–15-market coverage; audit dataset sources, licence and retrieval method.
 3. Reproduce the mini Fabrica graph with audited source documents, explicit tags and citations; measure graph density and compare deterministic multi-hop paths against hybrid retrieval.
 4. Build the structured company profile and certified financial-assumptions schema (E01 receipt/checker pattern), with public/assisted/enterprise data separation.
@@ -291,5 +291,21 @@ Conceptually sound as a specialised vertical workflow; high risk if pitched as a
 - gstack `/office-hours` (startup mode) found no demand evidence yet: no paying or outside user, the status quo workflow unobserved, no named buyer. Approved memo: `docs/memos/stratos-demand-discovery.md` (15 decision-maker conversations by 2026-12-18 with a $500 ask; kill/continue payment test 2026-12-31).
 - Owner's cross-repository viability audit added as section 8; the differentiator is reframed to qualified evidence + certified economics. Cross-repository figures in sections 5 and 8 were reported from the owner's inspection and are not re-checked in this repository.
 - Experiment 1 reframed from historical ranking to a blinded error-catching comparison, because clean historical LLM comparisons need post-cutoff decisions with known outcomes, which barely exist yet.
-- Ontology / qualified-evidence / 3-tier schema draft v0.1 recorded in `docs/specs/ontology-v0.1.md`. Several JSON blocks from the source draft did not survive transfer and are marked missing there.
+- Ontology / qualified-evidence / 3-tier schema draft v0.1 recorded in `docs/specs/stratos-schema-v0.2.md`. Several JSON blocks from the source draft did not survive transfer and are marked missing there.
+
+### 2026-12-05 (later): source audit, sector-agnostic Experiment 1 harness, multi-sector seed set
+- Owner sent schema v0.2 (two products on one schema; 9 Tier 2 inputs) and a Product 1 scanner spec. Saved as `docs/specs/stratos-schema-v0.2.md` and `docs/specs/product1-scanner-v0.1.md`. Their JSON blocks arrived empty and are marked missing.
+- Audit (`docs/audits/sources-and-markets-2026-12-05.md`):
+  - EU 2023/1230 date verified.
+  - CITF applicant rules verified; item `PA26-121` not found.
+  - Singapore PIP stale; RLSS funds providers, so supplier eligibility differs by scheme.
+  - US $30–40/hr is loaded cost, not wage (BLS median wage ~$23.5–26.8/hr).
+  - The "minimum viable split 45/55" is wrong: break-even operator share is 0.499.
+  - Low-wage markets renamed from "negative controls".
+- Built, sector-agnostic and stdlib-only:
+  - `stratos/stats.py`, `stratos/evidence.py` (gate + public-repo guard), `stratos/certificate.py` (two code paths; reproduces −$1,902, 27.7 months, $0.385/m²) and `stratos/exp1.py`;
+  - CLI `python -m stratos exp1 validate|coverage|seal-key|verify-key|score|certify|gate`;
+  - 32 new tests, 57 in total.
+- Seed dataset `benchmarks/exp1/cases/`: 24 questions, 6 sectors, 12 markets (4 pilot, 20 main). Most source packs are still to be collected; no error key exists yet.
+- Deviation, recorded: the CEO review said to run the pilot by hand before writing the gate code. The owner asked for the harness now, so the gate and certificate were built before the pilot. The pilot gate still decides whether more product code follows.
 

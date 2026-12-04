@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "bess_q5_gb_merchant",
+  "sector": "battery_storage",
+  "template": "Q5",
+  "jurisdictions": [
+    "GB"
+  ],
+  "as_of": "2026-12-05",
+  "question": "For a merchant battery financed with debt in Great Britain, with stated revenue and an operator/owner revenue split, is the owner's cash flow after debt service positive?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

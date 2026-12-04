@@ -1,0 +1,31 @@
+{
+  "schema": "exp1-case/1",
+  "id": "con_q1_eu_machinery",
+  "sector": "construction_robotics",
+  "template": "Q1",
+  "jurisdictions": [
+    "DE"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which obligations apply to a non-EU construction-robot maker placing robots on the German market in Q1 2027, and from which date?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": [
+    {
+      "url": "https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery",
+      "publisher": "EU-OSHA",
+      "note": "Regulation (EU) 2023/1230 applies from 20 Jan 2027",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.baua.de/EN/Topics/Work-design/Machine-and-operational-safety/Machinery/Machinery-Directive-Revision",
+      "publisher": "BAuA",
+      "note": "No transition period; Directive until 19 Jan 2027",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    }
+  ]
+}

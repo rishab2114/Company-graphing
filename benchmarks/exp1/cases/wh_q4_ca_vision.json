@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "wh_q4_ca_vision",
+  "sector": "warehouse_automation",
+  "template": "Q4",
+  "jurisdictions": [
+    "CA"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which machine-vision or grasping capabilities from food processing transfer to parcel sorting in Canada, and which incumbents are entrenched there?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

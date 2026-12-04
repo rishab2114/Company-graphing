@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "agri_q1_jp_smart",
+  "sector": "agricultural_robotics",
+  "template": "Q1",
+  "jurisdictions": [
+    "JP"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which public programmes in Japan support farms adopting robotic harvesting or weeding, who is the eligible applicant, and what is not covered for foreign equipment suppliers?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

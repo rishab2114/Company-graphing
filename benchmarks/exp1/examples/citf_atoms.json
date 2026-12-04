@@ -1,0 +1,32 @@
+{
+  "public_repo_allowed": true,
+  "data_tier": "tier_1_public",
+  "question": {
+    "text": "Does CITF support count as direct revenue for a foreign OEM supplier?",
+    "context": {
+      "jurisdiction": "HK",
+      "entity_role": "foreign_oem_supplier",
+      "effective_window": "2026-12-05"
+    }
+  },
+  "atoms": [
+    {
+      "id": "citf_applicants",
+      "claim": "CITF technology-adoption applicants are local construction-levy-paying contractors and related local bodies",
+      "context": {
+        "jurisdiction": "HK",
+        "entity_role": [
+          "local_contractor_adopter",
+          "registered_subcontractor",
+          "local_association"
+        ],
+        "effective_window": [
+          "2018-01-01",
+          null
+        ],
+        "verification_tier": "verified_primary"
+      },
+      "receipt": "https://www.citf.cic.hk/Product_Photo/files/CITF%20PPT_Full_Eng_v7_website.pdf"
+    }
+  ]
+}
