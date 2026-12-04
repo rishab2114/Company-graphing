@@ -1,8 +1,9 @@
 # STRATOS: Strategic Opportunity & Expansion Intelligence
 
 Status: **design proposal plus an early prototype**. Nothing here is a
-validated result. This file saves the product direction we agreed in
-discussion, with review notes on where it needs correcting.
+validated result. The master record of the discussion is
+[`DISCUSSION.md`](../DISCUSSION.md). This file summarises the direction that
+the prototype implements, with review notes that add to that record.
 
 ## 1. The question STRATOS answers
 
@@ -94,7 +95,9 @@ and 20% more useful opportunities than the best baseline.
    Asking them to "predict" a 2019 market entry measures memory, not
    foresight. A clean comparison needs decisions made after each model's
    training cutoff, or prospective tests (record predictions now, score them
-   later). `stratos/benchmark.py` enforces this: any case decided on or
+   later). Point-in-time evidence (DISCUSSION.md) handles leakage through the
+   *data*. It does not handle leakage through the *model's memory*.
+   `stratos/benchmark.py` enforces this: any case decided on or
    before an external ranker's declared cutoff is reported as contaminated
    and left out of its score.
 2. **20 companies cannot show a 20% improvement.** With n = 20, the 95%
@@ -115,10 +118,7 @@ and 20% more useful opportunities than the best baseline.
    in our discussion ("AlphaSense raised $350M at a $7.5B valuation in June
    2026") was not verified here. Check it against a primary source before it
    goes into any customer-facing material.
-6. **Repository.** The proposal suggested a separate `stratos-intelligence`
-   repository. The prototype currently lives in `company-graphing`. Move it
-   if we want it kept apart from the research engines.
-7. **Pricing and timelines are hypotheses.** The subscription simulator
+6. **Pricing and timelines are hypotheses.** The subscription simulator
    excludes acquisition cost, payroll, data licences and model inference
    cost. The 6-month roadmap assumes engineering resources we have not
    committed.
