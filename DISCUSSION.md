@@ -242,3 +242,18 @@ Start with manually assisted, paid strategy assessments to test willingness to p
 7. Validate customer problem and willingness to pay via permissioned interviews; obtain actual outcomes only with consent.
 8. Establish security, legal review, grant/tax change tracking, data licensing and no-confidential-data policy.
 9. Create further docs/ code / tests only when scoped; maintain dated additions here and avoid unsupported claims. No production implementation, customer interviews, external contacts, or grants have been secured.
+
+## 8. Dated additions
+
+### 2026-12-04: STRATOS prototype (PR #1) and first review
+- Built a first prototype for backlog item 1 (typed, temporal, evidence-carrying ontology) plus a benchmark harness skeleton for item 5. Code in `stratos/`, Fabrica seed graph in `data/fabrica_seed.json` (31 edges, all unverified hypotheses, asserted 2026-12-04). This was built before the scope was formally agreed (see item 9); it stays a draft PR.
+- A gstack `/review` (six specialists, a red team and an adversarial pass; the Codex second-model review was unavailable) found five blocking defects. All five are fixed, each with a regression test:
+  1. Time slicing kept "verified" status after its verifying evidence was removed. That crashed the benchmark and leaked hindsight confidence into the past.
+  2. Undated hypotheses appeared at every past date. Edges and nodes now carry `asserted_on`, and undated hypotheses are excluded from historical cuts.
+  3. Scores counted paths that share edges as independent. They now use edge-disjoint paths only, and evidence-backed paths rank first.
+  4. LLM rankings were not cleaned: duplicates inflated precision. Rankings are now cleaned, empty scores are null, and comparisons are paired on the same cases.
+  5. Substitution threats ignored direction.
+- Still open (recorded in README "Known limitations"): unversioned node descriptions (hindsight in the text baseline); no refuting-evidence stance; no separate announcement/enactment/effective dates; spillover hides opposing paths; exhaustive path search won't scale; confidence weights are placeholders, contrary to "avoid arbitrary probabilities".
+- New point for section 5: training-data contamination. Point-in-time data does not stop an LLM baseline from *remembering* outcomes. LLM baselines are only clean on decisions after their knowledge cutoff (for web-browsing tools, after their run date), or in prospective tests.
+- No benchmark has been run; no result in this repository is evidence that the approach works.
+

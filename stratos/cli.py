@@ -5,17 +5,49 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date
 
 from . import benchmark as bm
 from .baselines import similarity_ranking
-from .discovery import discover, served_industries, threats
-from .graph import KnowledgeGraph
+from .discovery import MAX_DEPTH, SearchLimitError, discover, served_industries, threats
+from .graph import GraphError, KnowledgeGraph
 from .spillover import propagate
 
 DISCLAIMER = (
-    "Scores rank hypotheses by how well the graph supports them. They are not "
-    "probabilities of commercial success and have not been calibrated."
+    "Scores rank hypotheses by how well the graph supports them. They use "
+    "placeholder weights, are not probabilities of commercial success and "
+    "have not been calibrated."
 )
+
+
+def _load(args, *ids: str) -> KnowledgeGraph:
+    """Load the graph as of --as-of (default: today, so expired links drop
+    out) and check that the named ids exist."""
+    g = KnowledgeGraph.load(args.graph)
+    when = date.fromisoformat(args.as_of) if args.as_of else date.today()
+    cut = g.as_of(when)
+    for i in ids:
+        if i and i not in cut.nodes:
+            where = "in the graph" if i not in g.nodes else f"as of {when} (asserted later)"
+            raise SystemExit(f"stratos: node '{i}' is not known {where}")
+    if cut.dropped_undated and args.as_of:
+        print(f"note: {cut.dropped_undated} undated hypothesis edge(s) left out of the "
+              f"{when} cut", file=sys.stderr)
+    return cut
+
+
+def _depth(value: str) -> int:
+    n = int(value)
+    if not 1 <= n <= MAX_DEPTH:
+        raise argparse.ArgumentTypeError(f"depth must be between 1 and {MAX_DEPTH}")
+    return n
+
+
+def _positive(value: str) -> int:
+    n = int(value)
+    if n < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return n
 
 
 def _cmd_validate(args) -> int:
@@ -25,10 +57,7 @@ def _cmd_validate(args) -> int:
 
 
 def _cmd_discover(args) -> int:
-    g = KnowledgeGraph.load(args.graph)
-    if args.as_of:
-        from datetime import date
-        g = g.as_of(date.fromisoformat(args.as_of))
+    g = _load(args, args.company)
     opps = discover(g, args.company, max_depth=args.depth)[: args.top]
     threatening = {t.source for t in threats(g, args.company)}
     if args.json:
@@ -64,7 +93,7 @@ def _cmd_discover(args) -> int:
 
 
 def _cmd_threats(args) -> int:
-    g = KnowledgeGraph.load(args.graph)
+    g = _load(args, args.company)
     for t in threats(g, args.company):
         print(f"- {t.name} could substitute for {g.nodes[t.threatened].name} "
               f"[{t.edge.verification.value}] {t.edge.note}")
@@ -72,12 +101,13 @@ def _cmd_threats(args) -> int:
 
 
 def _cmd_spillover(args) -> int:
-    g = KnowledgeGraph.load(args.graph)
+    g = _load(args, args.event, args.company)
     relevant: set[str] = set()
     if args.company:
         relevant = {o.target for o in discover(g, args.company)} | served_industries(g, args.company)
     print(f"Spillover from: {g.nodes[args.event].name}")
-    print("Directions and orders of effect are hypotheses; magnitudes use uncalibrated defaults.\n")
+    print("Directions and orders of effect are hypotheses; magnitudes use uncalibrated defaults.")
+    print("Only the strongest path per node is shown: opposing effects may be hidden.\n")
     for eff in propagate(g, args.event, max_order=args.order):
         mark = "  <- relevant to company" if eff.node in relevant else ""
         print(f"order {eff.order}  {eff.direction:<4} {eff.impact:+.3f}  {eff.name}{mark}")
@@ -104,33 +134,38 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("discover", help="rank cross-industry opportunities for a company")
     s.add_argument("graph")
     s.add_argument("company")
-    s.add_argument("--depth", type=int, default=4)
-    s.add_argument("--top", type=int, default=15)
-    s.add_argument("--as-of", help="cut the graph at this date (YYYY-MM-DD)")
+    s.add_argument("--depth", type=_depth, default=4)
+    s.add_argument("--top", type=_positive, default=15)
+    s.add_argument("--as-of", help="cut the graph at this date (YYYY-MM-DD; default today)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(func=_cmd_discover)
 
     s = sub.add_parser("threats", help="substitutes that threaten the company")
     s.add_argument("graph")
     s.add_argument("company")
+    s.add_argument("--as-of", help="cut the graph at this date (YYYY-MM-DD; default today)")
     s.set_defaults(func=_cmd_threats)
 
     s = sub.add_parser("spillover", help="trace trickle-down effects of an event")
     s.add_argument("graph")
     s.add_argument("event")
     s.add_argument("--company")
-    s.add_argument("--order", type=int, default=3)
+    s.add_argument("--order", type=_positive, default=3)
+    s.add_argument("--as-of", help="cut the graph at this date (YYYY-MM-DD; default today)")
     s.set_defaults(func=_cmd_spillover)
 
     s = sub.add_parser("benchmark", help="historical benchmark against baselines")
     s.add_argument("graph")
     s.add_argument("cases")
     s.add_argument("--external", nargs="*", default=[], help="ranking files from LLM baselines")
-    s.add_argument("-k", type=int, default=3)
+    s.add_argument("-k", type=_positive, default=3)
     s.set_defaults(func=_cmd_benchmark)
 
     args = p.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (GraphError, SearchLimitError, ValueError) as exc:
+        raise SystemExit(f"stratos: {exc}")
 
 
 if __name__ == "__main__":

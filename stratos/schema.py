@@ -9,7 +9,11 @@ Design rules (from the STRATOS proposal):
     determination.
   * Every edge has dates, so the graph can be cut at any point in time.
     Historical (reverse) tests must not see information from after their
-    decision date.
+    decision date. ``asserted_on`` records when a relationship was first
+    claimed (by a source, an analyst or a model). A hypothesis without that
+    date cannot be placed in time and is left out of every historical cut.
+  * Trust weights below are ordinal placeholders, not probabilities. They
+    order evidence levels and have not been calibrated against outcomes.
 """
 
 from __future__ import annotations
@@ -45,23 +49,15 @@ class Relation(str, Enum):
     CANDIDATE_PARTNER = "candidate_partner"
 
     # Economic relations between industries (the "industrial ecosystem").
+    # SUBSTITUTES is directional for threats: "A substitutes B" means A can
+    # replace B, so A threatens B. For spillover, competition is treated as
+    # two-way: if either side gains share, the other loses.
     SUBSTITUTES = "substitutes"        # A can replace B
     COMPLEMENTS = "complements"        # A raises the value of B
     SUPPLIES = "supplies"              # A is upstream of B
     ADJACENT_TO = "adjacent_to"        # capability transferable between A and B
     INDUCES = "induces"                # adoption of A creates demand for B
     TRIGGERS = "triggers"              # event -> first-order effect
-
-
-# Relations that describe how value moves between industries. They are used to
-# label opportunities (horizontal or vertical expansion) and threats.
-ECONOMIC_RELATIONS = {
-    Relation.SUBSTITUTES,
-    Relation.COMPLEMENTS,
-    Relation.SUPPLIES,
-    Relation.ADJACENT_TO,
-    Relation.INDUCES,
-}
 
 
 class Verification(str, Enum):
@@ -82,6 +78,10 @@ _VERIFICATION_WEIGHT = {
     Verification.SOURCE_BACKED: 0.7,
     Verification.VERIFIED: 1.0,
 }
+# A source-backed edge gains a little for each extra distinct source, but
+# never reaches the weight of a verified one.
+_EXTRA_SOURCE_BONUS = 0.05
+_SOURCE_BACKED_CAP = 0.85
 
 
 class EvidenceKind(str, Enum):
@@ -117,6 +117,9 @@ class Node:
     name: str
     description: str = ""
     attributes: dict = field(default_factory=dict)
+    # When this entity (and its description) entered the graph. Descriptions
+    # are not versioned; see KnowledgeGraph.as_of.
+    asserted_on: date | None = None
 
 
 @dataclass
@@ -134,6 +137,8 @@ class Edge:
     # used only by the spillover engine and is an assumption until calibrated.
     transmission: float | None = None
     note: str = ""
+    asserted_on: date | None = None   # when the relationship was first claimed
+    verified_on: date | None = None   # when a human verified it, if VERIFIED
 
     def validate(self) -> list[str]:
         """Return the rule violations for this edge (empty if consistent)."""
@@ -155,7 +160,11 @@ class Edge:
             )
         if self.valid_from and self.valid_to and self.valid_from > self.valid_to:
             problems.append(f"{self.key}: valid_from is after valid_to")
-        if self.transmission is not None and not 0.0 <= self.transmission <= 1.0:
+        if self.transmission is not None and (
+            isinstance(self.transmission, bool)
+            or not isinstance(self.transmission, (int, float))
+            or not 0.0 <= self.transmission <= 1.0
+        ):
             problems.append(f"{self.key}: transmission must be between 0 and 1")
         return problems
 
@@ -170,27 +179,52 @@ class Edge:
         level of a verified one.
         """
         base = self.verification.weight
-        if self.verification == Verification.SOURCE_BACKED and len(self.evidence) > 1:
-            base = min(0.85, base + 0.05 * (len(self.evidence) - 1))
+        sources = len({e.source for e in self.evidence})
+        if self.verification == Verification.SOURCE_BACKED and sources > 1:
+            base = min(_SOURCE_BACKED_CAP, base + _EXTRA_SOURCE_BONUS * (sources - 1))
         return base
+
+    def known_since(self) -> date | None:
+        """Earliest date this relationship can be shown to have been claimed."""
+        dates = [self.asserted_on] if self.asserted_on else []
+        dates += [e.published or e.retrieved for e in self.evidence]
+        return min(dates) if dates else None
 
     def as_of(self, when: date) -> "Edge | None":
         """This edge as it could have been known on ``when``, or None.
 
-        An edge in force only later (or already expired) is dropped. Evidence
-        published later is removed, and verification is downgraded to match
-        the evidence that remains.
+        Dropped if: not yet in force or already expired; claimed after
+        ``when``; undated (no ``asserted_on`` and no evidence), because it
+        cannot be placed in time; or every source is from after ``when``.
+
+        Verification is then recomputed from what remains: VERIFIED survives
+        only if it was verified on or before ``when`` (or no verification
+        date is recorded), no supporting evidence was removed, and the edge
+        still passes ``validate``. Otherwise it falls to SOURCE_BACKED.
         """
         if self.valid_from and self.valid_from > when:
             return None
         if self.valid_to and self.valid_to < when:
             return None
-        visible = [e for e in self.evidence if e.available_on(when)]
-        verification = self.verification
-        if self.evidence and not visible:
-            # Every source for this edge is from the future: it was unknown.
+        if self.asserted_on and self.asserted_on > when:
             return None
-        if not visible:
-            verification = Verification.HYPOTHESIS
-        clone = Edge(**{**self.__dict__, "evidence": visible, "verification": verification})
+        if self.asserted_on is None and not self.evidence:
+            return None
+        visible = [e for e in self.evidence if e.available_on(when)]
+        if self.evidence and not visible:
+            return None
+        verification = self.verification
+        if verification == Verification.VERIFIED and (
+            len(visible) < len(self.evidence)
+            or (self.verified_on is not None and self.verified_on > when)
+        ):
+            verification = Verification.SOURCE_BACKED
+        clone = Edge(**{
+            **self.__dict__,
+            "evidence": visible,
+            "verification": verification,
+            "conditions": list(self.conditions),
+        })
+        if clone.validate():
+            clone.verification = Verification.SOURCE_BACKED if visible else Verification.HYPOTHESIS
         return clone

@@ -8,11 +8,14 @@ capability transfer). Each one keeps the paths that produced it, the policies
 and organisations that could help it, and every link that is still only a
 hypothesis.
 
-Scoring is deliberately simple and transparent: the confidence of a path is
-the product of the confidences of its edges, and several independent paths
-to the same target are combined with a noisy-OR. This is a ranking heuristic,
-not a probability of commercial success. It has not been calibrated on
-outcomes.
+Scoring is deliberately simple and transparent. The confidence of a path is
+the product of the confidences of its edges. Paths to the same target are
+combined with a noisy-OR over *edge-disjoint* paths only (chosen greedily,
+best first): paths that share an edge are not independent, so counting them
+again would reward densely drawn parts of the graph instead of evidence.
+Paths with fewer hypothesis edges always rank first. This is a ranking
+heuristic built on placeholder weights, not a probability of commercial
+success. It has not been calibrated on outcomes.
 """
 
 from __future__ import annotations
@@ -79,7 +82,8 @@ class Opportunity:
 
     @property
     def actionable(self) -> bool:
-        """True if the best path rests on no hypothesis edges."""
+        """True if some path rests on no hypothesis edges (paths are sorted
+        so that such a path comes first)."""
         return not self.paths[0].hypotheses()
 
 
@@ -125,17 +129,34 @@ def _neighbours(graph: KnowledgeGraph, node_id: str):
             yield Step(e, False)
 
 
-def enumerate_paths(graph: KnowledgeGraph, start: str, max_depth: int = 4) -> list[Path]:
+MAX_DEPTH = 6
+MAX_PATHS = 200_000
+
+
+class SearchLimitError(RuntimeError):
+    pass
+
+
+def enumerate_paths(
+    graph: KnowledgeGraph, start: str, max_depth: int = 4, max_paths: int = MAX_PATHS
+) -> list[Path]:
     """All simple paths from ``start`` up to ``max_depth`` hops.
 
     Paths do not pass through other companies or events: those are separate
     actors, not routes for the company's own capabilities.
     """
+    if not 1 <= max_depth <= MAX_DEPTH:
+        raise ValueError(f"max_depth must be between 1 and {MAX_DEPTH}")
     out: list[Path] = []
 
     def walk(node: str, steps: list[Step], seen: set[str]) -> None:
         if steps:
             out.append(Path(start, list(steps)))
+            if len(out) > max_paths:
+                raise SearchLimitError(
+                    f"more than {max_paths} paths from {start}; lower max_depth "
+                    "or narrow the graph (exhaustive search does not scale)"
+                )
         if len(steps) == max_depth:
             return
         for step in _neighbours(graph, node):
@@ -172,7 +193,6 @@ def discover(
     graph: KnowledgeGraph,
     company: str,
     max_depth: int = 4,
-    min_score: float = 0.0,
 ) -> list[Opportunity]:
     """Rank the industries the company does not serve yet."""
     if company not in graph.nodes:
@@ -190,13 +210,8 @@ def discover(
 
     results: list[Opportunity] = []
     for target, paths in by_target.items():
-        paths.sort(key=lambda p: (-p.confidence(), len(p.steps)))
-        miss = 1.0
-        for p in paths:
-            miss *= 1.0 - p.confidence()
-        score = 1.0 - miss
-        if score < min_score:
-            continue
+        paths.sort(key=lambda p: (len(p.hypotheses()), -p.confidence(), len(p.steps)))
+        score = _disjoint_noisy_or(paths)
         gaps: dict[str, Edge] = {}
         for e in paths[0].hypotheses():
             gaps[e.key] = e
@@ -213,6 +228,19 @@ def discover(
         )
     results.sort(key=lambda o: (-o.actionable, -o.score, o.name))
     return results
+
+
+def _disjoint_noisy_or(paths: list[Path]) -> float:
+    """Noisy-OR over a greedy set of edge-disjoint paths, best first."""
+    used: set[int] = set()
+    miss = 1.0
+    for p in sorted(paths, key=lambda p: -p.confidence()):
+        ids = {id(s.edge) for s in p.steps}
+        if ids & used:
+            continue
+        used |= ids
+        miss *= 1.0 - p.confidence()
+    return 1.0 - miss
 
 
 def _enablers(graph: KnowledgeGraph, company: str, industry: str) -> list[Edge]:
@@ -234,18 +262,22 @@ def _enablers(graph: KnowledgeGraph, company: str, industry: str) -> list[Edge]:
 
 
 def threats(graph: KnowledgeGraph, company: str) -> list[Threat]:
-    """Substitutes for what the company makes, or for the industries it sells to."""
+    """Things that can replace what the company makes or the industries it
+    sells to. Direction matters: only "X substitutes <exposed>" is a threat.
+    If the company's own product substitutes something, that is the
+    company's opportunity, not a threat to it."""
     exposed = served_industries(graph, company) | {
         e.target for e in graph.out_edges(company) if e.relation == Relation.MAKES
     }
     found = []
+    seen: set[tuple[str, str]] = set()
     for node in exposed:
-        for e in graph.in_edges(node) + graph.out_edges(node):
-            if e.relation != Relation.SUBSTITUTES:
+        for e in graph.in_edges(node):
+            if e.relation != Relation.SUBSTITUTES or e.source in exposed:
                 continue
-            other = e.source if e.target == node else e.target
-            if other in exposed:
+            if (e.source, node) in seen:
                 continue
-            found.append(Threat(other, graph.nodes[other].name, node, e))
+            seen.add((e.source, node))
+            found.append(Threat(e.source, graph.nodes[e.source].name, node, e))
     found.sort(key=lambda t: -t.edge.confidence())
     return found

@@ -6,7 +6,7 @@ import json
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from typing import Iterable, Iterator
+from typing import Iterator
 
 from .schema import Edge, Evidence, EvidenceKind, Node, NodeType, Relation, Verification
 
@@ -20,6 +20,9 @@ class KnowledgeGraph:
         self.nodes: dict[str, Node] = {}
         self._out: dict[str, list[Edge]] = defaultdict(list)
         self._in: dict[str, list[Edge]] = defaultdict(list)
+        self._keys: set[str] = set()
+        # Set by as_of(): undated hypotheses left out of the cut.
+        self.dropped_undated = 0
 
     # -- building ---------------------------------------------------------
     def add_node(self, node: Node) -> None:
@@ -34,6 +37,11 @@ class KnowledgeGraph:
         problems = edge.validate()
         if problems:
             raise GraphError("; ".join(problems))
+        if edge.key in self._keys:
+            raise GraphError(
+                f"duplicate edge {edge.key}: merge its evidence into one edge instead"
+            )
+        self._keys.add(edge.key)
         self._out[edge.source].append(edge)
         self._in[edge.target].append(edge)
 
@@ -52,15 +60,28 @@ class KnowledgeGraph:
         return [n for n in self.nodes.values() if n.type == node_type]
 
     def as_of(self, when: date) -> "KnowledgeGraph":
-        """The graph as it could have been known on ``when``."""
+        """The graph as it could have been known on ``when``.
+
+        Nodes asserted after ``when`` are removed with their edges. Undated
+        nodes are kept, but their descriptions are today's text: a known
+        source of hindsight for text-based rankers (see benchmark notes).
+        """
         g = KnowledgeGraph()
         for node in self.nodes.values():
-            g.add_node(node)
+            if node.asserted_on is None or node.asserted_on <= when:
+                g.add_node(node)
         for edge in self.edges():
+            if edge.source not in g.nodes or edge.target not in g.nodes:
+                continue
             cut = edge.as_of(when)
             if cut is not None:
                 g.add_edge(cut)
+            elif edge.asserted_on is None and not edge.evidence:
+                g.dropped_undated += 1
         return g
+
+    def undated_nodes(self) -> int:
+        return sum(1 for n in self.nodes.values() if n.asserted_on is None)
 
     def stats(self) -> dict:
         by_status: dict[str, int] = defaultdict(int)
@@ -84,6 +105,7 @@ class KnowledgeGraph:
                     name=raw.get("name", raw["id"]),
                     description=raw.get("description", ""),
                     attributes=raw.get("attributes", {}),
+                    asserted_on=_date(raw.get("asserted_on")),
                 )
             )
         for raw in data.get("edges", []):
@@ -101,6 +123,12 @@ def _date(value: str | None) -> date | None:
 
 
 def _edge_from_dict(raw: dict) -> Edge:
+    for key in ("source", "target", "relation"):
+        if key not in raw:
+            raise GraphError(f"edge is missing '{key}': {raw}")
+    conditions = raw.get("conditions", [])
+    if not isinstance(conditions, list):
+        raise GraphError(f"edge {raw['source']}->{raw['target']}: conditions must be a list")
     evidence = [
         Evidence(
             source=e["source"],
@@ -120,18 +148,9 @@ def _edge_from_dict(raw: dict) -> Edge:
         jurisdiction=raw.get("jurisdiction"),
         valid_from=_date(raw.get("valid_from")),
         valid_to=_date(raw.get("valid_to")),
-        conditions=list(raw.get("conditions", [])),
+        conditions=list(conditions),
         transmission=raw.get("transmission"),
         note=raw.get("note", ""),
+        asserted_on=_date(raw.get("asserted_on")),
+        verified_on=_date(raw.get("verified_on")),
     )
-
-
-def merge(graphs: Iterable[KnowledgeGraph]) -> KnowledgeGraph:
-    out = KnowledgeGraph()
-    for g in graphs:
-        for node in g.nodes.values():
-            if node.id not in out.nodes:
-                out.add_node(node)
-        for edge in g.edges():
-            out.add_edge(edge)
-    return out

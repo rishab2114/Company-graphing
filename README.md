@@ -30,25 +30,49 @@ No third-party dependencies. Python 3.10+.
 * Eligibility for a programme (`eligible_for`) can only be `verified` by a
   company-specific eligibility determination. A policy announcement is not
   enough.
-* `graph.as_of(date)` removes edges and evidence that were not public on that
-  date. Historical tests run on that cut.
-* Paths that rest on hypotheses are always ranked below evidence-backed
-  paths, and each opportunity lists its unverified links (`evidence_gaps`).
+* `graph.as_of(date)` removes edges, nodes and evidence that were not known on
+  that date. Each edge and node carries `asserted_on` (when it was first
+  claimed). Undated hypotheses can't be placed in time, so they are left out
+  of every cut. A "verified" edge stays verified only if its verification
+  (`verified_on`) and all its evidence predate the cut. Every CLI command
+  works on a cut (default: today, so expired links drop out).
+* Duplicate edges are rejected: merge their evidence into one edge.
+* Paths with fewer hypothesis edges always rank first, and each opportunity
+  lists its unverified links (`evidence_gaps`).
+* Threats follow direction: only "X substitutes <what the company sells>" is
+  a threat. The company's own product substituting something is not.
 * External LLM rankings declare a knowledge cutoff. Cases decided on or
-  before it are reported as contaminated and left out of their score.
+  before it are reported as contaminated and left out of their score. Their
+  rankings are cleaned (duplicates and non-candidates dropped and counted),
+  and the internal rankers are re-scored on the same clean cases, so the
+  comparison is paired. Empty scores are `null`, not zero.
 
 ## How scoring works (and its limits)
 
 * Edge confidence comes from its verification status (hypothesis 0.3,
   source-backed 0.7 rising slightly with extra sources up to 0.85,
   verified 1.0).
-* Path confidence is the product of its edge confidences. Several paths to
-  one target are combined with a noisy-OR.
-* Known bias: noisy-OR rewards densely connected nodes. A heavily annotated
-  part of the graph can outrank a better-supported but sparse one. The
-  benchmark should tell us whether this matters.
+* Path confidence is the product of its edge confidences. Paths to one
+  target are combined with a noisy-OR over edge-disjoint paths only, so
+  routes that share a link are not counted twice.
+* These weights are ordinal placeholders. DISCUSSION.md asks us to avoid
+  arbitrary probabilities: replace or calibrate them before quoting a score.
+* Path search is exhaustive (capped at depth 6 and 200,000 paths). It will
+  not scale to a global graph; a best-first top-k search is needed first.
 * Spillover transmissions are placeholder defaults until they are calibrated,
-  for example from input-output tables at sector level.
+  for example from input-output tables at sector level. Spillover keeps only
+  the strongest path per node, so opposing effects can be hidden.
+
+## Known limitations (open)
+
+* Node descriptions are not versioned: the text-similarity baseline sees
+  today's descriptions in historical tests.
+* Evidence has no "refutes" stance, and dates don't separate announcement,
+  enactment and effective date (both required by DISCUSSION.md).
+* Upstream/downstream labels don't yet tell a customer's other suppliers
+  (peers) apart from the company's own suppliers.
+* Web-browsing LLM baselines know facts up to their run date: set their
+  `knowledge_cutoff` to that date.
 
 Scores rank hypotheses. They are **not** probabilities of commercial success.
 
