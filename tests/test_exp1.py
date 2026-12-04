@@ -61,36 +61,56 @@ def _bundle():
     return json.loads(ATOMS.read_text())
 
 
+CTX = {"jurisdiction": "US-TX", "as_of_date": "2026-12-05", "sector_scope": "utility_scale_bess",
+       "entity_role": "project_developer", "metric_type": "itc_pct", "unit_basis": "pct_qualifying_capex",
+       "currency_fx_basis": "USD_2026Q4", "verification_tier": "verified_primary"}
+
+
+def _ev(**over):
+    ctx = dict(CTX)
+    extra = {k: over.pop(k) for k in ("effective_from", "effective_to") if k in over}
+    ctx.update(over)
+    return {"atom_id": "atom:x", "context": ctx, **extra}
+
+
 def test_citf_role_mismatch_is_wrong_context():
     b = _bundle()
-    r = ev.verify_evidence_compatibility(b["atoms"][0], b["question"])
+    r = ev.verify_evidence_compatibility(b["question"], b["atoms"][0])
     assert r["decision"] == "wrong_context" and r["fields"] == ["entity_role"]
+    assert r["atom"] == "atom:citf_applicant_types"
 
 
-def test_matching_role_is_compatible_and_missing_key_unverified():
+def test_role_list_matches_any_of():
     b = _bundle()
-    q = {"context": {"jurisdiction": "HK", "entity_role": "local_contractor_adopter",
-                     "effective_window": "2026-12-05"}}
-    assert ev.verify_evidence_compatibility(b["atoms"][0], q)["decision"] == "compatible"
-    q["context"]["unit_basis"] = "annual_accepted_m2"
-    r = ev.verify_evidence_compatibility(b["atoms"][0], q)
-    assert r["decision"] == "unverified" and r["fields"] == ["unit_basis"]
+    q = json.loads(json.dumps(b["question"]))
+    q["context"]["entity_role"] = "local_contractor_adopter"
+    assert ev.verify_evidence_compatibility(q, b["atoms"][0])["decision"] == "compatible"
 
 
-def test_effective_window_and_tier():
-    atom = {"id": "eu", "context": {"effective_window": ["2027-01-20", None],
-                                    "verification_tier": "secondary"}}
-    before = {"context": {"effective_window": "2027-01-19"}}
-    after = {"context": {"effective_window": "2027-01-20"}}
-    assert ev.verify_evidence_compatibility(atom, before)["decision"] == "wrong_context"
-    assert ev.verify_evidence_compatibility(atom, after)["decision"] == "compatible"
-    need_primary = {"context": {"verification_tier": "verified_primary"}}
-    assert ev.verify_evidence_compatibility(atom, need_primary)["fields"] == ["verification_tier"]
+@pytest.mark.parametrize("evidence,decision,fields", [
+    (_ev(), "compatible", []),
+    (_ev(entity_role="equipment_manufacturer"), "wrong_context", ["entity_role"]),
+    (_ev(unit_basis=None), "incomplete_context", ["unit_basis"]),
+    (_ev(verification_tier="guess"), "invalid_verification_tier", ["verification_tier"]),
+    (_ev(as_of_date="2026-12-06"), "future_leakage", ["as_of_date"]),
+    (_ev(effective_from="2027-01-20"), "not_yet_effective", ["effective_from"]),
+    (_ev(effective_to="2025-12-31"), "expired_evidence", ["effective_to"]),
+    (_ev(verification_tier="secondary_screening"), "unverified_source_tier", ["verification_tier"]),
+])
+def test_gate_contract_order(evidence, decision, fields):
+    r = ev.verify_evidence_compatibility({"context": CTX}, evidence)
+    assert (r["decision"], r["fields"]) == (decision, fields)
 
 
-def test_unknown_question_key_rejected():
-    with pytest.raises(ValueError):
-        ev.verify_evidence_compatibility({"context": {}}, {"context": {"colour": "red"}})
+def test_effective_boundaries_inclusive():
+    assert ev.verify_evidence_compatibility(
+        {"context": CTX}, _ev(effective_from="2026-12-05", effective_to="2026-12-05"))["decision"] == "compatible"
+
+
+def test_mismatch_reported_before_missing_keys():
+    claim = {"context": {"entity_role": "a"}}
+    r = ev.verify_evidence_compatibility(claim, {"context": {"entity_role": "b"}})
+    assert r["decision"] == "wrong_context"
 
 
 @pytest.mark.parametrize("record", [
@@ -132,7 +152,7 @@ def test_certificate_passed_needs_human_and_wrong_context_fails():
     ledger["human_recompute"] = {"by_role": "key author", "matches": True}
     assert cert.certify(ledger)["independent_checker_status"] == "passed"
     b = _bundle()
-    checks = [ev.verify_evidence_compatibility(a, b["question"]) for a in b["atoms"]]
+    checks = [ev.verify_evidence_compatibility(b["question"], a) for a in b["atoms"]]
     assert cert.certify(ledger, checks, b["atoms"])["independent_checker_status"] == "failed"
 
 
@@ -229,7 +249,7 @@ def _scores(n_cases=8, d_caught=3, b_caught=1):
 
 def test_score_pass_a_and_exclusions():
     r = exp1.score(_scores(), expected_key_sha="abc")
-    assert r["decision"]["result"] == "pass_a"
+    assert r["decision"]["result"] == "pass_a" and r["decision"]["go"] is True
     assert r["recall_paired"]["n"] == 8 and r["recall_paired"]["mean_diff"] == pytest.approx(2 / 3)
     assert r["arm_recall"]["key_in_ontology"]["D"]["mean_recall"] == 1.0
     assert r["arm_recall"]["key_out_of_ontology"]["B"]["mean_recall"] == 0.0
@@ -245,9 +265,31 @@ def test_score_small_n_inconclusive_and_ties():
     assert tie["recall_paired"]["bootstrap_ci90"] == (0.0, 0.0)
 
 
-def test_score_pass_b_on_time():
+def test_score_pass_b_on_time_is_not_go():
     r = exp1.score(_scores(d_caught=2, b_caught=2))
     assert r["decision"]["result"] == "pass_b"  # equal recall, D 10 min vs B 20 min
+    assert r["decision"]["go"] is False         # owner decision 5: time is secondary
+
+
+def test_unsafe_accept_blocks_go():
+    s = _scores()
+    lab = s["cases"][0]["cards"][0]["labels"]["t2"]
+    lab["final"] = lab["R1"] = lab["R2"] = "asserted"
+    r = exp1.score(s)
+    assert r["decision"]["treatment_unsafe_accepts"] == 1 and r["decision"]["go"] is False
+
+
+def test_pilot_gate():
+    s = _scores()
+    for c in s["cases"][:4]:
+        c["set"] = "pilot"
+    r = exp1.score(s)
+    g = r["pilot_gate"]
+    assert g["pass"] is True and g["unique_catches"] == 8
+    c0 = s["cases"][0]["cards"][0]
+    c0["false_flags"]["final"] = 3
+    assert exp1.score(s)["pilot_gate"]["conditions"]["false_flags_not_worse"] is False
+    assert exp1.score(_scores())["pilot_gate"] is None
 
 
 def test_score_errors():

@@ -309,3 +309,16 @@ Conceptually sound as a specialised vertical workflow; high risk if pitched as a
 - Seed dataset `benchmarks/exp1/cases/`: 24 questions, 6 sectors, 12 markets (4 pilot, 20 main). Most source packs are still to be collected; no error key exists yet.
 - Deviation, recorded: the CEO review said to run the pilot by hand before writing the gate code. The owner asked for the harness now, so the gate and certificate were built before the pilot. The pilot gate still decides whether more product code follows.
 
+
+### 2026-12-05 (evening): owner decisions, second-family review, spec blocks
+- Owner decisions recorded in `docs/plans/exp1-blinded-error-catching.md`:
+  - the graph kill rule is replaced by Experiment 1;
+  - the owner authors the pilot key; paid analysts only after both gates pass;
+  - software stops after the pilot if no one agrees to pay $500 by 2026-12-31;
+  - "inconclusive" counts as a fail for SaaS;
+  - catching errors with zero unsafe accepts is primary, and time is secondary.
+- Gemini second-family review (owner-run, logged as reported). Pilot gate changed from "+0.15 recall" to a mechanism sanity gate: no unsafe accepts, false flags no worse, at least 1 unique catch. The pilot uses the automated gate and checker.
+- The owner's context-key contract (8 keys incl. `as_of_date`, `currency_fx_basis`; tiers `verified_primary` / `secondary_screening` / `illustrative_assumption`; decisions `wrong_context`, `incomplete_context`, `future_leakage`, `not_yet_effective`, `expired_evidence`, `unverified_source_tier`) replaces the provisional one in `stratos/evidence.py`. Lists mean "any of".
+- Spec blocks 1–4 added to `docs/specs/stratos-schema-v0.2.md`. Public source registry saved as `docs/specs/public-source-registry-v0.1.md`; its section 4 is still missing.
+- The owner's `stratos_core.py` and `stratos_validation_harness.py` (pasted, not committed) were reviewed. Findings are in the session reply; the main ones are noted in the plan's final gate.
+- 67 tests pass.

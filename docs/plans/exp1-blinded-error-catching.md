@@ -247,8 +247,49 @@ scores.json -> exp1 score: validate -> final labels -> per-case recall/precision
   - The 25 existing tests stay green.
 <!-- /autoplan-accepted:eng -->
 
-### Final gate
-Open for the owner (final gate): UC1 replace the memo's graph-ranker kill rule;
-UC2 who fills the roles and are they paid; UC3 does Exp1 stop at the pilot if
-payment fails; UC4 does "inconclusive" count as fail; UC5 which pass condition
-(more errors caught or less verification time) is primary.
+### Second-family review (Gemini, 5 Dec 2026; reported by the owner)
+Run by the owner outside this session and pasted in. Not run through gstack's outside-voice
+runner, so this session cannot verify it; it is logged as the owner reported it.
+- Agrees with the CEO and Eng amendments: structured-prompt baseline, false-alarm scoring,
+  at least 1 out-of-schema error per case, Fabrica excluded from the main score, salted key
+  hash, independent human spreadsheet recompute, and the labelling of cross-repo numbers.
+  Those numbers are GRAPH-main +0.212 and Biomed-main 7/15 vs 6/15. They are labelled "from
+  local snapshots inspected 5 Dec 2026; not re-executed in Company-graphing".
+- **Amendment A (accepted):** the 4-case pilot gate is no longer "+0.15 recall", which is too
+  noisy at about 12–16 errors. It becomes a mechanism sanity gate:
+  - (a) no unsafe accepts (`asserted`) by STRATOS on key traps;
+  - (b) false flags per card no worse than the structured-prompt arm;
+  - (c) at least 1 key error caught by STRATOS that the structured-prompt arm missed.
+
+  The +0.15 recall threshold stays for the full run. Implemented as `pilot_gate` in
+  `stratos/exp1.py`, with tests.
+- **Amendment B (accepted):** the pilot uses the deterministic context-key gate and the
+  unit-economics checker (`stratos/evidence.py`, `stratos/certificate.py`), not purely manual
+  review, so it tests automated checking rather than operator skill. Both are already built.
+
+<!-- autoplan-accepted:final-gate -->
+### Final gate: owner decisions (5 Dec 2026)
+1. **Graph kill rule replaced.** Graph discovery is dropped as the default differentiator.
+   Experiment 1 is the formal go/no-go.
+2. **Roles.**
+   - Pilot: the owner writes the salted error key; unpaid peers do sanity checks. Because the
+     key author is also the STRATOS operator, pilot results are labelled "operator-authored
+     key" and only feed the pilot gate.
+   - Full run: 2 paid independent analysts and 1 referee are recruited, but only if both the
+     pilot gate and the demand gate pass.
+3. **Hard stop.** If nobody agrees to pay $500 by 2026-12-31, software stops after the pilot.
+   With zero $500 commitments from 10–15 interviews, STRATOS is archived as
+   research/consulting tooling.
+4. **"Inconclusive" = fail** for standalone SaaS. It is acceptable only for internal
+   consulting/research use.
+5. **Primary metric.**
+   - Catching high-cost errors comes first, with zero unsafe accepts.
+   - Verification time is secondary.
+   - In code (`stratos/exp1.py`), `go` is true only when the result is `pass_a` **and**
+     STRATOS has 0 unsafe accepts on primary cases. `pass_b` (time only) is reported but is
+     not a go.
+
+Scope held: `docs/specs/stratos-schema-v0.2.md` (renamed from `ontology-v0.1.md`) stays a
+paper spec beyond the gate and certificate. No ontology store, company-profile validator,
+scanner-card code or graph work until the 2026-12-31 demand gate passes.
+<!-- /autoplan-accepted:final-gate -->

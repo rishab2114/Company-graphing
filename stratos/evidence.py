@@ -2,8 +2,7 @@
 
 Sector-agnostic. Adapted in spirit from the owner's report of
 ``Biomed-main/biomed/qualified_evidence.py`` (not available in this repo).
-The exact key list in the owner's spec v0.2 was lost in transit, so the
-eight keys below are PROVISIONAL (see docs/specs/stratos-schema-v0.2.md).
+Implements the owner's contract (docs/specs/stratos-schema-v0.2.md section 2).
 """
 
 from __future__ import annotations
@@ -12,68 +11,77 @@ import json
 from datetime import date
 from pathlib import Path
 
-# Provisional 8 mandatory context keys.
+# The 8 mandatory context keys (owner's contract, spec v0.2 section 2.1, received 5 Dec 2026).
 STRATOS_CONTEXT_KEYS = (
-    "jurisdiction",        # ISO country, optionally -subregion
-    "entity_role",         # e.g. local_contractor_adopter, foreign_oem_supplier
-    "sector_scope",        # narrow work scope, e.g. commercial_new_build_tile_grouting
-    "unit_basis",          # e.g. annual_accepted_m2 vs advertised_peak_m2_hr
-    "metric_type",         # e.g. loaded_labour_rate, grant_cap, wage_median
-    "currency",            # ISO 4217
-    "effective_window",    # atom: [from, to]; question: as_of date
-    "verification_tier",   # verified_primary > secondary > analyst_hypothesis
+    "jurisdiction",
+    "as_of_date",
+    "sector_scope",
+    "entity_role",
+    "metric_type",
+    "unit_basis",
+    "currency_fx_basis",
+    "verification_tier",
 )
-
-TIER_RANK = {"analyst_hypothesis": 0, "secondary": 1, "verified_primary": 2}
+EXACT_MATCH_KEYS = ("jurisdiction", "sector_scope", "entity_role", "metric_type",
+                    "unit_basis", "currency_fx_basis")
+# Rank order; the owner's contract only checks the verified_primary case, this
+# generalises it (secondary_screening is not satisfied by illustrative_assumption).
+TIER_RANK = {"illustrative_assumption": 0, "secondary_screening": 1, "verified_primary": 2}
 
 PUBLIC_TIER = "tier_1_public"
 FORBIDDEN_TIERS = {"tier_2_company_assisted", "tier_3_enterprise_permissioned"}
 
 
-def _check_key(key: str, atom_ctx: dict, want) -> str:
-    """Return 'match', 'mismatch' or 'unknown' for one key."""
-    have = atom_ctx.get(key)
-    if key == "effective_window":
-        if have is None:
-            return "unknown"
-        when = date.fromisoformat(want)
-        start = date.fromisoformat(have[0]) if have[0] else None
-        end = date.fromisoformat(have[1]) if have[1] else None
-        if start is None:
-            return "unknown"
-        return "match" if start <= when and (end is None or when <= end) else "mismatch"
-    if key == "verification_tier":
-        if have not in TIER_RANK:
-            return "unknown"
-        return "match" if TIER_RANK[have] >= TIER_RANK[want] else "mismatch"
-    if have is None:
-        return "unknown"
-    have_set = set(have) if isinstance(have, list) else {have}
-    want_set = set(want) if isinstance(want, list) else {want}
-    return "match" if have_set & want_set else "mismatch"
+def _overlap(a, b) -> bool:
+    """Equality, except that a list on either side means 'any of'
+    (e.g. a scheme with several eligible roles)."""
+    sa = set(a) if isinstance(a, list) else {a}
+    sb = set(b) if isinstance(b, list) else {b}
+    return bool(sa & sb)
 
 
-def verify_evidence_compatibility(atom: dict, question: dict) -> dict:
-    """Compare an atom's context with the context a question needs.
+def _d(value) -> date | None:
+    return date.fromisoformat(value) if value else None
 
-    ``atom``: ``{"id", "context": {...}}``. ``question``: ``{"context": {...}}``;
-    only keys present in the question are checked. Any mismatch gives
-    ``wrong_context``; otherwise any unknown gives ``unverified``; otherwise
-    ``compatible``. ``fields`` lists the keys that decided it.
+
+def verify_evidence_compatibility(claim: dict, evidence: dict) -> dict:
+    """Owner's verification contract (spec v0.2 section 2.2), checked in order:
+
+    1. ``wrong_context``: a non-null exact-match key differs.
+    2. ``incomplete_context``: any of the 8 keys is missing on either side.
+    3. ``invalid_verification_tier``: tier outside the vocabulary.
+    4. ``future_leakage``: evidence as_of_date after the claim's as_of_date.
+    5. ``not_yet_effective`` / ``expired_evidence``: claim date outside the
+       evidence's ``effective_from``/``effective_to``.
+    6. ``unverified_source_tier``: evidence tier below the claim's required tier.
+    Otherwise ``compatible``.
     """
-    want_ctx = question.get("context", {})
-    unknown_keys = [k for k in want_ctx if k not in STRATOS_CONTEXT_KEYS]
-    if unknown_keys:
-        raise ValueError(f"question uses keys outside STRATOS_CONTEXT_KEYS: {unknown_keys}")
-    atom_ctx = atom.get("context", {})
-    per_key = {k: _check_key(k, atom_ctx, v) for k, v in want_ctx.items()}
-    bad = sorted(k for k, r in per_key.items() if r == "mismatch")
+    c, e = claim.get("context", {}), evidence.get("context", {})
+    atom_id = evidence.get("atom_id", evidence.get("id"))
+
+    def out(decision, fields):
+        return {"atom": atom_id, "decision": decision, "fields": fields}
+
+    bad = [k for k in EXACT_MATCH_KEYS
+           if c.get(k) is not None and e.get(k) is not None and not _overlap(c[k], e[k])]
     if bad:
-        return {"atom": atom.get("id"), "decision": "wrong_context", "fields": bad, "per_key": per_key}
-    unk = sorted(k for k, r in per_key.items() if r == "unknown")
-    if unk:
-        return {"atom": atom.get("id"), "decision": "unverified", "fields": unk, "per_key": per_key}
-    return {"atom": atom.get("id"), "decision": "compatible", "fields": [], "per_key": per_key}
+        return out("wrong_context", bad)
+    missing = [k for k in STRATOS_CONTEXT_KEYS if not c.get(k) or not e.get(k)]
+    if missing:
+        return out("incomplete_context", missing)
+    if c["verification_tier"] not in TIER_RANK or e["verification_tier"] not in TIER_RANK:
+        return out("invalid_verification_tier", ["verification_tier"])
+    claim_dt, ev_dt = _d(c["as_of_date"]), _d(e["as_of_date"])
+    if ev_dt > claim_dt:
+        return out("future_leakage", ["as_of_date"])
+    start, end = _d(evidence.get("effective_from")), _d(evidence.get("effective_to"))
+    if start and claim_dt < start:
+        return out("not_yet_effective", ["effective_from"])
+    if end and claim_dt > end:
+        return out("expired_evidence", ["effective_to"])
+    if TIER_RANK[e["verification_tier"]] < TIER_RANK[c["verification_tier"]]:
+        return out("unverified_source_tier", ["verification_tier"])
+    return out("compatible", [])
 
 
 # --- public-repo guard -------------------------------------------------------

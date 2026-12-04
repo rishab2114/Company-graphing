@@ -190,6 +190,8 @@ def score(data: dict, expected_key_sha: str | None = None) -> dict:
     d_identified = [0, 0]
     excluded_cases = []
     arms_seen = set()
+    asserted_primary: Counter = Counter()
+    pilot = {"asserted": Counter(), "false_flags": Counter(), "cards": Counter(), "unique_catches": 0}
 
     for case in data.get("cases", []):
         cid = case["id"]
@@ -197,6 +199,21 @@ def score(data: dict, expected_key_sha: str | None = None) -> dict:
         primary = case.get("set") == "main" and case.get("primary_eligible", True)
         if not any(subsets["key"](t) for t in traps):
             excluded_cases.append({"case": cid, "reason": "no key errors"})
+        key_traps = [t["id"] for t in traps if subsets["key"](t)]
+        finals_by_arm = {}
+        for card in case.get("cards", []):
+            labels = card.get("labels", {})
+            finals_by_arm[card["arm"]] = {t: _final(labels, t, card.get("card_id", "?")) for t in key_traps}
+            n_asserted = sum(1 for v in finals_by_arm[card["arm"]].values() if v == "asserted")
+            if primary:
+                asserted_primary[card["arm"]] += n_asserted
+            if case.get("set") == "pilot":
+                pilot["asserted"][card["arm"]] += n_asserted
+                pilot["false_flags"][card["arm"]] += card.get("false_flags", {}).get("final") or 0
+                pilot["cards"][card["arm"]] += 1
+        if case.get("set") == "pilot" and treat in finals_by_arm and ctrl in finals_by_arm:
+            pilot["unique_catches"] += sum(1 for t in key_traps if finals_by_arm[treat][t] == "caught"
+                                           and finals_by_arm[ctrl][t] != "caught")
         for card in case.get("cards", []):
             arm = card["arm"]
             arms_seen.add(arm)
@@ -243,9 +260,25 @@ def score(data: dict, expected_key_sha: str | None = None) -> dict:
                 "treatment_identified_rate": (d_identified[0] / d_identified[1]) if d_identified[1] else None}
 
     decision = _decide(recall, precision, med.get(treat), med.get(ctrl))
+    decision["treatment_unsafe_accepts"] = asserted_primary.get(treat, 0)
+    # Owner decision 5 (2026-12-05): catching errors is primary, with zero unsafe
+    # accepts; lower verification time (pass_b) is secondary and is not a "go".
+    decision["go"] = decision["result"] == "pass_a" and asserted_primary.get(treat, 0) == 0
+    pilot_gate = None
+    if pilot["cards"][treat] and pilot["cards"][ctrl]:
+        ff_t = pilot["false_flags"][treat] / pilot["cards"][treat]
+        ff_c = pilot["false_flags"][ctrl] / pilot["cards"][ctrl]
+        conds = {"no_unsafe_accepts": pilot["asserted"][treat] == 0,
+                 "false_flags_not_worse": ff_t <= ff_c,
+                 "catches_one_control_missed": pilot["unique_catches"] >= 1}
+        pilot_gate = {"conditions": conds, "pass": all(conds.values()),
+                      "false_flags_per_card": {treat: ff_t, ctrl: ff_c},
+                      "unique_catches": pilot["unique_catches"]}
     return {
         "primary": {"treatment": treat, "control": ctrl},
         "decision": decision,
+        "pilot_gate": pilot_gate,
+        "unsafe_accepts_primary": dict(sorted(asserted_primary.items())),
         "recall_paired": recall,
         "precision_paired": precision,
         "recall_vs_other_arms": others,
@@ -290,7 +323,12 @@ def report_markdown(result: dict, cov: dict | None = None) -> str:
 
     p = result["primary"]
     lines = ["# Experiment 1 report", "",
-             f"Decision: **{result['decision']['result']}** ({result['decision']['why']})", "",
+             f"Decision: **{result['decision']['result']}** ({result['decision']['why']}); "
+             f"go: **{result['decision']['go']}**; treatment unsafe accepts: "
+             f"{result['decision']['treatment_unsafe_accepts']}", "",
+             "Pilot gate: " + ("n/a (no pilot cards)" if not result["pilot_gate"] else
+                               f"**{'pass' if result['pilot_gate']['pass'] else 'fail'}** "
+                               f"{result['pilot_gate']['conditions']}"), "",
              f"## Primary: {p['treatment']} vs {p['control']} (key errors, primary cases)", "",
              "| measure | n | mean diff | bootstrap 90% CI | t 90% CI | sign test p |",
              "|---|---|---|---|---|---|"]

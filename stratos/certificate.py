@@ -183,9 +183,10 @@ def certify(ledger: dict, atom_checks: list[dict] | None = None, atoms: list[dic
         warnings.append("partner cash flow after debt service is not positive at this split; "
                         f"operator share must be below {_q(ms, '0.0001')} for the partner to break even")
     atom_checks = atom_checks or []
-    wrong = [c for c in atom_checks if c.get("decision") == "wrong_context"]
+    wrong = [c for c in atom_checks if c.get("decision") != "compatible"]
     if wrong:
-        warnings.append(f"{len(wrong)} input atom(s) have wrong_context; certificate is not valid")
+        warnings.append(f"{len(wrong)} input atom(s) failed the context gate "
+                        f"({', '.join(sorted({c.get('decision') for c in wrong}))}); certificate is not valid")
 
     human = ledger.get("human_recompute")
     if diffs or wrong:

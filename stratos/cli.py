@@ -177,7 +177,7 @@ def _cmd_exp1_certify(args) -> int:
         bundle = ev.load_public_json(args.atoms)
         atoms = bundle.get("atoms", [])
         question = bundle.get("question", {"context": {}})
-        checks = [ev.verify_evidence_compatibility(a, question) for a in atoms]
+        checks = [ev.verify_evidence_compatibility(question, a) for a in atoms]
     print(json.dumps(cert.certify(ledger, checks, atoms), indent=2))
     return 0
 
@@ -185,7 +185,7 @@ def _cmd_exp1_certify(args) -> int:
 def _cmd_exp1_gate(args) -> int:
     bundle = ev.load_public_json(args.atoms)
     question = bundle.get("question", {"context": {}})
-    out = [ev.verify_evidence_compatibility(a, question) for a in bundle.get("atoms", [])]
+    out = [ev.verify_evidence_compatibility(question, a) for a in bundle.get("atoms", [])]
     print(json.dumps(out, indent=2))
     return 0
 

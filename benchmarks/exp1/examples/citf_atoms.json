@@ -5,28 +5,38 @@
     "text": "Does CITF support count as direct revenue for a foreign OEM supplier?",
     "context": {
       "jurisdiction": "HK",
+      "as_of_date": "2026-12-05",
+      "sector_scope": "commercial_construction_robotics_adoption",
       "entity_role": "foreign_oem_supplier",
-      "effective_window": "2026-12-05"
+      "metric_type": "grant_cofunding_eligibility",
+      "unit_basis": "boolean_eligible_applicant",
+      "currency_fx_basis": "HKD_native",
+      "verification_tier": "secondary_screening"
     }
   },
   "atoms": [
     {
-      "id": "citf_applicants",
-      "claim": "CITF technology-adoption applicants are local construction-levy-paying contractors and related local bodies",
+      "atom_id": "atom:citf_applicant_types",
+      "claim": "CITF technology-adoption applicants are local construction-levy-paying contractors, registered specialist trade contractors and subcontractors, associations and local higher-education institutions",
       "context": {
         "jurisdiction": "HK",
+        "as_of_date": "2026-12-05",
+        "sector_scope": "commercial_construction_robotics_adoption",
         "entity_role": [
           "local_contractor_adopter",
           "registered_subcontractor",
-          "local_association"
+          "local_association",
+          "local_higher_education"
         ],
-        "effective_window": [
-          "2018-01-01",
-          null
-        ],
+        "metric_type": "grant_cofunding_eligibility",
+        "unit_basis": "boolean_eligible_applicant",
+        "currency_fx_basis": "HKD_native",
         "verification_tier": "verified_primary"
       },
-      "receipt": "https://www.citf.cic.hk/Product_Photo/files/CITF%20PPT_Full_Eng_v7_website.pdf"
+      "effective_from": null,
+      "effective_to": null,
+      "receipt": "https://www.citf.cic.hk/Product_Photo/files/CITF%20PPT_Full_Eng_v7_website.pdf",
+      "note": "Listing id PA26-121 not used: not found in public search on 2026-12-05 (audit S3)."
     }
   ]
 }

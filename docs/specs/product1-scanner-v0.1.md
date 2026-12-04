@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026. **Status:** draft; not implemented beyond what Experiment 1 needs.
 **Depends on:** `docs/specs/stratos-schema-v0.2.md`. **Audit:** `docs/audits/sources-and-markets-2026-12-05.md`.
-The scanner card JSON (`stratos.scanner_card.v0.1`) in the owner's message arrived empty: **[MISSING]**.
+The scanner card JSON example never arrived. The required fields below are taken from the owner's `validate_scanner_card` code (5 Dec 2026).
 
 ## 1. Scope
 Sector-agnostic templates; each data build is bounded to one sector × named markets. First build:
@@ -22,7 +22,16 @@ Tier 1 public data only.
 Retrieval: hybrid BM25 + dense retrieval is arm C in Exp1 and runs outside this stdlib-only repo (audit finding 7).
 
 ## 3. Card
-Every card carries claims with `context_gate_audit` and `receipt_sha256`. Schema **[MISSING]**; for Exp1, cards are rewritten into the neutral format by the normaliser, so the internal schema does not reach reviewers.
+Required fields (`stratos.scanner_card.v0.1`, owner's validator):
+- `schema_version`, `card_id`, `domain_pack`, `query_type` (Q1–Q4 names), `as_of_date`, `jurisdiction`, `headline_finding`
+- `data_tier`, which must be `tier_1_public`
+- `entities`
+- `traversal_trace`: non-empty; each step has a valid predicate and a boolean `causal_claim`
+- `qualified_evidence_atoms`: non-empty; each atom has all 8 context keys and a `receipt_sha256`
+- `context_gate_audit`, with `passed_checks` and `blocked_or_flagged_claims`
+- `economic_bounds`, `bottlenecks_and_disqualifiers`, `next_validation_gate`
+
+Not implemented here: it is product code, held until the demand gate passes. For Exp1, cards are rewritten into the neutral format by the normaliser, so the internal schema does not reach reviewers.
 
 ## 4. Experiment 1 hook
 Experiment 1 runs these templates through Deep Research, the structured-prompt LLM, hybrid retrieval and STRATOS, and scores them blind. See `docs/plans/exp1-blinded-error-catching.md` and `benchmarks/exp1/README.md`. The four reviewer outcomes in the owner's message map to:
