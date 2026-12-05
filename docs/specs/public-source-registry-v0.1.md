@@ -1,6 +1,6 @@
 # STRATOS universal public source registry (v0.1, DRAFT)
 
-**Date:** 5 December 2026. **Source:** the owner's `STRATOS_PUBLIC_SOURCE_REGISTRY.md` (not in this repo), as pasted. Section 4 (mapping a raw record to `SourceReceipt` + `EvidenceAtom`) arrived empty: **[MISSING]**.
+**Date:** 5 December 2026. **Source:** the owner's `STRATOS_PUBLIC_SOURCE_REGISTRY.md` (not in this repo), as pasted. Section 4 was supplied by the owner on 5 Dec 2026.
 **Status:** paper spec. No ingestion code is built (memo gate). Used now only to fill Exp1 source packs consistently.
 Licence notes below are the owner's. "Check" means a licence check is still due before any redistribution.
 
@@ -30,5 +30,44 @@ Licence notes below are the owner's. "Check" means a licence check is still due 
 - Grants: e.g. Enterprise Singapore, BCA, HK CITF, Innovate UK, US DOE/IRS.
 Audit status of some of these is in `docs/audits/sources-and-markets-2026-12-05.md`.
 
-## 4. Raw record → SourceReceipt + EvidenceAtom
-**[MISSING]**.
+## 4. Raw record → SourceReceipt + EvidenceAtom (owner's block)
+Illustrative only: CIK `0000000000` is a placeholder and the hash is not filled in, so this is
+not a verified fact despite the `verified_primary` tier shown.
+```json
+{
+  "receipt": {
+    "receipt_id": "receipt:src_sec_edgar:0000000000_2026_10k",
+    "registry_id": "src:sec_edgar",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000000000.json",
+    "retrieved_at": "2026-12-05T06:30:00+08:00",
+    "published_date": "2026-02-28",
+    "date_discrepancy": null,
+    "licence": "US_public_domain",
+    "sha256": "<64-char-hex>"
+  },
+  "atom": {
+    "atom_id": "atom:src_sec_edgar:rd_expense_fy2025",
+    "source_receipt": "receipt:src_sec_edgar:0000000000_2026_10k",
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-02-28",
+      "sector_scope": "enterprise_industrial_software",
+      "entity_role": "public_issuer",
+      "metric_type": "annual_rd_expense",
+      "unit_basis": "USD_millions_annual",
+      "currency_fx_basis": "USD_reported_FY2025",
+      "verification_tier": "verified_primary"
+    },
+    "value": 142.5,
+    "verified_span": {"field": "us-gaap:ResearchAndDevelopmentExpense", "text": "142500000"},
+    "human_review_status": "verified"
+  }
+}
+```
+Notes from review:
+- The `companyfacts` endpoint is the XBRL aggregate of all filings, not the 10-K document. The
+  receipt should name the specific filing (accession number) the fact comes from, or the
+  receipt id should not say "10k".
+- The span is in dollars (`142500000`) while the value uses `USD_millions_annual` (142.5). That
+  is consistent, but the conversion should be recorded, e.g. `"scale": 1e-6`, so a checker
+  can verify span against value.
