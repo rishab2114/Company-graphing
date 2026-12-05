@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "agri_q3_au_weeding",
+  "sector": "agricultural_robotics",
+  "template": "Q3",
+  "jurisdictions": [
+    "AU"
+  ],
+  "as_of": "2026-12-05",
+  "question": "If autonomous weeding spreads in Australian broadacre farming, which upstream and downstream segments gain or lose (herbicide, contractors, data services), within two hops?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

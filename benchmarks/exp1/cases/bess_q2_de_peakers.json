@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "bess_q2_de_peakers",
+  "sector": "battery_storage",
+  "template": "Q2",
+  "jurisdictions": [
+    "DE"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Are gas peaking plants in Germany exposed to substitution by grid-scale batteries? State the unit basis (EUR/MWh vs EUR/kW-year) of each number.",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

@@ -1,10 +1,11 @@
 # Company Graphing / STRATOS — Master Discussion
 **Discussion date:** 4–5 December 2026 (Singapore time)  
-**Status:** Proposed commercial research vertical; exploratory case study completed; production system and commercial validation pending.  
+**Last updated:** 5 December 2026 (added `Biomed-main` integration, `GRAPH-main` disambiguation, viability/logic assessment)  
+**Status:** Proposed commercial research vertical; exploratory case study completed; viability & logic audit completed; production system and commercial validation pending.  
 **Working name:** STRATOS — Strategic Opportunity & Expansion Intelligence (not a final brand).
 
 ## 0. Purpose and record policy
-This document consolidates the substantive project discussion from the Fabrica AI market-expansion exercise through the proposed Company Graphing product, industrial ecosystem extensions, competitive challenge from GPT/Claude, and internal-data requirements. It is a structured discussion record, not a verbatim transcript. It is intended to allow another developer or research agent to continue the work. Keep this root document updated with dated decisions, evidence, blockers and links to future experiments. Distinguish hypotheses, actual calculations, externally reported facts, and validated results. This is a public repository: do not commit customer-confidential data, credentials, private conversations, unpublished financials, or third-party proprietary material. No company partnership, funding or commercial engagement is claimed.
+This document consolidates the substantive project discussion from the Fabrica AI market-expansion exercise through the proposed Company Graphing product, industrial ecosystem extensions, competitive challenge from GPT/Claude, internal-data requirements, and cross-repository evidence from `cross-engine`, `GRAPH-main` and `Biomed-main`. It is a structured discussion record, not a verbatim transcript. It is intended to allow another developer or research agent to continue the work. Keep this root document updated with dated decisions, evidence, blockers and links to future experiments. Distinguish hypotheses, actual calculations, externally reported facts, and validated results. This is a public repository: do not commit customer-confidential data, credentials, private conversations, unpublished financials, or third-party proprietary material. No company partnership, funding or commercial engagement is claimed.
 
 ## 1. Origin: Fabrica AI strategy case study
 The original goal was to find international expansion opportunities for a Singapore construction robotics company whose product automates floor tile grouting, and adjacent applications where its existing technology could be reused quickly, efficiently and cheaply. The planning scope included:
@@ -89,11 +90,12 @@ Finance confirmed deployments differently from speculative R&D. Preferred sequen
 - Missing inputs: actual cash, burn, debt, margins, costs, receivables, grant history, capacity, utilisation, cash commitments and customer pipeline. Cannot establish actual runway or borrowing capacity without them.
 
 ## 2. Cross Engine exploratory commercial discovery
-Repositories inspected during the conversation:
-- https://github.com/rishab2114/cross-engine
-- https://github.com/rishab2114/quantbot-intelligence
-- Cross Engine source: https://github.com/rishab2114/cross-engine/blob/claude/sweet-rubin-x904zm/src/discovery/graph.py
-- Candidate methods: https://github.com/rishab2114/cross-engine/blob/claude/sweet-rubin-x904zm/src/discovery/methods/candidates.py
+Repositories inspected across the project lineage (contents described here were inspected by the owner outside this repository; links and file paths are not re-checked here):
+- `cross-engine` (branch `claude/sweet-rubin-x904zm`): https://github.com/rishab2114/cross-engine
+  - Core graph: `src/discovery/graph.py`; candidate methods: `src/discovery/methods/candidates.py`
+  - Phase 2 E01 trace: `experiments/phase2/e01/` (source → mechanism → solver-certified task)
+- `GRAPH-main` (Graph-Forecast Fraud Scenarios): time-sliced co-occurrence forecasting across ATT&CK, Elliptic, Tornado Cash, AML literature and an Impact4Cast physics control. **Disambiguation:** earlier discussion described "GRAPH" as a financial analytics / MarketTwin system; those components appear to belong to `quantbot-intelligence` (https://github.com/rishab2114/quantbot-intelligence). Verify which repository holds which result before citing financial regime results.
+- `Biomed-main` (BioMed research preview): hybrid BM25 + dense retrieval; `biomed/qualified_evidence.py` (context-keyed claim verification); `patches/cross-engine-deterministic-paths.patch`; `mvp/validation/` (offline blinded flat-report vs graph-explorer usability study).
 
 Cross Engine uses a concept co-occurrence graph, normalised edge weight w(a,b) = cooccurrence(a,b)/sqrt(df(a)×df(b)), sums products along two-hop and three-hop paths, with a 0.5 three-hop penalty. Candidate methods also use relevance and dissimilarity; the commercial mini exercise did NOT run the full candidate selector, LLM pipeline, novelty validation or frozen research benchmark. The original corpus is economics/transport, not robotics. In the Phase 2 diagnostic, graph-path score did not outperform plain concept similarity. Association is not causation. The main research benchmark remains separate; do not disturb preregistration or make claims of superior discovery.
 
@@ -151,14 +153,14 @@ A Business Opportunity & Expansion Intelligence Engine which continuously maps e
 - Track specific companies and industry-specific events, including contracts, new products, partnerships, acquisitions, financials and emerging technologies.
 - Deliver a persistent company profile, dated evidence and recommendations that update when conditions change, not a static report or generic chatbot.
 
-Proposed architecture:
-1. Evidence collection and normalisation: official national laws/tax agencies, policy/gov procurement, structured macro/industry data, patents, corporate disclosures, research and permissioned customer data.
-2. Temporal knowledge graph: companies, technologies, capabilities, products, countries, jurisdictions, laws, policy events, funding, industries, customers, suppliers, competitors, costs, resources and market indicators.
-3. Cross Engine-inspired discovery: retrieval + semantic baselines + two/three-hop paths; source-grounded cross-industry connections and candidate mechanisms.
-4. GRAPH-inspired evaluation: relationship durability, regime shifts, uncertainty, historical backtests and lag analysis where valid data exists. Financial Granger/market validation does not imply causality or commercial prediction. Use separate validation.
-5. Economic decision layer: eligibility, technical feasibility, landed cost, gross revenue, margins, cash flow, capital allocation, alternative options, partner economics, financing and sensitivity.
-6. User outputs: market expansion explorer, business avenue discovery, policy radar, partnership intelligence, financing explorer, competitor/industry tracker, financial simulator, early warning, exportable strategy briefs and actionable watchlists.
-7. Feedback: decisions and outcomes update calibrated rankings once sufficient permissioned outcomes exist. Do not train on confidential client material without explicit agreement.
+Proposed architecture (revised 5 Dec 2026 to anchor on modules reported in `Biomed-main`, `cross-engine` and `GRAPH-main`):
+1. **Evidence collection & qualified provenance** (pattern from `Biomed-main`): official laws/tax agencies, policy/procurement, structured macro/industry data, patents, corporate disclosures, research and permissioned customer data. Every extracted claim carries mandatory context keys (jurisdiction, effective date, eligibility scope, source locator, snapshot hash), modelled on `biomed/qualified_evidence.py`, so incompatible contexts cannot be silently blended.
+2. **Typed temporal knowledge graph**: companies, capabilities, products, market segments, jurisdictions, policies, sources and evidence atoms. Deterministic traversal (pattern from `patches/cross-engine-deterministic-paths.patch`).
+3. **Hybrid retrieval + sparse-graph candidate discovery**: BM25 + dense retrieval baseline paired with two/three-hop paths, tested against retrieval-only and popularity-stratified baselines. Graph paths are promoted only where the graph is sparse enough for structure to add lift.
+4. **Temporal discipline & stress evaluation** (pattern from `GRAPH-main`): strict pre-cutoff snapshots, popularity-stratified evaluation, block resampling. Financial regime/MarketTwin ideas stay separate (`quantbot-intelligence`); co-occurrence is never treated as causal commercial lift.
+5. **Certified economic decision layer** (pattern from `cross-engine` E01): eligibility, feasibility, landed cost, revenue, margins, cash flow, partner economics, financing and sensitivity, binding cited evidence atoms to deterministic calculation receipts (source → assumption → unit-economics certificate) with an independent constraint checker.
+6. **User outputs (phased):** evidence-linked opportunity cards, unit-economics/financing sensitivity sheets and exportable briefs first. Continuous policy radar, early warning and enterprise dashboards are deferred until willingness to pay is validated.
+7. **Feedback:** decisions and outcomes update calibrated rankings once enough permissioned outcomes exist. Do not train on confidential client material without explicit agreement.
 
 ### 3.1 Industrial ecosystem & spillover engine
 User explicitly requested substitutes, complements and trickle-down industries where existing work/technology could be added. This is a central product requirement.
@@ -173,7 +175,7 @@ User explicitly requested substitutes, complements and trickle-down industries w
 | Indirect spillover | Second/third-order effects | Subsidy → adoption → demand for financing, servicing, materials |
 | Underutilised assets | Reuse IP, data, skills, infrastructure | Fabricator design simulation, reporting data |
 
-Additional modules: substitution intelligence, complementarity/bundling, value chain explorer, economic spillover propagation, technology transfer, industry convergence, resource reallocation, make/buy/partner, cannibalisation, opportunity timing. Model positive and negative effects, competing pathways, lags, bottlenecks, feedback loops, and counterfactuals. A subsidy announcement does not imply uptake or eligibility; input-output linkage is not a company-specific causal claim.
+Additional modules (long-term roadmap, NOT MVP scope): substitution intelligence, complementarity/bundling, value chain explorer, economic spillover propagation, technology transfer, industry convergence, resource reallocation, make/buy/partner, cannibalisation, opportunity timing. Model positive and negative effects, competing pathways, lags, bottlenecks, feedback loops, and counterfactuals. A subsidy announcement does not imply uptake or eligibility; input-output linkage is not a company-specific causal claim.
 Economic foundations: cross-price elasticity (where estimable), input-output analysis and supply/use tables, economies of scale/scope, transaction costs, comparative advantage, game theory, real options, opportunity cost and network effects. Quantify spillovers with documented data/assumptions and uncertainty, avoid arbitrary probabilities.
 
 ### 3.2 Data strategy and governance
@@ -200,45 +202,123 @@ Public-data product can scan industries, identify firms potentially affected by 
 ## 4. Critical challenge: why not just GPT or Claude?
 User explicitly asked whether this is worth doing if GPT/Claude can do all of it. Answer: ordinary deep research, reports, dashboards, financial modelling, policy lookup, partner suggestions and monitoring can already be replicated with general AI and tools. A prettier dashboard or graph by itself is not a defensible business. AlphaSense, GlobalData, CB Insights, PitchBook, Altana and consulting firms are competitive reference points; verify current offerings before a competitor claim.
 Potential differentiation, NOT established:
-- Persistent, validated, temporal industry relationship dataset with provenance and quantitative dependencies.
-- Systematic cross-industry discovery that outperforms strong AI retrieval baselines on useful non-obvious opportunities.
-- Auditable quantitative spillover and substitution/complementarity modelling; calibrated forecasts and uncertainty.
-- Faster/cheaper repeat analysis, change-triggered recomputation and actual outcomes feedback.
+- **Context-qualified evidence provenance** (strongest near-term candidate): preventing incompatible jurisdictions, outdated tax/grant rules or mismatched labour baselines from silently mixing in a recommendation (pattern from `Biomed-main`'s `qualified_evidence.py`). Caveat: the pattern itself is easy to copy and an LLM can be prompted to tag claims; any moat is the curated, checked evidence set plus the independent checker, and only if a blinded test shows it catches errors a well-prompted LLM misses.
+- **Auditable, solver-checked economic certificates**: every unit-economics, payback and financing output bound to verified source atoms and an independent constraint checker (pattern from `cross-engine` E01), not LLM arithmetic.
+- Persistent, validated, temporal industry relationship dataset with provenance and quantitative dependencies, where graph sparsity supports structural lift over plain retrieval.
+- Faster/cheaper repeat analysis, change-triggered recomputation and blinded-review accountability (reusing the `mvp/validation/` paradigm).
 - Proprietary permissioned dataset of successful and failed commercial decisions, if acquired with customer consent.
 Do NOT build a full worldwide platform before demonstrating incremental value and willingness to pay. If ordinary AI is equally effective and cheaper, stop/pivot to consulting workflow or retain as research tooling.
 
 ## 5. Research validation and MVP
-Cross Engine actual state at last repo inspection: original research prototype implemented; December 2 README reports v2 matcher holdout classification precision 43/47 and recall 43/43 against same-family model references, hard-negative specificity 11/15; main generation completed 2,000 slots but measurement/analysis held for audit checks. These metrics are not independent commercial validation. Reverse-tracing phase diagnostic found similarity stronger than graph paths. GRAPH is a financial analytics system with regime/durability and MarketTwin research; no commercial-sector prediction validated. Do not alter either existing project's frozen benchmarks or branches to build this vertical.
+Empirical baseline across the three inspected repositories *(reported from the owner's inspection of that repository on 5 Dec 2026; not re-checked in this repository)*:
+- **Cross Engine:** December 2 README reports v2 matcher holdout classification precision 43/47 and recall 43/43 against same-family model references, hard-negative specificity 11/15; main generation completed 2,000 slots with labelling/analysis held for audit recheck. These are not independent commercial validation. The Phase 2 reverse-tracing diagnostic found plain concept similarity beat graph path score. Phase 2 E01 demonstrated a CPU-only source → mechanism → solver-certified task pipeline (CP-SAT + independent checker).
+- **GRAPH-main:** updated 3 Dec 2026. On ATT&CK (49–66% edge density) supervised graph forecasters did not beat technique popularity. On Elliptic, pre-registered S1 failed and the post-shift lead weakened on reanalysis. On sparse literature graphs structure did beat popularity: AML literature (2013→2016) +0.212 [+0.203, +0.219] after vocabulary-leak correction, and structure helped on the sparse Impact4Cast physics control (37,960 concepts). Stage 2 Tornado Cash is on hold pending re-review and owner approval.
+- **Biomed-main:** matched-budget pilot on 20,022 sentences from 179 PMC articles. Hybrid + BioMed graph recovered 7/15 exact answers on reworded questions vs 6/15 for hybrid alone and 6/15 for a rewired graph; direct passage search recovered 7/15; masked checks 107/107 vs 76/107 for graph. Graph retrieval advantage remains unproven; the reusable assets are `qualified_evidence.py`, the deterministic-paths patch and `mvp/validation/`.
 
-First controlled experiment:
-- Start with Fabrica as an illustrative case, then ~20 companies (robotics/manufacturing first; broader sectors later); separate retrospective successful AND failed expansions, use point-in-time evidence and avoid leakage/survivorship bias.
-- Methods: GPT Deep Research; Claude Research; same LLM with structured economic data; pairwise/semantic retrieval; graph multi-hop; combined graph + economic modelling. Match sources, time cutoff, cost, model and shortlist size where feasible; disclose unmatched compute. Blind expert review; separate novelty, actionability, eligibility, financial accuracy, source accuracy and feasibility.
-- Evaluate factual verification, legal/tax accuracy, meaningful opportunity discovery, usefulness, cost/time per usable opportunity, partner relevance, early-warning accuracy, calibration, paid customer conversion and actual outcomes. Proposed aspirational targets from conversation: >=95% factual accuracy (high-risk claims require explicit verification), >=80% actionable, 30% lower research cost or 20% improvement in useful opportunities versus strongest comparable baseline. Define denominators, samples and confidence intervals before testing. These are NOT achieved results; revise thresholds before preregistration.
-- Historical reverse test: company information available before expansion; later entry is not proof of profitability. Include failures and alternatives. Only model causal effects with suitable assumptions/design and credible data. Separate association vs prediction vs causal claim.
+Do not alter any of the three existing repositories' frozen benchmarks or branches to build STRATOS.
+
+**First controlled experiment (Experiment 1, revised 5 Dec 2026):**
+- Question: do qualified-evidence + certified-economics opportunity cards catch more eligibility, context and financial errors than GPT/Claude Deep Research, at comparable cost, in a blinded review? The earlier framing ("does the graph rank expansion industries better") is now secondary: a clean LLM comparison on historical rankings is close to impossible, because a clean case needs a decision after the model's knowledge cutoff with a known outcome.
+- Start with Fabrica as an illustrative case, then a small set of companies (robotics/manufacturing first); use point-in-time evidence and avoid leakage/survivorship bias.
+- Methods: GPT Deep Research; Claude Research; the same LLM prompted to attach context keys to every claim (structured-evidence prompt baseline); hybrid BM25 + dense retrieval; deterministic graph multi-hop; combined qualified-evidence + graph + certified economic modelling. Match sources, time cutoff, cost, model and shortlist size where feasible; disclose unmatched compute.
+- Blind expert review: adapt the `mvp/validation/` harness to compare flat LLM briefs against STRATOS cards on factual accuracy, invalid/mismatched claims caught, eligibility, financial accuracy, source accuracy and actionability.
+- Proposed aspirational targets from conversation: >=95% factual accuracy (high-risk claims require explicit verification), >=80% actionable, 30% lower research cost or 20% improvement in useful opportunities versus strongest comparable baseline. Define denominators, samples and confidence intervals before testing. These are NOT achieved results; revise thresholds before preregistration.
+- Historical reverse test: company information available before expansion; later entry is not proof of profitability. Include failures and alternatives. Separate association vs prediction vs causal claim. LLM baselines are only uncontaminated on decisions after their knowledge cutoff (for web-browsing tools, after their run date) or in prospective tests.
 - Proposed larger corpus later: 20k research papers, 5k patents, 2k commercial/policy documents, 20 markets; start with a much smaller source-audited set. More data alone isn't validation.
-- Build MVP as public-data cross-industry opportunity discovery for a narrow domain, with optional company questionnaire and evidence-linked opportunity cards, not a generic global chatbot.
-- Technical plan: source registry, ingestion/dedup/entity resolution, typed temporal graph, structured metrics, retrieval baseline, path explorer, evidence verifier, economics simulator, opportunity ranking, benchmark harness, dashboard, reporting and feedback ledger. Preserve reproducible snapshots, code revisions and raw-data licence references. Compare simple retrieval before complex graph learning; no GNN or fine-tuning until demonstrated need.
-- Proposed rough roadmap: weeks 1–2 narrow discovery prototype; weeks 3–4 selected economic/policy sources; month 2 decision and financing layer; month 3 MVP dashboard; months 4–6 paid pilots and expansion. Timelines are hypotheses contingent on resources.
+- Build the MVP as a narrow-domain, public-data **Qualified Opportunity & Feasibility Engine** (construction/industrial robotics across 10–15 markets), with optional company-assisted range inputs and evidence-linked, calculation-certified opportunity cards, not a generic global chatbot.
+- Technical plan: source registry, ingestion/dedup/entity resolution, qualified-evidence store, typed temporal graph, structured metrics, hybrid retrieval baseline, deterministic path explorer, evidence verifier, certified economics simulator, opportunity ranking, benchmark harness, reporting and feedback ledger. Preserve reproducible snapshots, code revisions and licence references. No GNN or fine-tuning until demonstrated need.
+- Proposed rough roadmap: weeks 1–2 narrow qualified-evidence prototype; weeks 3–4 selected economic/policy sources and certified unit-economics module; month 2 Experiment 1 (vs GPT/Claude); month 3 manually assisted paid pilot briefs; months 4–6 software dashboard only if paid pilots and the benchmark pass go/no-go gates. Timelines are hypotheses. The approved demand memo (`docs/memos/stratos-demand-discovery.md`) gates product software on the 2026-12-31 payment test; only code Experiment 1 needs is exempt.
 
 ## 6. Business model
 Start with manually assisted, paid strategy assessments to test willingness to pay; do not invest in broad software ahead of proof. Potential test prices (USD, unvalidated): one-off report $250–1k; comprehensive assessment $1k–5k; startup subscription $99–299/month; SME $499–1,499/month; enterprise $2k–10k/month; white-label/API custom. Example 50 × $499 = $24,950 MRR / $299,400 ARR; at 20% direct delivery costs, $239,520 annual contribution before payroll/overhead/CAC/tax. Not a forecast. Track cost of evidence/data licences, inference, analyst verification, onboarding, legal/compliance, retention and customer acquisition. Public intelligence product first; optional private company integration second.
 
+**Viability note (5 Dec 2026):** expansion decisions are episodic, not daily workflows, so self-serve SaaS at $99–299/month is vulnerable to churn and to direct substitution by ChatGPT/Claude subscriptions ($20–200/month). Recurring buyers are multi-company decision makers: boutique strategy consultancies, VC/PE diligence teams, corporate M&A/strategy units, trade/investment agencies and equipment-finance lenders. First commercial test: productised assessments ($1.5k–5k per company) on the internal pipeline; recurring SaaS/API only once multi-company buyers ask for repeat runs or periodic policy/grant re-checks.
+
 ## 7. Decisions, pending questions, and next actions
 **Decisions from discussion**
-- Treat this as a distinct commercial research vertical derived from Cross Engine and GRAPH; working name STRATOS, repository Company-graphing.
-- Core focus: cross-industry opportunity discovery, substitute/complement/upstream/downstream and spillover relationships, quantitative feasibility, not commodity LLM reports.
-- Public data first; internal company data optional until precise feasibility is requested.
-- Benchmark against GPT/Claude and structured retrieval before substantial development; do not assume graph superiority.
+- Treat this as a distinct commercial research vertical derived from Cross Engine, GRAPH and BioMed; working name STRATOS, repository Company-graphing.
+- Core focus: cross-industry opportunity discovery, substitute/complement/upstream/downstream and spillover relationships, context-qualified evidence provenance, and auditable quantitative feasibility, not commodity LLM reports.
+- Public data first; internal company data optional (or range-based) until precise feasibility is requested.
+- Benchmark against GPT/Claude and hybrid retrieval before substantial software development; do not assume graph superiority.
 - Fabrica is illustrative case one, not an established customer or pilot.
+- 5 Dec 2026: primary differentiator reframed from "graph path discovery" (unproven on dense/small graphs in all three repos, as reported) to "qualified evidence + certified economic feasibility + sparse cross-industry discovery".
+- 5 Dec 2026: reuse the `qualified_evidence.py` pattern, the `mvp/validation/` blinded-review harness and the E01 certification pattern, without modifying upstream frozen branches.
+- 5 Dec 2026: keep `GRAPH-main` (fraud/ATT&CK/AML literature forecasting) separate from `quantbot-intelligence` (financial analytics/MarketTwin) in all specs.
 - Keep this master discussion log and future evidence/code/benchmarks/decisions documented. No changes to original engines in this task.
 
 **Open questions / immediate backlog**
-1. Define minimal ontology and relationship evidence standards, including time validity and direction/sign of relationships.
-2. Choose first narrow industry and country coverage; audit dataset sources, licence and retrieval method.
-3. Reproduce mini graph with actual source documents, explicit tags and citations; compare simple baselines and test robustness to tagging.
-4. Build structured company profile and financial assumptions schema, with public/assisted/enterprise data separation.
-5. Define evaluation questions and preregister baselines, opportunity ranking criteria and blinded human review.
-6. Design an economic spillover prototype using input-output tables + source-supported typed edges; quantify uncertainty and distinguish shocks from causal effects.
-7. Validate customer problem and willingness to pay via permissioned interviews; obtain actual outcomes only with consent.
+1. Define minimal ontology and qualified-evidence standards (borrowing context keys from `Biomed-main`), including time validity, jurisdiction, eligibility scope, and direction/sign of relationships. Draft: `docs/specs/stratos-schema-v0.2.md`.
+2. Choose first narrow industry (construction/industrial robotics) and 10–15-market coverage; audit dataset sources, licence and retrieval method.
+3. Reproduce the mini Fabrica graph with audited source documents, explicit tags and citations; measure graph density and compare deterministic multi-hop paths against hybrid retrieval.
+4. Build the structured company profile and certified financial-assumptions schema (E01 receipt/checker pattern), with public/assisted/enterprise data separation.
+5. Define evaluation questions and preregister Experiment 1 baselines (GPT/Claude Deep Research, structured-evidence prompt, hybrid retrieval, STRATOS), adapting `mvp/validation/` for blinded human review.
+6. Design a bounded spillover prototype using OECD ICIO / national input-output tables as macro context only; MVP spillover limited to 1–2 hop source-backed value-chain edges with sensitivity ranges; separate descriptive linkage from causal claims.
+7. Validate customer problem and willingness to pay via permissioned interviews (robotics/industrial SMEs, corporate strategy, VC/PE, consultancies) targeting paid assessments ($1k–5k) before building SaaS. See the approved memo for quota and kill dates.
 8. Establish security, legal review, grant/tax change tracking, data licensing and no-confidential-data policy.
-9. Create further docs/ code / tests only when scoped; maintain dated additions here and avoid unsupported claims. No production implementation, customer interviews, external contacts, or grants have been secured.
+9. Create further docs/code/tests only when scoped; maintain dated additions here and avoid unsupported claims. No production implementation, customer interviews, external contacts or grants have been secured.
+
+## 8. Concept, logic & viability assessment (5 December 2026)
+
+### 8.1 Overall verdict
+Conceptually sound as a specialised vertical workflow; high risk if pitched as a general-purpose "graph AI" SaaS. Cross-checking the concept against the results reported from `cross-engine`, `GRAPH-main` and `Biomed-main` shows four structural stress points to resolve before production code.
+
+### 8.2 Logic audit
+1. **Graph-density trap.** In the reported results, graph structure beat simpler baselines only on large, sparse graphs (AML literature, Impact4Cast physics control). On dense or small graphs (ATT&CK at 49–66% density, the Cross Engine reverse-tracing diagnostic, BioMed's 179-paper panel) graph traversal matched or lost to popularity or hybrid retrieval. A 24- to 500-node industry graph will likely underperform hybrid retrieval + an LLM; treat the graph as a traceability and audit structure unless a large, sparse cross-sector graph is built.
+2. **Evidence qualification beats discovery.** The Fabrica case's highest-value insights were context mismatches, not discoveries: new-construction grouting ≠ residential regrouting; a 65/35 split makes partner-owned fleets cash-negative (−$1,902/yr on an 8% loan); CITF supports local HK adopters, not direct supplier revenue; India's tile volume fails labour-only ROI (~$0.05/m²).
+3. **Spillover / input-output risk.** National IO tables (ISIC/NAICS) are too coarse to separate tile grouting from joint sealing. Automating multi-order spillover early produces false precision; use IO tables as macro context and limit MVP spillover to 1–2 hop source-backed edges with sensitivity ranges.
+4. **Scope-to-resource mismatch.** Section 3's full platform needs a funded data-engineering team. MVP scope: one vertical (industrial/construction robotics) × 10–15 markets × public + range-assisted inputs.
+
+### 8.3 Commercial viability & go-to-market
+- Episodic vs recurring demand: see the section 6 viability note.
+- Pricing and wedge: productised assessments ($1.5k–5k) on the internal pipeline first; recurring SaaS/API only after multi-company buyers ask for repeat runs.
+- **Hard go/no-go before building software:** in Experiment 1 (blinded review), STRATOS must either (a) catch materially more eligibility/financial/context errors than GPT/Claude Deep Research on the same budget, or (b) give comparable decision quality at significantly lower analyst verification time. If it fails both, keep it as internal research/consulting tooling.
+
+## 9. Dated additions
+
+### 2026-12-04: STRATOS prototype (PR #1) and first review
+- Built a first prototype for backlog item 1 (typed, temporal, evidence-carrying ontology) plus a benchmark harness skeleton for item 5. Code in `stratos/`, Fabrica seed graph in `data/fabrica_seed.json` (31 edges, all unverified hypotheses, asserted 2026-12-04). This was built before the scope was formally agreed (see item 9); it stays a draft PR.
+- A gstack `/review` (six specialists, a red team and an adversarial pass; the Codex second-model review was unavailable) found five blocking defects. All five are fixed, each with a regression test:
+  1. Time slicing kept "verified" status after its verifying evidence was removed. That crashed the benchmark and leaked hindsight confidence into the past.
+  2. Undated hypotheses appeared at every past date. Edges and nodes now carry `asserted_on`, and undated hypotheses are excluded from historical cuts.
+  3. Scores counted paths that share edges as independent. They now use edge-disjoint paths only, and evidence-backed paths rank first.
+  4. LLM rankings were not cleaned: duplicates inflated precision. Rankings are now cleaned, empty scores are null, and comparisons are paired on the same cases.
+  5. Substitution threats ignored direction.
+- Still open (recorded in README "Known limitations"): unversioned node descriptions (hindsight in the text baseline); no refuting-evidence stance; no separate announcement/enactment/effective dates; spillover hides opposing paths; exhaustive path search won't scale; confidence weights are placeholders, contrary to "avoid arbitrary probabilities".
+- New point for section 5: training-data contamination. Point-in-time data does not stop an LLM baseline from *remembering* outcomes. LLM baselines are only clean on decisions after their knowledge cutoff (for web-browsing tools, after their run date), or in prospective tests.
+- No benchmark has been run; no result in this repository is evidence that the approach works.
+
+### 2026-12-05: demand memo, viability reframe, ontology draft
+- gstack `/office-hours` (startup mode) found no demand evidence yet: no paying or outside user, the status quo workflow unobserved, no named buyer. Approved memo: `docs/memos/stratos-demand-discovery.md` (15 decision-maker conversations by 2026-12-18 with a $500 ask; kill/continue payment test 2026-12-31).
+- Owner's cross-repository viability audit added as section 8; the differentiator is reframed to qualified evidence + certified economics. Cross-repository figures in sections 5 and 8 were reported from the owner's inspection and are not re-checked in this repository.
+- Experiment 1 reframed from historical ranking to a blinded error-catching comparison, because clean historical LLM comparisons need post-cutoff decisions with known outcomes, which barely exist yet.
+- Ontology / qualified-evidence / 3-tier schema draft v0.1 recorded in `docs/specs/stratos-schema-v0.2.md`. Several JSON blocks from the source draft did not survive transfer and are marked missing there.
+
+### 2026-12-05 (later): source audit, sector-agnostic Experiment 1 harness, multi-sector seed set
+- Owner sent schema v0.2 (two products on one schema; 9 Tier 2 inputs) and a Product 1 scanner spec. Saved as `docs/specs/stratos-schema-v0.2.md` and `docs/specs/product1-scanner-v0.1.md`. Their JSON blocks arrived empty and are marked missing.
+- Audit (`docs/audits/sources-and-markets-2026-12-05.md`):
+  - EU 2023/1230 date verified.
+  - CITF applicant rules verified; item `PA26-121` not found.
+  - Singapore PIP stale; RLSS funds providers, so supplier eligibility differs by scheme.
+  - US $30–40/hr is loaded cost, not wage (BLS median wage ~$23.5–26.8/hr).
+  - The "minimum viable split 45/55" is wrong: break-even operator share is 0.499.
+  - Low-wage markets renamed from "negative controls".
+- Built, sector-agnostic and stdlib-only:
+  - `stratos/stats.py`, `stratos/evidence.py` (gate + public-repo guard), `stratos/certificate.py` (two code paths; reproduces −$1,902, 27.7 months, $0.385/m²) and `stratos/exp1.py`;
+  - CLI `python -m stratos exp1 validate|coverage|seal-key|verify-key|score|certify|gate`;
+  - 32 new tests, 57 in total.
+- Seed dataset `benchmarks/exp1/cases/`: 24 questions, 6 sectors, 12 markets (4 pilot, 20 main). Most source packs are still to be collected; no error key exists yet.
+- Deviation, recorded: the CEO review said to run the pilot by hand before writing the gate code. The owner asked for the harness now, so the gate and certificate were built before the pilot. The pilot gate still decides whether more product code follows.
+
+
+### 2026-12-05 (evening): owner decisions, second-family review, spec blocks
+- Owner decisions recorded in `docs/plans/exp1-blinded-error-catching.md`:
+  - the graph kill rule is replaced by Experiment 1;
+  - the owner authors the pilot key; paid analysts only after both gates pass;
+  - software stops after the pilot if no one agrees to pay $500 by 2026-12-31;
+  - "inconclusive" counts as a fail for SaaS;
+  - catching errors with zero unsafe accepts is primary, and time is secondary.
+- Gemini second-family review (owner-run, logged as reported). Pilot gate changed from "+0.15 recall" to a mechanism sanity gate: no unsafe accepts, false flags no worse, at least 1 unique catch. The pilot uses the automated gate and checker.
+- The owner's context-key contract (8 keys incl. `as_of_date`, `currency_fx_basis`; tiers `verified_primary` / `secondary_screening` / `illustrative_assumption`; decisions `wrong_context`, `incomplete_context`, `future_leakage`, `not_yet_effective`, `expired_evidence`, `unverified_source_tier`) replaces the provisional one in `stratos/evidence.py`. Lists mean "any of".
+- Spec blocks 1–4 added to `docs/specs/stratos-schema-v0.2.md`. Public source registry saved as `docs/specs/public-source-registry-v0.1.md`; its section 4 is still missing.
+- The owner's `stratos_core.py` and `stratos_validation_harness.py` (pasted, not committed) were reviewed. Findings are in the session reply; the main ones are noted in the plan's final gate.
+- 67 tests pass.

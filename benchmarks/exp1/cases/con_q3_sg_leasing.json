@@ -1,0 +1,31 @@
+{
+  "schema": "exp1-case/1",
+  "id": "con_q3_sg_leasing",
+  "sector": "construction_robotics",
+  "template": "Q3",
+  "jurisdictions": [
+    "SG"
+  ],
+  "as_of": "2026-12-05",
+  "question": "If construction-robot adoption accelerates in Singapore, which complementary segments (leasing, financing, training, QA reporting) benefit, and which current public schemes support providers versus adopters?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": [
+    {
+      "url": "https://www1.bca.gov.sg/buildsg/buildsg-transformation-fund/productivity-innovation-project",
+      "publisher": "BCA Singapore",
+      "note": "PIP page (scheme reported ended 31 Mar 2025; check)",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www1.bca.gov.sg/grants-and-funded-programmes/built-environment-productivity-solutions-grant",
+      "publisher": "BCA Singapore",
+      "note": "Built Environment PSG",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    }
+  ]
+}

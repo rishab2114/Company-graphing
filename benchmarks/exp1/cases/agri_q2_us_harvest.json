@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "agri_q2_us_harvest",
+  "sector": "agricultural_robotics",
+  "template": "Q2",
+  "jurisdictions": [
+    "US"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Is manual fresh-fruit harvesting in the US exposed to robotic substitution on labour cost alone? Separate wage rates from loaded labour cost and seasonal from annual figures.",
+  "set": "pilot",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

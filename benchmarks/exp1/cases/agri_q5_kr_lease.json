@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "agri_q5_kr_lease",
+  "sector": "agricultural_robotics",
+  "template": "Q5",
+  "jurisdictions": [
+    "KR"
+  ],
+  "as_of": "2026-12-05",
+  "question": "For a leased agricultural robot in Korea with stated usage billings and a revenue split between maker and lessor, is the lessor's cash flow after debt service positive?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

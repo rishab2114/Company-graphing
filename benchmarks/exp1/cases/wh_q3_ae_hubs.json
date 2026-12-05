@@ -1,0 +1,17 @@
+{
+  "schema": "exp1-case/1",
+  "id": "wh_q3_ae_hubs",
+  "sector": "warehouse_automation",
+  "template": "Q3",
+  "jurisdictions": [
+    "AE",
+    "SA"
+  ],
+  "as_of": "2026-12-05",
+  "question": "If logistics hubs in the UAE and Saudi Arabia automate, which complementary segments benefit, and is the driver labour cost or something else?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

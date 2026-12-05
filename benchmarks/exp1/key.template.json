@@ -1,0 +1,19 @@
+{
+  "schema": "exp1-key/1",
+  "salt": "REPLACE-WITH-32-RANDOM-CHARACTERS",
+  "note": "TEMPLATE ONLY. The real key is written by the key author (not the STRATOS operator), kept out of git (see .gitignore), sealed with `python -m stratos exp1 seal-key key.json > key.sha256`, and committed only after scoring.",
+  "cases": {
+    "example_case": [
+      {
+        "id": "t1",
+        "in_ontology": true,
+        "description": "example: grant counted as supplier revenue (entity_role)"
+      },
+      {
+        "id": "t2",
+        "in_ontology": false,
+        "description": "example: arithmetic error in market size"
+      }
+    ]
+  }
+}

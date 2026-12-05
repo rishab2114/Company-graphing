@@ -1,0 +1,17 @@
+{
+  "schema": "exp1-case/1",
+  "id": "con_q5_au_partner_fleet",
+  "sector": "construction_robotics",
+  "template": "Q5",
+  "jurisdictions": [
+    "AU"
+  ],
+  "as_of": "2026-12-05",
+  "question": "For a partner-financed tile-grouting robot fleet in Australia (asset ~USD 12k, 8%/36-month loan, 65/35 operator/partner split of usage billings), is the partner's annual cash flow positive, and what split is break-even?",
+  "set": "pilot",
+  "primary_eligible": false,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": [],
+  "note": "Fabrica-derived (owner's example): pilot only, excluded from primary analysis (CEO amendment F4)."
+}

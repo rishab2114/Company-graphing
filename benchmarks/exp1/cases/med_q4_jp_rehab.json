@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "med_q4_jp_rehab",
+  "sector": "medical_devices",
+  "template": "Q4",
+  "jurisdictions": [
+    "JP"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which industrial exoskeleton capabilities transfer to rehabilitation robotics in Japan, and what regulatory and incumbent barriers apply?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

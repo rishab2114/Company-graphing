@@ -1,0 +1,13 @@
+{
+  "_about": "Template for historical benchmark cases. Fill with real, sourced decisions only. Include failed expansions as well as successes. Each outcome needs a source recorded in the notes.",
+  "cases": [
+    {
+      "id": "example-company-2023-entry",
+      "company": "node id of the company in the graph",
+      "decision_date": "YYYY-MM-DD",
+      "candidates": ["industry node ids the company could have entered"],
+      "outcomes": {"industry_id": "success | failure | not_attempted"},
+      "notes": "sources for the outcomes"
+    }
+  ]
+}

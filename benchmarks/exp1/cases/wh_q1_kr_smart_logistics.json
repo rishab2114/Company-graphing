@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "wh_q1_kr_smart_logistics",
+  "sector": "warehouse_automation",
+  "template": "Q1",
+  "jurisdictions": [
+    "KR"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which Korean public support schemes for logistics automation can a foreign AMR supplier benefit from directly, and which only through a local adopter?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

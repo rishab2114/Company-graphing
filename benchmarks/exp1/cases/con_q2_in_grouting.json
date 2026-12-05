@@ -1,0 +1,26 @@
+{
+  "schema": "exp1-case/1",
+  "id": "con_q2_in_grouting",
+  "sector": "construction_robotics",
+  "template": "Q2",
+  "jurisdictions": [
+    "IN",
+    "US",
+    "AU"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Is manual tile grouting in India, the US and Australia exposed to substitution by grouting robots on labour savings alone? State the unit basis of each number.",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": [
+    {
+      "url": "https://www.bls.gov/oes/2023/may/oes472044.htm",
+      "publisher": "US BLS",
+      "note": "Tile and stone setters OES May 2023 (wage, not loaded cost)",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    }
+  ]
+}
