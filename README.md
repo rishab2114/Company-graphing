@@ -85,3 +85,10 @@ benchmarks/   templates for historical cases and external rankings
 docs/         PROPOSAL.md
 tests/        pytest suite (synthetic fixtures only)
 ```
+
+## Local hybrid ingestion
+
+Run `python -m stratos ingest --help` for the SQLite prototype. It supports
+on-demand Federal Register, OpenAlex and public URL imports, SHA-256 receipts,
+BM25 search and source-linked activity and authority checks. See the
+[setup, theme taxonomy and India workflow](docs/specs/minimal-hybrid-ingestion.md).

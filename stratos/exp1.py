@@ -104,24 +104,79 @@ def coverage(cases: list[dict], min_per_cell: int = 1) -> dict:
 
 # --- sealed key ----------------------------------------------------------------
 
+def _trap_manifest(traps: list[dict], where: str) -> dict:
+    manifest = {}
+    for trap in traps:
+        trap_id = trap.get("id")
+        source = trap.get("source", "key")
+        if not isinstance(trap_id, str) or not trap_id or trap_id in manifest:
+            raise ValueError(f"{where}: trap IDs must be non-empty and unique")
+        if type(trap.get("in_ontology")) is not bool or source not in ("key", "adjudicated"):
+            raise ValueError(f"{where}: trap {trap_id} needs valid in_ontology and source fields")
+        manifest[trap_id] = (trap["in_ontology"], source)
+    return manifest
+
+
+def _key_manifest(raw: bytes) -> dict:
+    key = json.loads(raw)
+    if not isinstance(key, dict) or key.get("schema") != KEY_SCHEMA:
+        raise ValueError(f"key schema must be {KEY_SCHEMA!r}")
+    salt = key.get("salt", "")
+    if not isinstance(salt, str) or len(salt) < 16 or salt.upper().startswith("REPLACE"):
+        raise ValueError("key needs a random 'salt' of at least 16 characters (not the template value)")
+    cases = key.get("cases")
+    if not isinstance(cases, dict) or not cases:
+        raise ValueError("key needs a non-empty cases manifest")
+    for cid, traps in cases.items():
+        if not isinstance(traps, list) or any(not isinstance(t, dict) or
+               not isinstance(t.get("description"), str) or not t["description"].strip() for t in traps):
+            raise ValueError(f"key case {cid}: each trap needs a description")
+    return {cid: _trap_manifest(traps, f"key case {cid}") for cid, traps in cases.items()}
+
+
+def _sealed_digest(expected_sha: str) -> str:
+    match = re.fullmatch(r"([0-9a-fA-F]{64})(?:[ \t]+[^\r\n]+)?", expected_sha.strip())
+    if match is None:
+        raise ValueError("expected one sealed SHA-256 digest")
+    return match.group(1).lower()
+
+
 def seal_key(path: str | Path) -> str:
     """SHA-256 of the key file's exact bytes, after checking its form."""
     raw = Path(path).read_bytes()
-    key = json.loads(raw)
-    if key.get("schema") != KEY_SCHEMA:
-        raise ValueError(f"key schema must be {KEY_SCHEMA!r}")
-    salt = str(key.get("salt", ""))
-    if len(salt) < 16 or salt.upper().startswith("REPLACE"):
-        raise ValueError("key needs a random 'salt' of at least 16 characters (not the template value)")
-    for cid, traps in key.get("cases", {}).items():
-        for t in traps:
-            if not {"id", "in_ontology", "description"} <= set(t):
-                raise ValueError(f"key case {cid}: each trap needs id, in_ontology and description")
+    _key_manifest(raw)
     return hashlib.sha256(raw).hexdigest()
 
 
 def verify_key(path: str | Path, expected_sha: str) -> bool:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected_sha.strip().split()[0]
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest() == _sealed_digest(expected_sha)
+
+
+def _bind_key(data: dict, expected_key_sha: str, key_path: str | Path) -> None:
+    expected = _sealed_digest(expected_key_sha)
+    raw = Path(key_path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("key file does not match the sealed key hash")
+    if data.get("key_sha256") != expected:
+        raise ValueError("scores.key_sha256 does not match the sealed key hash")
+    manifest = _key_manifest(raw)
+    seen = set()
+    for case in data.get("cases", []):
+        cid = case["id"]
+        if cid in seen or cid not in manifest:
+            raise ValueError(f"duplicate or unsealed scored case: {cid}")
+        seen.add(cid)
+        traps = _trap_manifest(case.get("traps", []), f"scores case {cid}")
+        expected_traps = manifest[cid]
+        if traps != expected_traps:
+            extra, missing = sorted(traps.keys() - expected_traps.keys()), sorted(expected_traps.keys() - traps.keys())
+            raise ValueError(f"case {cid}: scored traps differ from sealed key (extra={extra}, missing={missing}; "
+                             "check trap source and ontology flags if IDs match)")
+        for card in case.get("cards", []):
+            if set(card.get("labels", {})) != set(traps):
+                raise ValueError(f"case {cid}: card {card.get('card_id', '?')} labels differ from sealed trap IDs")
+    if missing_cases := manifest.keys() - seen:
+        raise ValueError(f"scores are missing sealed cases: {', '.join(sorted(missing_cases))}")
 
 
 # --- scoring ---------------------------------------------------------------------
@@ -168,11 +223,13 @@ def _summary(diffs: list[float]) -> dict:
     return res
 
 
-def score(data: dict, expected_key_sha: str | None = None) -> dict:
+def score(data: dict, expected_key_sha: str | None = None, *, key_path: str | Path | None = None) -> dict:
     if data.get("schema") != SCORES_SCHEMA:
         raise ValueError(f"scores schema must be {SCORES_SCHEMA!r}")
-    if expected_key_sha and data.get("key_sha256") != expected_key_sha:
-        raise ValueError("scores.key_sha256 does not match the sealed key hash")
+    if (expected_key_sha is None) != (key_path is None):
+        raise ValueError("provide both the sealed key hash and the key manifest for sealed scoring")
+    if key_path is not None:
+        _bind_key(data, expected_key_sha, key_path)
     treat = data.get("primary", {}).get("treatment", "D")
     ctrl = data.get("primary", {}).get("control", "B")
 
@@ -301,7 +358,9 @@ def _decide(recall: dict, precision: dict, t_minutes, c_minutes) -> dict:
     if ci is None:
         return {"result": "inconclusive", "why": recall.get("note", "no interval")}
     p_ci = precision.get("bootstrap_ci90")
-    precision_ok = p_ci is None or p_ci[0] > NON_INFERIORITY
+    if precision["n"] < stats.MIN_N or p_ci is None:
+        return {"result": "inconclusive", "why": f"need at least {stats.MIN_N} paired precision scores"}
+    precision_ok = p_ci[0] > NON_INFERIORITY
     if ci[0] > 0 and precision_ok:
         return {"result": "pass_a", "why": "recall CI above 0 and precision not worse"}
     time_ok = (t_minutes is not None and c_minutes not in (None, 0)

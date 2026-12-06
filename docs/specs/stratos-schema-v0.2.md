@@ -150,7 +150,14 @@ The guard (`evidence.assert_public`, implemented) fails closed: a top-level reco
 Caution: a real Tier 2 block must never sit inside a `tier_1_public` record. The example is only safe because its values are illustrative and marked so. In a real profile the Tier 2 block is stored separately with `public_repo_allowed: false`.
 
 ## 4. Economic certificate (implemented, `stratos.certificate.v0.1`)
-Fields: `input_hashes` (canonical SHA-256 of the ledger and each atom), `context_check_results` (gate output; any `wrong_context` fails the certificate), `assumptions_ledger` (every value with unit and source; money as strings; floats rejected), `computed_metrics`, `checks` (`partner_cash_flow_positive`, `operator_payback` finite/never, `fleet_within_production_capacity` when given), `independent_checker_status` (`failed`, `code_paths_agree_human_pending`, `passed`).
+The certificate records the assumption ledger, component checks, computed metrics,
+and canonical SHA-256 hashes for the ledger and each uniquely identified atom.
+A `currency_mismatch` violation blocks calculation when monetary inputs mix
+currencies or use the wrong time basis. A `passed` result requires
+`arithmetic_verified`, `evidence_complete`, `commercial_viable` and human
+recomputation. Evidence completeness requires at least one atom and a matching
+compatible context check for every atom. Commercial viability requires positive
+cash flow for both operator and partner.
 
 Two code paths (Decimal closed form; float month-by-month loop) must agree within 1 cent. `passed` also requires a human recompute by someone other than the STRATOS operator.
 

@@ -6,3 +6,11 @@ __pycache__/
 # Sealed error key: never commit before scoring
 benchmarks/exp1/key.json
 benchmarks/exp1/**/key.json
+
+# Local public-source cache
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

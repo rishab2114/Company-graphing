@@ -28,9 +28,16 @@ must use the same pack.
 ## Running the key and scoring
 ```
 python -m stratos exp1 seal-key key.json > benchmarks/exp1/key.sha256   # key author, before runs
-python -m stratos exp1 score scores.json --key-sha benchmarks/exp1/key.sha256 \
+python -m stratos exp1 score scores.json --key-sha benchmarks/exp1/key.sha256 --key key.json \
     --cases benchmarks/exp1/cases --report report.md
 python -m stratos exp1 verify-key key.json benchmarks/exp1/key.sha256   # after scoring
 python -m stratos exp1 certify benchmarks/exp1/examples/fabrica_ledger.json \
     --atoms benchmarks/exp1/examples/citf_atoms.json
 ```
+
+Sealed scoring requires the private key file to verify its exact bytes and bind every
+scored case, trap ID, trap classification and card label to that manifest. Keep
+the manifest out of Git. Reviewers can submit their labels while blinded, then
+the key holder runs the scorer locally. Keep post-seal adjudicated discoveries
+in a separate exploratory analysis. The go decision requires at least six paired
+precision scores as well as the recall and unsafe-accept gates.

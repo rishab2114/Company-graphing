@@ -144,16 +144,84 @@ def test_certificate_golden_values():
     assert m["max_operator_share_partner_breakeven"] == "0.4990"
     assert c["checker"]["disagreements"] == {}
     assert c["checks"]["partner_cash_flow_positive"] is False
-    assert c["independent_checker_status"] == "code_paths_agree_human_pending"
+    assert c["independent_checker_status"] == "failed"
+    assert c["arithmetic_verified"] and not c["commercial_viable"] and not c["evidence_complete"]
 
 
-def test_certificate_passed_needs_human_and_wrong_context_fails():
+def _compatible_atoms():
+    bundle = _bundle()
+    claim = bundle["question"]
+    return claim, [
+        {"atom_id": "first", "context": claim["context"]},
+        {"atom_id": "second", "context": claim["context"]},
+    ]
+
+
+def _viable_ledger():
     ledger = cert.load_ledger(LEDGER)
+    next(row for row in ledger["assumptions"] if row["name"] == "operator_share")["value"] = "0.4"
+    return ledger
+
+
+def test_currency_mismatch_disables_calculation():
+    ledger = cert.load_ledger(LEDGER)
+    next(row for row in ledger["assumptions"] if row["name"] == "asset_cost")["unit"] = "EUR"
+    c = cert.certify(ledger)
+    assert c["independent_checker_status"] == "failed"
+    assert c["violations"][0]["code"] == "currency_mismatch"
+    assert c["computed_metrics"] == {} and not c["arithmetic_verified"]
+
+
+def test_monetary_unit_period_is_checked_and_currency_is_normalized():
+    ledger = _viable_ledger()
+    revenue = next(row for row in ledger["assumptions"] if row["name"] == "annual_gross_billings")
+    revenue["unit"] = "usd per year"
+    assert cert.certify(ledger)["arithmetic_verified"]
+    revenue["unit"] = "USD/month"
+    c = cert.certify(ledger)
+    assert c["violations"][0]["invalid_unit_basis"] == ["annual_gross_billings"]
+
+
+def test_atom_ids_are_hashed_without_collision():
+    claim, atoms = _compatible_atoms()
+    atoms.append({"id": "legacy", "context": claim["context"]})
+    c = cert.certify(_viable_ledger(), atoms=atoms, claim=claim)
+    assert set(c["input_hashes"]) == {"ledger", "atom:first", "atom:second", "atom:legacy"}
+    assert c["evidence_complete"]
+
+
+@pytest.mark.parametrize("extra,error", [
+    ({}, "needs an atom_id or id"), ({"id": "first"}, "duplicate evidence atom ID"),
+])
+def test_invalid_atom_ids_fail(extra, error):
+    claim, atoms = _compatible_atoms()
+    with pytest.raises(ValueError, match=error):
+        cert.certify(_viable_ledger(), atoms=[*atoms, extra], claim=claim)
+
+
+def test_certificate_pass_requires_evidence_viability_and_human_recompute():
+    claim, atoms = _compatible_atoms()
+    ledger = _viable_ledger()
+    assert cert.certify(ledger, atoms=atoms, claim=claim)["independent_checker_status"] == "code_paths_agree_human_pending"
     ledger["human_recompute"] = {"by_role": "key author", "matches": True}
-    assert cert.certify(ledger)["independent_checker_status"] == "passed"
+    c = cert.certify(ledger, atoms=atoms, claim=claim)
+    assert c["independent_checker_status"] == "passed"
+    assert c["arithmetic_verified"] and c["commercial_viable"] and c["evidence_complete"]
+    c = cert.certify(ledger)
+    assert c["independent_checker_status"] == "failed"
+    assert c["commercial_viable"] and not c["evidence_complete"]
+    assert cert.certify(ledger, atoms=atoms)["independent_checker_status"] == "failed"
+
+    bad = cert.load_ledger(LEDGER)
+    bad["human_recompute"] = ledger["human_recompute"]
+    c = cert.certify(bad, atoms=atoms, claim=claim)
+    assert c["independent_checker_status"] == "failed"
+    assert c["evidence_complete"] and not c["commercial_viable"]
+
     b = _bundle()
-    checks = [ev.verify_evidence_compatibility(b["question"], a) for a in b["atoms"]]
-    assert cert.certify(ledger, checks, b["atoms"])["independent_checker_status"] == "failed"
+    c = cert.certify(ledger, atoms=b["atoms"], claim=b["question"])
+    assert c["context_check_results"][0]["decision"] == "wrong_context"
+    assert not c["evidence_complete"] and c["independent_checker_status"] == "failed"
 
 
 def test_payback_never_when_cash_not_positive():
@@ -248,7 +316,7 @@ def _scores(n_cases=8, d_caught=3, b_caught=1):
 
 
 def test_score_pass_a_and_exclusions():
-    r = exp1.score(_scores(), expected_key_sha="abc")
+    r = exp1.score(_scores())
     assert r["decision"]["result"] == "pass_a" and r["decision"]["go"] is True
     assert r["recall_paired"]["n"] == 8 and r["recall_paired"]["mean_diff"] == pytest.approx(2 / 3)
     assert r["arm_recall"]["key_in_ontology"]["D"]["mean_recall"] == 1.0
@@ -256,6 +324,61 @@ def test_score_pass_a_and_exclusions():
     assert {e["case"] for e in r["excluded_cases"]} == {"fab"}
     assert r["minutes_excluded_null"] == 24
     assert r["median_verification_minutes"]["D"] == 10
+
+
+def test_zero_paired_precision_blocks_go():
+    r = exp1.score(_scores(n_cases=8, d_caught=3, b_caught=0))
+    assert r["recall_paired"]["n"] == 8 and r["precision_paired"]["n"] == 0
+    assert r["decision"]["result"] == "inconclusive" and not r["decision"]["go"]
+
+
+def _sealed_scores(tmp_path):
+    scores = _scores()
+    manifest = {case["id"]: [dict(trap, description=trap["id"]) for trap in case["traps"]]
+                for case in scores["cases"]}
+    key = tmp_path / "key.json"
+    key.write_text(json.dumps({"schema": "exp1-key/1", "salt": "test-salt-for-key-sealing", "cases": manifest}))
+    scores["key_sha256"] = exp1.seal_key(key)
+    return scores, key
+
+
+@pytest.mark.parametrize("change,error", [
+    ("extra", "extra="), ("missing", "missing="), ("label", "labels differ"),
+    ("flags", "ontology flags"), ("file_hash", "key file does not match"),
+    ("score_hash", "scores.key_sha256 does not match"),
+])
+def test_sealed_scoring_rejects_unbound_input(tmp_path, change, error):
+    scores, key = _sealed_scores(tmp_path)
+    sha = scores["key_sha256"]
+    assert exp1.score(scores, sha, key_path=key)["decision"]["go"]
+    case = scores["cases"][0]
+    if change == "extra":
+        case["traps"].append({"id": "extra", "in_ontology": True})
+    elif change == "missing":
+        case["traps"].pop()
+    elif change == "label":
+        case["cards"][0]["labels"]["extra"] = {"final": "caught"}
+    elif change == "flags":
+        case["traps"][0]["in_ontology"] = False
+    elif change == "file_hash":
+        key.write_text(key.read_text() + "\n")
+    elif change == "score_hash":
+        scores["key_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match=error):
+        exp1.score(scores, sha, key_path=key)
+
+
+def test_cli_sealed_scoring_requires_key_and_hash(tmp_path, capsys):
+    scores, key = _sealed_scores(tmp_path)
+    path = tmp_path / "scores.json"
+    path.write_text(json.dumps(scores))
+    sha = tmp_path / "key.sha256"
+    sha.write_text(scores["key_sha256"] + "  key.json\n")
+    args = ["exp1", "score", str(path), "--key-sha", str(sha)]
+    with pytest.raises(SystemExit, match="provide both"):
+        main(args)
+    assert main([*args, "--key", str(key)]) == 0
+    assert json.loads(capsys.readouterr().out)["decision"]["go"]
 
 
 def test_score_small_n_inconclusive_and_ties():

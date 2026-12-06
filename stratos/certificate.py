@@ -18,8 +18,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from decimal import ROUND_HALF_EVEN, Decimal, getcontext
 from pathlib import Path
+
+from .evidence import verify_evidence_compatibility
 
 getcontext().prec = 34
 
@@ -28,6 +31,14 @@ REQUIRED = ("asset_cost", "annual_rate", "loan_months", "annual_gross_billings",
             "operator_share", "partner_direct_cost_annual", "operator_support_cost_annual")
 OPTIONAL = ("recovery_months", "monthly_service_cost", "monthly_units",
             "fleet_size", "production_capacity")
+MONEY_BASIS = {
+    "asset_cost": "",
+    "annual_gross_billings": "/year",
+    "partner_direct_cost_annual": "/year",
+    "operator_support_cost_annual": "/year",
+    "monthly_service_cost": "/month",
+}
+BASIS_ALIASES = {"/yr": "/year", "/annum": "/year", "/mo": "/month"}
 CENT = Decimal("0.01")
 TOLERANCE = Decimal("0.01")
 
@@ -154,11 +165,58 @@ def _q(x: Decimal | None, places: str = "0.01") -> str | None:
     return None if x is None else str(x.quantize(Decimal(places), rounding=ROUND_HALF_EVEN))
 
 
-def certify(ledger: dict, atom_checks: list[dict] | None = None, atoms: list[dict] | None = None) -> dict:
-    """Build the certificate. ``atom_checks`` are outputs of
-    ``evidence.verify_evidence_compatibility`` for every atom used."""
+def _currency_violations(ledger: dict) -> list[dict]:
+    units = {}
+    currencies = set()
+    invalid = []
+    for item in ledger["assumptions"]:
+        name, unit = item["name"], item["unit"]
+        if name not in MONEY_BASIS:
+            continue
+        units[name] = unit
+        normalized = re.sub(r"\s*(?:/|\bper\b)\s*", "/", unit.strip().lower()) if isinstance(unit, str) else ""
+        match = re.fullmatch(r"([a-z]{3})(/[a-z]+)?", normalized)
+        if match:
+            currency, basis = match.group(1), match.group(2) or ""
+            currencies.add(currency.upper())
+            if BASIS_ALIASES.get(basis, basis) == MONEY_BASIS[name]:
+                continue
+        invalid.append(name)
+    if invalid or len(currencies) != 1:
+        return [{"code": "currency_mismatch", "units": units, "invalid_unit_basis": invalid}]
+    return []
+
+
+def _atom_hashes(atoms: list[dict]) -> dict:
+    hashes = {}
+    for atom in atoms:
+        atom_id = atom.get("atom_id") or atom.get("id")
+        if (isinstance(atom_id, bool) or not isinstance(atom_id, (str, int))
+                or not str(atom_id).strip()):
+            raise ValueError("each evidence atom needs an atom_id or id")
+        key = f"atom:{atom_id}"
+        if key in hashes:
+            raise ValueError(f"duplicate evidence atom ID: {atom_id}")
+        hashes[key] = canonical_hash(atom)
+    return hashes
+
+
+def certify(ledger: dict, atom_checks: list[dict] | None = None, atoms: list[dict] | None = None,
+            *, claim: dict | None = None) -> dict:
+    """Compare the calculations, then check evidence, viability and human recomputation."""
     v = _values(ledger)
-    m1, m2 = _path1(v), _path2(v)
+    atoms = atoms or []
+    atom_hashes = _atom_hashes(atoms)
+    if claim is not None:
+        atom_checks = [verify_evidence_compatibility(claim, atom) for atom in atoms]
+    atom_checks = atom_checks or []
+    evidence_complete = (
+        bool(atoms) and len(atom_checks) == len(atoms)
+        and {f"atom:{check.get('atom')}" for check in atom_checks} == set(atom_hashes)
+        and all(check.get("decision") == "compatible" for check in atom_checks)
+    )
+    violations = _currency_violations(ledger)
+    m1, m2 = ({}, {}) if violations else (_path1(v), _path2(v))
     diffs = {}
     for k in m1:
         a, b = m1[k], m2.get(k)
@@ -173,32 +231,39 @@ def certify(ledger: dict, atom_checks: list[dict] | None = None, atoms: list[dic
               "required_fee_per_unit_for_recovery": "0.001"}
     metrics = {k: _q(x, places.get(k, "0.01")) for k, x in m1.items()}
 
-    checks = {"partner_cash_flow_positive": m1["partner_annual_cash_after_debt"] > 0,
-              "operator_payback": "never" if m1["operator_cash_payback_months"] is None else "finite"}
+    arithmetic_verified = bool(m1) and not diffs
+    partner_positive = bool(m1) and m1["partner_annual_cash_after_debt"] > 0
+    operator_positive = bool(m1) and m1["operator_annual_cash_contribution"] > 0
+    commercial_viable = partner_positive and operator_positive
+    checks = {
+        "partner_cash_flow_positive": partner_positive,
+        "operator_cash_flow_positive": operator_positive,
+        "operator_payback": ("finite" if operator_positive else "never") if m1 else None,
+    }
     if "fleet_size" in v and "production_capacity" in v:
         checks["fleet_within_production_capacity"] = v["fleet_size"] <= v["production_capacity"]
     warnings = []
-    if not checks["partner_cash_flow_positive"]:
-        ms = m1["max_operator_share_partner_breakeven"]
-        warnings.append("partner cash flow after debt service is not positive at this split; "
-                        f"operator share must be below {_q(ms, '0.0001')} for the partner to break even")
-    atom_checks = atom_checks or []
-    wrong = [c for c in atom_checks if c.get("decision") != "compatible"]
-    if wrong:
-        warnings.append(f"{len(wrong)} input atom(s) failed the context gate "
-                        f"({', '.join(sorted({c.get('decision') for c in wrong}))}); certificate is not valid")
+    if violations:
+        warnings.append("currency_mismatch: use one currency and the required monetary unit for each input")
+    if m1 and not partner_positive:
+        max_share = _q(m1["max_operator_share_partner_breakeven"], "0.0001")
+        warnings.append("partner cash flow after debt service is not positive at this split"
+                        + (f"; operator share must be below {max_share} for positive partner cash flow"
+                           if max_share is not None else ""))
+    if m1 and not operator_positive:
+        warnings.append("operator cash contribution is not positive")
+    if not evidence_complete:
+        warnings.append("evidence is incomplete: each input atom needs a matching compatible context check")
 
     human = ledger.get("human_recompute")
-    if diffs or wrong:
+    if not (arithmetic_verified and evidence_complete and commercial_viable):
         status = "failed"
     elif human and human.get("matches") is True and human.get("by_role"):
         status = "passed"
     else:
         status = "code_paths_agree_human_pending"
 
-    hashes = {"ledger": canonical_hash({k: ledger[k] for k in ledger if k != "human_recompute"})}
-    for a in atoms or []:
-        hashes[f"atom:{a.get('id')}"] = canonical_hash(a)
+    hashes = {"ledger": canonical_hash({k: ledger[k] for k in ledger if k != "human_recompute"}), **atom_hashes}
     ledger_rows = [{k: a[k] for k in ("name", "value", "unit", "source")} for a in ledger["assumptions"]]
     return {
         "schema": SCHEMA,
@@ -208,6 +273,10 @@ def certify(ledger: dict, atom_checks: list[dict] | None = None, atoms: list[dic
         "rounding": "full precision inside; ROUND_HALF_EVEN at output",
         "computed_metrics": metrics,
         "checks": checks,
+        "violations": violations,
+        "arithmetic_verified": arithmetic_verified,
+        "evidence_complete": evidence_complete,
+        "commercial_viable": commercial_viable,
         "warnings": warnings,
         "checker": {"method": "path 2: float month-by-month loan loop (bisection), separate from path 1",
                     "max_tolerance": str(TOLERANCE), "disagreements": diffs,

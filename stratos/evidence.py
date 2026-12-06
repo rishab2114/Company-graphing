@@ -57,7 +57,7 @@ def verify_evidence_compatibility(claim: dict, evidence: dict) -> dict:
     Otherwise ``compatible``.
     """
     c, e = claim.get("context", {}), evidence.get("context", {})
-    atom_id = evidence.get("atom_id", evidence.get("id"))
+    atom_id = evidence.get("atom_id") or evidence.get("id")
 
     def out(decision, fields):
         return {"atom": atom_id, "decision": decision, "fields": fields}

@@ -5,6 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import sqlite3
+from contextlib import closing
+from pathlib import Path
 from datetime import date
 
 from . import benchmark as bm
@@ -15,6 +18,7 @@ from .spillover import propagate
 from . import certificate as cert
 from . import evidence as ev
 from . import exp1
+from . import db, ingest_api, ingest_url
 
 DISCLAIMER = (
     "Scores rank hypotheses by how well the graph supports them. They use "
@@ -158,8 +162,8 @@ def _cmd_exp1_score(args) -> int:
     sha = None
     if args.key_sha:
         with open(args.key_sha, encoding="utf-8") as fh:
-            sha = fh.read().strip().split()[0]
-    result = exp1.score(data, sha)
+            sha = fh.read()
+    result = exp1.score(data, sha, key_path=args.key)
     cov = exp1.coverage(exp1.load_cases(args.cases)) if args.cases else None
     if args.report:
         with open(args.report, "w", encoding="utf-8") as fh:
@@ -172,13 +176,9 @@ def _cmd_exp1_score(args) -> int:
 
 def _cmd_exp1_certify(args) -> int:
     ledger = cert.load_ledger(args.ledger)
-    checks, atoms = [], []
-    if args.atoms:
-        bundle = ev.load_public_json(args.atoms)
-        atoms = bundle.get("atoms", [])
-        question = bundle.get("question", {"context": {}})
-        checks = [ev.verify_evidence_compatibility(question, a) for a in atoms]
-    print(json.dumps(cert.certify(ledger, checks, atoms), indent=2))
+    bundle = ev.load_public_json(args.atoms) if args.atoms else {}
+    result = cert.certify(ledger, atoms=bundle.get("atoms"), claim=bundle.get("question", {}))
+    print(json.dumps(result, indent=2))
     return 0
 
 
@@ -188,6 +188,91 @@ def _cmd_exp1_gate(args) -> int:
     out = [ev.verify_evidence_compatibility(question, a) for a in bundle.get("atoms", [])]
     print(json.dumps(out, indent=2))
     return 0
+
+
+def _json_file(path: str) -> dict:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    return data
+
+
+def _cmd_ingest(args) -> int:
+    with closing(db.connect(args.database)) as conn:
+        match args.ingest_cmd:
+            case "init":
+                result = {"database": args.database}
+            case "url":
+                result = ingest_url.ingest_url(conn, args.url, args.jurisdiction, args.theme,
+                                               ttl=args.ttl, refresh=args.refresh)
+            case "api":
+                result = ingest_api.ingest_api(conn, args.provider, args.query, args.theme,
+                                               limit=args.limit, ttl=args.ttl, refresh=args.refresh, mailto=args.mailto)
+            case "search":
+                result = db.search(conn, args.query, args.jurisdiction, args.theme,
+                                   args.limit, args.fresh_only)
+            case "atom":
+                atom = _json_file(args.file)
+                with conn:
+                    result = {"atom_id": db.add_reviewed_atom(conn, args.receipt, atom)}
+            case "gate":
+                result = db.check_claim(conn, args.atom, _json_file(args.claim))
+            case "link":
+                with conn:
+                    db.add_link(conn, args.atom, args.activity, args.authority,
+                                args.authority_jurisdiction, args.predicate, args.direction, args.note)
+                result = {"activity": args.activity, "output_label": "Discovered hypothesis"}
+            case "activity":
+                result = db.activity_links(conn, args.activity, args.jurisdiction)
+            case "india-jurisdictions":
+                result = [{"code": key, "name": label, "level": level}
+                          for key, (label, level) in db.INDIA_JURISDICTIONS.items()]
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _ingest_parser(sub):
+    parser = sub.add_parser("ingest", help="local source receipts, evidence search and activity links")
+    parser.add_argument("--database", default="stratos.sqlite3", help="local SQLite file")
+    actions = parser.add_subparsers(dest="ingest_cmd", required=True)
+    actions.add_parser("init", help="initialize the SQLite and FTS5 schema")
+    url = actions.add_parser("url", help="fetch or reuse a public URL snapshot")
+    url.add_argument("url")
+    url.add_argument("--jurisdiction", required=True)
+    api = actions.add_parser("api", help="fetch one page of official API metadata")
+    api.add_argument("provider", choices=ingest_api.ENDPOINTS)
+    api.add_argument("query")
+    api.add_argument("--limit", type=_positive, default=20)
+    api.add_argument("--mailto", help="OpenAlex contact email (defaults to STRATOS_OPENALEX_MAILTO)")
+    for source in (url, api):
+        source.add_argument("--theme", required=True, choices=db.THEMES)
+        source.add_argument("--ttl", type=int, default=ingest_url.DEFAULT_TTL, help="cache lifetime in seconds")
+        source.add_argument("--refresh", action="store_true", help="fetch again even if the cache is fresh")
+    search = actions.add_parser("search", help="BM25 evidence search")
+    search.add_argument("query")
+    search.add_argument("--jurisdiction")
+    search.add_argument("--theme", choices=db.THEMES)
+    search.add_argument("--limit", type=_positive, default=10)
+    search.add_argument("--fresh-only", action="store_true")
+    atom = actions.add_parser("atom", help="add a manually reviewed excerpt and context to a source receipt")
+    atom.add_argument("--receipt", required=True, type=_positive)
+    atom.add_argument("file")
+    gate = actions.add_parser("gate", help="compare a claim's context with a stored atom")
+    gate.add_argument("--atom", required=True, type=_positive)
+    gate.add_argument("claim", help="claim JSON with context")
+    link = actions.add_parser("link", help="attach a source atom to a candidate activity-authority link")
+    link.add_argument("--atom", required=True, type=_positive)
+    link.add_argument("--activity", required=True)
+    link.add_argument("--authority", required=True)
+    link.add_argument("--authority-jurisdiction", required=True)
+    link.add_argument("--predicate", required=True)
+    link.add_argument("--direction", type=int, choices=(-1, 0, 1), default=0)
+    link.add_argument("--note", required=True)
+    activity = actions.add_parser("activity", help="look up candidate rules and authorities for company work")
+    activity.add_argument("activity")
+    activity.add_argument("--jurisdiction")
+    actions.add_parser("india-jurisdictions", help="list India and ISO codes for its states and union territories")
+    parser.set_defaults(func=_cmd_ingest)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -246,7 +331,8 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(func=_cmd_exp1_verify)
     s = esub.add_parser("score", help="score reviewer labels and apply the decision rule")
     s.add_argument("scores")
-    s.add_argument("--key-sha", help="file holding the sealed key hash; must match scores.key_sha256")
+    s.add_argument("--key-sha", help="file holding the sealed key hash; requires --key")
+    s.add_argument("--key", help="private sealed key manifest; requires --key-sha")
     s.add_argument("--cases", help="case folder, to add dataset coverage to the report")
     s.add_argument("--report", help="write a Markdown report here")
     s.set_defaults(func=_cmd_exp1_score)
@@ -258,10 +344,11 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("atoms")
     s.set_defaults(func=_cmd_exp1_gate)
 
+    _ingest_parser(sub)
     args = p.parse_args(argv)
     try:
         return args.func(args)
-    except (GraphError, SearchLimitError, ValueError, OSError) as exc:
+    except (GraphError, SearchLimitError, ValueError, OSError, sqlite3.Error) as exc:
         raise SystemExit(f"stratos: {exc}")
 
 
