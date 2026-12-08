@@ -1,0 +1,251 @@
+[
+  {
+    "receipt_id": 19,
+    "source_locator": "EnterpriseSG, legacy MRA overview",
+    "title": "Legacy MRA ended for new applications",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": "2026-09-29",
+    "receipt_url": "https://www.enterprisesg.gov.sg/financial-support/market-readiness-assistance-grant",
+    "final_url": "https://www.enterprisesg.gov.sg/financial-support/market-readiness-assistance-grant",
+    "receipt_sha256": "a6c68960cfe50955b9881be8d4102ae1467ef4c8ad74dbcd0e751aa0a0b17739",
+    "retrieved_at": "2026-12-07T01:04:15.420368+00:00",
+    "checked_at": "2026-12-07T01:04:15.420368+00:00",
+    "expires_at": "2027-01-06T01:04:15.420368+00:00",
+    "atom_id": 37,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "legacy_mra_new_application",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "f4e2fbff3982d8e8d4e5f48e53d89bb50f03a6ffc2d9596fb3dbc47ed0a03d07"
+  },
+  {
+    "receipt_id": 16,
+    "source_locator": "EnterpriseSG EDGE FAQ, legacy transition and SFEC",
+    "title": "Legacy SFEC final claim deadline and EDGE exclusion",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": "2026-11-30",
+    "receipt_url": "https://cp.enterprisesg.gov.sg/resources/all-faqs/edge-grant",
+    "final_url": "https://cp.enterprisesg.gov.sg/resources/all-faqs/edge-grant",
+    "receipt_sha256": "6dd8ae42a4c4facdc4a6b3dffcad673e54285121773c20c25e54f28a31c0142e",
+    "retrieved_at": "2026-12-07T01:04:10.588284+00:00",
+    "checked_at": "2026-12-07T01:04:10.588284+00:00",
+    "expires_at": "2027-01-06T01:04:10.588284+00:00",
+    "atom_id": 38,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "legacy_sfec_final_claim",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "812d40f95234a27c1f75132d6bf3e387146f4ea464dcee006b10fc2a961efd54"
+  },
+  {
+    "receipt_id": 16,
+    "source_locator": "EnterpriseSG EDGE FAQ, payment and third-party submissions",
+    "title": "Applicant must submit and pay",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://cp.enterprisesg.gov.sg/resources/all-faqs/edge-grant",
+    "final_url": "https://cp.enterprisesg.gov.sg/resources/all-faqs/edge-grant",
+    "receipt_sha256": "6dd8ae42a4c4facdc4a6b3dffcad673e54285121773c20c25e54f28a31c0142e",
+    "retrieved_at": "2026-12-07T01:04:10.588284+00:00",
+    "checked_at": "2026-12-07T01:04:10.588284+00:00",
+    "expires_at": "2027-01-06T01:04:10.588284+00:00",
+    "atom_id": 39,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "edge_claim_submission",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "8371cdf8ba6b412e606cb37c39c082030b3c50be38eed92ce2a4a1e0da4a356a"
+  },
+  {
+    "receipt_id": 9,
+    "source_locator": "EnterpriseSG, Market Entry Setup eligibility",
+    "title": "Local ownership threshold",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "final_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "receipt_sha256": "74716bef9ecb311f343b2844386862d26e1e670463aff3df616c35620816b8b5",
+    "retrieved_at": "2026-12-07T01:04:02.936033+00:00",
+    "checked_at": "2026-12-07T01:04:02.936033+00:00",
+    "expires_at": "2027-01-06T01:04:02.936033+00:00",
+    "atom_id": 40,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "ultimate_local_ownership_share",
+      "unit_basis": "ownership_fraction",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "value": "0.30",
+    "excerpt_sha256": "4b06874f38ad7b3224b8377ff2f0bd01984c5a1d167606be0cf7cc89dec3aca6"
+  },
+  {
+    "receipt_id": 9,
+    "source_locator": "EnterpriseSG, Market Entry Setup eligibility",
+    "title": "No pre-application deposits",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "final_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "receipt_sha256": "74716bef9ecb311f343b2844386862d26e1e670463aff3df616c35620816b8b5",
+    "retrieved_at": "2026-12-07T01:04:02.936033+00:00",
+    "checked_at": "2026-12-07T01:04:02.936033+00:00",
+    "expires_at": "2027-01-06T01:04:02.936033+00:00",
+    "atom_id": 41,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "pre_application_deposit",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "fb54eb482cb3771ac655bb72c494725cf7034dcc654b2b26a7fc019cff6f9ec7"
+  },
+  {
+    "receipt_id": 9,
+    "source_locator": "EnterpriseSG, Market Entry Setup non-supportable activities, including GST",
+    "title": "Excluded expenses",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "final_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "receipt_sha256": "74716bef9ecb311f343b2844386862d26e1e670463aff3df616c35620816b8b5",
+    "retrieved_at": "2026-12-07T01:04:02.936033+00:00",
+    "checked_at": "2026-12-07T01:04:02.936033+00:00",
+    "expires_at": "2027-01-06T01:04:02.936033+00:00",
+    "atom_id": 42,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "grant_cost_scope",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "511faa8796e3a7c889a36faf744ccae44302d73effacd24477f9ed87e88281b9"
+  },
+  {
+    "receipt_id": 16,
+    "source_locator": "EnterpriseSG EDGE FAQ, claim availability",
+    "title": "Claim opening for non-digital and other activities",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "receipt_url": "https://cp.enterprisesg.gov.sg/resources/all-faqs/edge-grant",
+    "final_url": "https://cp.enterprisesg.gov.sg/resources/all-faqs/edge-grant",
+    "receipt_sha256": "6dd8ae42a4c4facdc4a6b3dffcad673e54285121773c20c25e54f28a31c0142e",
+    "retrieved_at": "2026-12-07T01:04:10.588284+00:00",
+    "checked_at": "2026-12-07T01:04:10.588284+00:00",
+    "expires_at": "2027-01-06T01:04:10.588284+00:00",
+    "atom_id": 43,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "edge_market_entry_claim_submission",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "38e39478202da21b7de892bb7825d54d52dcdf1dcb5061973da0465cb3846c2b"
+  },
+  {
+    "receipt_id": 9,
+    "source_locator": "EnterpriseSG, Market Entry Setup, Step 7",
+    "title": "PayNow and GIRO post-approval timelines",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "final_url": "https://cp.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup",
+    "receipt_sha256": "74716bef9ecb311f343b2844386862d26e1e670463aff3df616c35620816b8b5",
+    "retrieved_at": "2026-12-07T01:04:02.936033+00:00",
+    "checked_at": "2026-12-07T01:04:02.936033+00:00",
+    "expires_at": "2027-01-06T01:04:02.936033+00:00",
+    "atom_id": 44,
+    "context": {
+      "jurisdiction": "SG",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "market_entry",
+      "entity_role": [
+        "applicant_business"
+      ],
+      "metric_type": "post_approval_payment_timing",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "16c7cc0ae13dec0af0db5ce3bfb9122acfa682decafd3bc3ed253c710c41e082"
+  }
+]

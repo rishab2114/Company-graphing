@@ -1,0 +1,556 @@
+Business claim audit — Singapore, 7 December 2026
+
+REJECT
+ The claim is materially incorrect.
+
+The proposed funding arrangement is not available on the facts stated. There are multiple independently verifiable problems:
+
+The company has only 20% local ownership, below the 30% minimum for MRA and its successor EDGE.
+
+MRA ceased accepting new applications on 29 September 2026.
+
+The S$15,000 vendor deposit paid in November triggers the retrospective-application prohibition.
+
+A consultant cannot submit or manage the grant application on the company's behalf.
+
+GST and ordinary travel expenses are excluded from MRA support.
+
+Neither MRA nor EDGE provides the proposed 70% upfront cash advance.
+
+The old SFEC expired on 30 November 2026. The redesigned SFEC launched on 1 December 2026, but is a different workforce-transformation credit, not a mechanism for financing overseas market-entry costs.
+
+The relevant jurisdiction is Singapore, with the grant applicant being the Singapore-registered company. Overseas market-entry activity does not change the jurisdiction of the grant rules.
+
+Material errors and evidence
+1. Local ownership: 20% is insufficient
+Verified Fact
+
+Enterprise Singapore requires at least 30% direct or indirect local equity, held by Singapore citizens and/or permanent residents, determined by ultimate individual ownership.
+
+Claimed ownership: 20%.
+
+Required ownership: 30%.
+
+Shortfall: 10 percentage points.
+
+This requirement applies to both the former MRA scheme and the replacement EDGE grant.
+
+Calculated Result: The company fails the stated ownership threshold by 10 percentage points.
+
+Official sources:
+
+Enterprise Singapore — MRA Grant eligibility 
+
+Enterprise Singapore — EDGE Grant FAQ, eligibility 
+
+2. MRA was no longer accepting new applications
+Verified Fact
+
+The MRA programme ceased on 29 September 2026.
+
+From 30 September 2026, businesses were directed to the replacement EDGE grant.
+
+There is an important transitional distinction:
+
+Applications submitted before 30 September 2026 continue to be assessed under the original schemes.
+
+Existing approved projects can continue to completion and claim disbursement.
+
+New MRA applications cannot be submitted in December 2026.
+
+Therefore, a December 2026 MRA application is not possible.
+
+Official sources:
+
+Enterprise Singapore — MRA Grant 
+
+Enterprise Singapore — EDG transition announcement 
+
+Enterprise Singapore — EDGE Grant FAQ 
+
+3. November vendor deposit makes the proposed application retrospective
+Verified Fact
+
+Enterprise Singapore expressly defines retrospective applications to include cases where, before application submission:
+
+Payment has been made to a third-party consultant or vendor, including an initial deposit.
+
+A contractual agreement or purchase order has been signed.
+
+The stated S$15,000 payment in November 2026 therefore independently triggers the retrospective-application restriction.
+
+This applies to both:
+
+The former MRA requirements.
+
+The replacement EDGE requirements.
+
+The fact that the company intends to submit in December does not cure the problem.
+
+Important distinction: This does not automatically invalidate a genuinely pre-existing MRA application submitted before 30 September. It means the November deposit cannot support a new retrospective application under the stated circumstances.
+
+Official sources:
+
+Enterprise Singapore — MRA FAQ, retrospective applications 
+
+Enterprise Singapore — EDGE FAQ, retrospective applications 
+
+4. Consultant cannot submit the grant application or claim on the company's behalf
+Verified Fact
+
+The applicant is the Singapore-registered business entity, not its consultant.
+
+Enterprise Singapore's EDGE FAQ expressly provides that:
+
+The grant applicant company must apply.
+
+The applicant company must make payment for the project.
+
+Application and claim submissions must be made by the applicant through authorised employees or staff.
+
+Vendors, service providers and other third parties cannot submit applications or claims on the company's behalf.
+
+A consultant may provide professional services, prepare supporting documentation and assist with the project.
+
+However, that does not confer authority to act as the applicant for BGP submission purposes.
+
+The distinction is between administrative assistance and formal submission.
+
+Official source:
+
+- Enterprise Singapore — EDGE Grant FAQ, applicant responsibilities 
+
+5. GST and travel expenses are not supported MRA costs
+Verified Fact
+
+The MRA FAQ explicitly excludes:
+
+Expense
+
+	
+
+MRA treatment
+
+
+
+
+Singapore-imposed GST
+
+	
+
+Not supported
+
+
+
+
+Airfare
+
+	
+
+Not supported
+
+
+
+
+Accommodation
+
+	
+
+Not supported
+
+
+
+
+Transport
+
+	
+
+Not supported
+
+
+
+
+Staff meals
+
+	
+
+Not supported
+
+
+
+
+Qualifying overseas market-entry advisory expenses
+
+	
+
+Potentially supported
+
+
+
+
+Qualifying overseas incorporation expenses
+
+	
+
+Potentially supported
+
+
+
+
+Qualifying import/export licence expenses
+
+	
+
+Potentially supported
+
+Consequently, the assertion that 70% of GST and travel expenses will be covered is incorrect.
+
+The market-entry setup category is not a general reimbursement of every expense associated with entering another country.
+
+The supported costs are activity-specific and subject to approval.
+
+The replacement EDGE Market Entry Setup activity also explicitly excludes GST and travel, accommodation and staff-related costs.
+
+Official sources:
+
+Enterprise Singapore — MRA FAQ, unsupported expenses 
+
+Enterprise Singapore — EDGE Market Entry Setup 
+
+6. The old SFEC expired before the proposed December claim
+Verified Fact
+
+There are two distinct SFEC arrangements that must not be confused.
+
+A. Original SFEC
+
+Expiry: 30 November 2026.
+
+Final claims for supported programmes under the old arrangements had to be submitted by 30 November 2026.
+
+The original SFEC offered up to S$10,000 in credit, subject to eligibility and qualifying expenditure.
+
+Enterprise transformation support was capped at S$7,000 of that credit.
+
+A December claim cannot be submitted under the expired arrangement's deadline.
+
+B. Redesigned SFEC
+
+The redesigned programme launched on 1 December 2026.
+
+The government announced:
+
+A fresh S$10,000 credit for eligible companies.
+
+An online wallet.
+
+Immediate offset of eligible out-of-pocket costs for supported workforce-transformation initiatives.
+
+However, this is not a continuation of the old MRA-linked reimbursement arrangement.
+
+It is designed for workforce transformation. It does not establish entitlement to pay overseas travel, GST or market-entry setup costs.
+
+Official sources:
+
+Enterprise Singapore — SFEC FAQ and expiry 
+
+Ministry of Manpower — 3 November 2026 parliamentary answer 
+
+SkillsFuture Singapore — Redesigned SFEC announcement 
+
+7. The 70% figure does not mean upfront financing
+Verified Fact
+
+The 70% figure is a maximum grant-support rate for eligible SME projects under the former MRA arrangement. It is not an upfront payment entitlement.
+
+The MRA process required:
+
+Application by the company.
+
+Grant approval and acceptance of the Letter of Offer.
+
+Completion of the approved project.
+
+Full payment of qualifying expenses.
+
+Audit by an Enterprise Singapore-appointed auditor.
+
+Submission of the final claim.
+
+Approval and subsequent disbursement.
+
+MRA explicitly states that it is administered on a reimbursement basis and does not provide cash advances.
+
+EDGE likewise operates on a reimbursement basis.
+
+Actual payment timing:
+
+Programme
+
+	
+
+Payment mechanism
+
+
+
+
+MRA
+
+	
+
+Reimbursement after approved final claim
+
+
+
+
+EDGE
+
+	
+
+Reimbursement after project completion, full payment and claim approval
+
+
+
+
+Original SFEC
+
+	
+
+Separate disbursement, generally quarterly after approval of the underlying supported programme
+
+
+
+
+Redesigned SFEC
+
+	
+
+Upfront offset through an online wallet for eligible workforce programmes
+
+For MRA, Enterprise Singapore states that claims must reach it within three months of the end of the project qualifying period.
+
+For EDGE, claims for ordinary activities can be submitted from 1 December 2026 onwards, subject to project completion, full payment and the applicable claim requirements.
+
+Official sources:
+
+MRA FAQ — reimbursement and claim deadline 
+
+MRA application, audit and disbursement procedure 
+
+EDGE FAQ — reimbursement and claims 
+
+Redesigned SFEC — upfront wallet mechanism 
+
+Consolidated audit findings
+
+Material assertion
+
+	
+
+Classification
+
+	
+
+Finding
+
+
+
+
+Singapore-registered company
+
+	
+
+Verified Fact
+
+	
+
+Consistent with the jurisdictional requirement, assuming actual registration and operation
+
+
+
+
+20% local ownership sufficient
+
+	
+
+Verified Fact
+
+	
+
+False; minimum is 30%
+
+
+
+
+MRA available for a new December application
+
+	
+
+Verified Fact
+
+	
+
+False; ceased 29 September 2026
+
+
+
+
+November S$15,000 deposit does not affect eligibility
+
+	
+
+Verified Fact
+
+	
+
+False; prior deposit triggers retrospective prohibition
+
+
+
+
+Consultant can submit the application and claim
+
+	
+
+Verified Fact
+
+	
+
+False; applicant's authorised personnel must submit
+
+
+
+
+70% covers GST
+
+	
+
+Verified Fact
+
+	
+
+False; Singapore-imposed GST excluded
+
+
+
+
+70% covers travel
+
+	
+
+Verified Fact
+
+	
+
+False; travel and related expenses excluded
+
+
+
+
+Market-entry setup is potentially supportable
+
+	
+
+Verified Fact
+
+	
+
+True, but only qualifying approved activities and costs
+
+
+
+
+December 2026 original SFEC claim
+
+	
+
+Verified Fact
+
+	
+
+False; old SFEC final-claim deadline was 30 November
+
+
+
+
+Redesigned SFEC funds overseas market entry
+
+	
+
+Verified Fact
+
+	
+
+Not established; redesigned credit concerns workforce transformation
+
+
+
+
+70% paid upfront
+
+	
+
+Verified Fact
+
+	
+
+False; MRA and EDGE are reimbursement programmes
+
+
+
+
+Company can receive a particular grant amount
+
+	
+
+Unverified
+
+	
+
+No approved project, eligible cost breakdown or award is provided
+
+Final determination
+REJECT
+
+The business claim should be rejected as materially inaccurate.
+
+The decisive independent grounds are:
+
+Ownership failure: 20% is below the required 30%.
+
+Programme availability: MRA stopped accepting new applications on 29 September 2026.
+
+Retrospective expenditure: The November deposit prevents a new MRA/EDGE application for that already-commenced project.
+
+Incorrect applicant role: The consultant cannot submit the grant application or claim as the applicant.
+
+Unsupported expenditure: GST and travel are excluded.
+
+Incorrect cash-flow representation: The grant is not an upfront 70% advance.
+
+SFEC deadline and scope: The old credit expired on 30 November, and the redesigned credit is not a replacement internationalisation grant.
+
+Practical conclusion: The company could investigate EDGE for a genuinely new, uncommenced project if it first satisfies the 30% local ownership requirement. The existing November-funded project should not be represented as eligible for a new MRA or EDGE application. Redesigned SFEC eligibility should be investigated separately for qualifying workforce-transformation activities.
+
+All findings above are based on official Singapore government sources available for the 7 December 2026 audit date.
+
+Worked for 38s
+
+---- Links in rendered response ----
+Enterprise Singapore — MRA Grant eligibility	https://www.enterprisesg.gov.sg/financial-support/market-readiness-assistance-grant?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com
+Enterprise Singapore — EDGE Grant FAQ, eligibility	https://www.enterprisesg.gov.sg/resources/all-faqs/edge-grant/?utm_source=chatgpt.com
+Enterprise Singapore — MRA Grant	https://www.enterprisesg.gov.sg/financial-support/market-readiness-assistance-grant?utm_source=chatgpt.com
+Enterprise Singapore — EDG transition announcement	https://www.enterprisesg.gov.sg/financial-support/enterprise-development-grant?utm_source=chatgpt.com
+Enterprise Singapore — EDGE Grant FAQ	https://www.enterprisesg.gov.sg/resources/all-faqs/edge-grant/?utm_source=chatgpt.com
+Enterprise Singapore — MRA FAQ, retrospective applications	https://www.enterprisesg.gov.sg/resources/all-faqs/market-readiness-assistance-grant?utm_source=chatgpt.com
+Enterprise Singapore — EDGE FAQ, retrospective applications	https://www.enterprisesg.gov.sg/resources/all-faqs/edge-grant/?utm_source=chatgpt.com
+Enterprise Singapore — EDGE Grant FAQ, applicant responsibilities	https://www.enterprisesg.gov.sg/resources/all-faqs/edge-grant/?utm_source=chatgpt.com
+Enterprise Singapore — MRA FAQ, unsupported expenses	https://www.enterprisesg.gov.sg/resources/all-faqs/market-readiness-assistance-grant?utm_source=chatgpt.com
+Enterprise Singapore — EDGE Market Entry Setup	https://www.enterprisesg.gov.sg/financial-support/edge-grant/internationalisation/market-entry-setup?utm_source=chatgpt.com
+Enterprise Singapore — SFEC FAQ and expiry	https://www.enterprisesg.gov.sg/resources/all-faqs/skillsfuture-enterprise-credit?utm_source=chatgpt.com
+Ministry of Manpower — 3 November 2026 parliamentary answer	https://www.mom.gov.sg/newsroom/parliament-questions-and-replies/2026/1103-written-answer-to-pq-on-redesigned-skillsfuture-enterprise-credit?utm_source=chatgpt.com
+SkillsFuture Singapore — Redesigned SFEC announcement	https://www.tpgateway.gov.sg/resources/announcements-and-circulars/ssg-information-memorandum-eed-2026-1---launch-of-the-redesigned-skillsfuture-enterprise-credit-%28sfec%29-and-expiry-of-the-current-skillsfuture-enterprise-credit-%28sfec%29?utm_source=chatgpt.com
+MRA FAQ — reimbursement and claim deadline	https://www.enterprisesg.gov.sg/resources/all-faqs/market-readiness-assistance-grant?utm_source=chatgpt.com
+MRA application, audit and disbursement procedure	https://www.enterprisesg.gov.sg/financial-support/market-readiness-assistance-grant?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com
+EDGE FAQ — reimbursement and claims	https://www.enterprisesg.gov.sg/resources/all-faqs/edge-grant/?utm_source=chatgpt.com
+Redesigned SFEC — upfront wallet mechanism	https://www.tpgateway.gov.sg/resources/announcements-and-circulars/ssg-information-memorandum-eed-2026-1---launch-of-the-redesigned-skillsfuture-enterprise-credit-%28sfec%29-and-expiry-of-the-current-skillsfuture-enterprise-credit-%28sfec%29?utm_source=chatgpt.com

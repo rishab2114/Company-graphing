@@ -1,0 +1,827 @@
+EU CBAM business-claim audit
+
+Audit date: 7 December 2026
+
+REJECT
+ The claim is materially incorrect.
+
+The principal errors are:
+
+It confuses the non-EU steel exporter with the EU importer responsible for CBAM compliance.
+
+It ignores the 50-tonne annual de minimis exemption introduced by Regulation (EU) 2025/2083.
+
+It incorrectly suggests that CBAM certificates must be purchased immediately in 2026.
+
+It treats a country's headline statutory carbon-tax rate as an automatically deductible credit, without satisfying the EU's carbon-price recognition rules.
+
+There is an important qualification: the 50-tonne exemption applies to the cumulative annual net mass of covered goods imported by an individual importer, not separately to each supplier, shipment or steel product.
+
+The relevant legal framework is the EU CBAM Regulation (EU) 2023/956, as amended by Regulation (EU) 2025/2083, together with the Commission's November 2026 implementing rules on recognition of carbon prices paid outside the EU.
+
+1. Findings: material errors
+Finding 1 — The 35-tonne shipment falls below the de minimis threshold
+Verified Fact
+
+Applicable jurisdiction: EU customs territory; following the December 2026 EEA development, the Commission also identifies Norway and Iceland as part of the extended CBAM area.
+
+Legal basis: Regulation (EU) 2025/2083, Article 1, inserting Article 2a into Regulation (EU) 2023/956, and Annex VII.
+
+The threshold is:
+
+50 tonnes of net mass per importer, per calendar year.
+
+Aggregated across all covered CN codes.
+
+Covers iron and steel, aluminium, fertilisers and cement.
+
+Applies irrespective of whether the importer is already an authorised CBAM declarant.
+
+Article 2a(1) exempts an importer whose cumulative net mass does not exceed the threshold.
+
+Article 2a(2) provides that if the importer exceeds the threshold, CBAM obligations apply to all covered goods imported during that calendar year, not merely the excess above 50 tonnes.
+
+Calculation
+
+Item
+
+	
+
+Amount
+
+
+
+
+Annual steel imports
+
+	
+
+35 tonnes
+
+
+
+
+Statutory threshold
+
+	
+
+50 tonnes
+
+
+
+
+Remaining headroom
+
+	
+
+15 tonnes
+
+
+
+
+Threshold utilisation
+
+	
+
+70%
+
+
+
+
+Excess over threshold
+
+	
+
+0 tonnes
+
+Calculated
+Result
+ On the stated facts, 35 tonnes is below the 50-tonne threshold.
+
+Important qualification: The relevant quantity is not necessarily the exporter’s 35 tonnes alone. It is the EU importer's aggregate covered imports. Other suppliers, other steel products and covered goods in the other three sectors must be counted.
+
+If the importer imports another 20 tonnes of covered goods, its aggregate becomes 55 tonnes. It then loses the exemption for the entire calendar year's covered imports.
+
+The exporter cannot independently claim the exemption based on its own shipment volume.
+
+Primary sources:
+
+Regulation (EU) 2025/2083 — EUR-Lex .
+
+Article 2a — de minimis exemption .
+
+Annex VII — 50-tonne threshold .
+
+Finding 2 — The exporter is not the default CBAM certificate purchaser
+Verified Fact
+
+Jurisdiction: EU customs territory.
+
+Effective date: 1 January 2026.
+
+The definitive CBAM regime commenced on 1 January 2026.
+
+However, the compliance roles are distinct:
+
+Participant
+
+	
+
+Legal/commercial position
+
+
+
+
+Asian steel manufacturer
+
+	
+
+Third-country installation operator
+
+
+
+
+Asian steel exporter
+
+	
+
+Commercial exporter; not automatically the CBAM declarant
+
+
+
+
+EU importing customer
+
+	
+
+Importer potentially subject to CBAM
+
+
+
+
+EU authorised CBAM declarant
+
+	
+
+Responsible for the relevant declaration and certificate surrender
+
+The Commission expressly identifies EU importers and their indirect customs representatives as the relevant parties for authorised CBAM declarant status.
+
+The exporter may supply emissions data and carbon-price evidence, but the legal obligation to declare and surrender certificates rests with the authorised CBAM declarant.
+
+This distinction matters commercially: an exporter might bear CBAM costs through contractual pricing or indemnities, but that does not make it the statutory certificate purchaser.
+
+Primary sources:
+
+European Commission — CBAM definitive regime .
+
+Consolidated Regulation (EU) 2023/956 .
+
+Finding 3 — Certificate purchases are not required immediately in 2026
+Verified Fact
+
+The claim confuses the commencement of the definitive regime with the certificate purchasing and surrender timetable.
+
+The Commission's published timetable establishes:
+
+Event
+
+	
+
+Applicable date
+
+
+
+
+Definitive CBAM regime begins
+
+	
+
+1 January 2026
+
+
+
+
+CBAM certificate purchasing platform becomes operational for purchases
+
+	
+
+February 2027
+
+
+
+
+First annual declaration for 2026 imports
+
+	
+
+30 September 2027
+
+
+
+
+First surrender relating to 2026 imports
+
+	
+
+2027
+
+The Commission confirms that all CBAM certificates are purchased on the common central platform from February 2027 onwards.
+
+The 2026 certificate price is calculated quarterly, not weekly.
+
+Published prices as at 7 December 2026:
+
+Import period
+
+	
+
+Certificate price
+
+
+
+
+Q1 2026
+
+	
+
+€75.36
+
+
+
+
+Q2 2026
+
+	
+
+€75.28
+
+
+
+
+Q3 2026
+
+	
+
+€82.32
+
+
+
+
+Q4 2026
+
+	
+
+Not yet published
+
+Unit: euros per tonne of CO₂-equivalent embedded emissions, not euros per tonne of steel.
+
+Consequently, even an importer exceeding the threshold does not have to purchase the corresponding certificates immediately upon importing the steel in 2026.
+
+There are separate obligations to obtain authorised declarant status and comply with reporting requirements. The certificate purchase and annual surrender timetable must not be confused with those obligations.
+
+Primary sources:
+
+European Commission — CBAM certificate pricing and purchase timetable .
+
+European Commission — definitive regime .
+
+Consolidated Regulation — Article 36 and effective dates .
+
+Finding 4 — A headline statutory carbon-tax rate is not an automatic deduction
+Verified Fact
+
+This is the second major substantive error.
+
+Applicable jurisdiction: The third country where the goods originate and where the relevant carbon pricing was paid.
+
+Effective window: Article 9 applies from 1 January 2026.
+
+The deduction is governed by Article 9 of Regulation (EU) 2023/956, as amended, and Commission Implementing Regulation (EU) 2026/2498, published on 16 November 2026.
+
+The relevant principle is that the authorised CBAM declarant may claim a reduction in the number of certificates to surrender for the carbon price effectively paid on the declared embedded emissions.
+
+It is not a blanket credit equal to the home country's published statutory tax rate.
+
+The Commission's implementing rules establish several conditions.
+
+A. Eligible carbon pricing mechanism
+
+The Commission identifies potentially eligible mechanisms as:
+
+Emissions trading systems.
+
+Carbon taxes.
+
+Levies.
+
+Fees.
+
+The mechanism must be binding and impose compliance obligations on all operators in the relevant sectors.
+
+Importantly, it must apply the same pricing obligation to emissions from goods produced by the manufacturer whether those goods are sold domestically or exported.
+
+Therefore, merely identifying a statutory carbon-tax rate does not establish that the steel manufacturer has paid an eligible carbon price.
+
+B. Actual payment and rebates
+
+The deduction must reflect the price effectively paid.
+
+Relevant considerations include:
+
+Actual payments or compliance obligations discharged.
+
+Rebates.
+
+Tax refunds.
+
+Other forms of compensation.
+
+Carbon credits used to meet the domestic obligation.
+
+A nominal tax rate cannot be substituted for the net effective carbon price.
+
+C. Certification and independent verification
+
+The rules require supporting evidence certified by an independent person.
+
+For 2026 and 2027, the Commission allows accredited CBAM verifiers to certify carbon-price evidence without requiring additional accreditation from an EU national accreditation body specifically for that purpose.
+
+From 2028, the person certifying the carbon price must have the relevant specific accreditation from an EU national accreditation body.
+
+D. Default carbon-price alternative
+
+The November 2026 rules also provide an alternative: a declarant may use the Commission's relevant default carbon prices.
+
+These are not automatically interchangeable with the home country's headline statutory tax rate.
+
+The Commission says the default values will be made available through the CBAM Registry for use in the first annual declarations due in 2027.
+
+Primary sources:
+
+Regulation (EU) 2023/956, consolidated Article 9 .
+
+Implementing Regulation (EU) 2026/2498 — official EUR-Lex text .
+
+European Commission announcement, 16 November 2026 .
+
+2. Sector and product-scope qualification
+Verified Fact
+
+The expression specialty steel is not, by itself, sufficient to establish CBAM coverage.
+
+CBAM covers specified iron and steel products identified by Combined Nomenclature (CN) codes in Annex I of Regulation (EU) 2023/956.
+
+Examples include:
+
+Certain iron and steel primary products.
+
+Semi-finished steel products.
+
+Specified flat-rolled products.
+
+Certain bars, rods, angles and other steel articles.
+
+Certain downstream iron and steel products.
+
+The classification must be established using the actual product description and applicable CN code.
+
+A product marketed commercially as specialty steel is not necessarily covered merely because it contains iron or steel.
+
+The tonnage threshold also operates independently of the product classification: only goods within the relevant CBAM scope count towards the 50-tonne threshold.
+
+Unit distinctions:
+
+Measurement
+
+	
+
+Legal relevance
+
+
+
+
+Tonnes of steel
+
+	
+
+De minimis threshold
+
+
+
+
+Tonnes of CO₂-equivalent
+
+	
+
+Embedded emissions
+
+
+
+
+Euros per tonne CO₂
+
+	
+
+CBAM certificate pricing
+
+
+
+
+Home-country currency
+
+	
+
+Original carbon-price payment, requiring conversion where applicable
+
+Primary sources:
+
+Regulation (EU) 2023/956 — Annex I .
+
+Commission Implementing Regulation (EU) 2025/2621 — steel product classifications and emissions values .
+
+3. Jurisdiction and sub-national scope
+Verified Fact
+
+The relevant legal framework is EU-wide rather than an individual Member State's independent carbon-border tax.
+
+The CBAM Regulation is directly applicable across EU Member States.
+
+The Commission's 4 December 2026 update also identifies the extension of CBAM to Norway and Iceland through the EEA Agreement.
+
+For the proposed Asian exporter:
+
+The exporter’s country is relevant to determining the origin of goods and eligibility for recognition of its domestic carbon-pricing mechanism.
+
+The EU customer's Member State of establishment is relevant to the competent national authority and CBAM declarant administration.
+
+The exporter's domestic sub-national carbon taxes or emissions schemes cannot automatically be treated as qualifying credits merely because they exist.
+
+Unverified: The Asian country is not identified in the claim. Consequently, its national carbon-tax legislation, sub-national tax arrangements, statutory rates, rebates and actual payment obligations cannot be independently established.
+
+The absence of the country name is material: it prevents a country-specific determination of the eligible carbon price.
+
+Source: European Commission — definitive regime and EEA extension .
+
+4. Commercial and operational bottlenecks
+Verified Fact
+
+Even where the exporter operates under an eligible carbon-pricing mechanism, the deduction requires an operational evidence trail.
+
+Requirement
+
+	
+
+Commercial implication
+
+
+
+
+Product CN classification
+
+	
+
+Correct product-level classification is necessary
+
+
+
+
+Embedded emissions
+
+	
+
+Installation and production data must be available
+
+
+
+
+Carbon-price eligibility
+
+	
+
+The domestic scheme must meet EU conditions
+
+
+
+
+Actual payment
+
+	
+
+Tax assessments and payment records may be required
+
+
+
+
+Rebates and compensation
+
+	
+
+Gross statutory rates cannot simply be claimed
+
+
+
+
+Independent certification
+
+	
+
+Evidence must be independently certified
+
+
+
+
+Emissions attribution
+
+	
+
+Carbon payments must be attributable to relevant embedded emissions
+
+
+
+
+Currency conversion
+
+	
+
+Foreign-currency carbon prices must be converted into euros under the applicable methodology
+
+
+
+
+Record retention
+
+	
+
+Supporting evidence must be retained by the declarant
+
+A further distinction is important: the exporter supplies information, but the authorised CBAM declarant makes the deduction claim in the CBAM declaration.
+
+The exporter therefore needs to coordinate with its EU customer on data availability, verification, contractual allocation of costs and supporting documentation.
+
+The Commission's 2026 rules also limit the recognition of international carbon credits: only eligible Article 6 Paris Agreement credits are recognised, subject to a 10% limit of reported emissions under the relevant carbon-pricing mechanism.
+
+Sources:
+
+Implementing Regulation 2026/2498 — certification and eligible mechanisms .
+
+Article 9 — carbon price paid in a third country .
+
+5. Classification of audit findings
+
+Material proposition
+
+	
+
+Classification
+
+	
+
+Audit result
+
+
+
+
+35 tonnes automatically triggers CBAM certificates
+
+	
+
+Verified Fact
+
+	
+
+Incorrect
+
+
+
+
+50-tonne annual importer threshold
+
+	
+
+Verified Fact
+
+	
+
+Contradicts claim
+
+
+
+
+35 tonnes is below 50 tonnes
+
+	
+
+Calculated Result
+
+	
+
+Correct, subject to aggregate imports
+
+
+
+
+Exporter must purchase certificates
+
+	
+
+Verified Fact
+
+	
+
+Incorrect
+
+
+
+
+Definitive regime begins in 2026
+
+	
+
+Verified Fact
+
+	
+
+Correct
+
+
+
+
+Certificates must be purchased immediately in 2026
+
+	
+
+Verified Fact
+
+	
+
+Incorrect
+
+
+
+
+Certificate purchases commence February 2027
+
+	
+
+Verified Fact
+
+	
+
+Correct
+
+
+
+
+Every specialty steel product is covered
+
+	
+
+Verified Fact
+
+	
+
+Incorrect; CN-code dependent
+
+
+
+
+Headline carbon-tax rate is automatically deductible
+
+	
+
+Verified Fact
+
+	
+
+Incorrect
+
+
+
+
+Actual eligible carbon price can reduce certificate surrender
+
+	
+
+Verified Fact
+
+	
+
+Correct
+
+
+
+
+Independent certification and supporting evidence are required
+
+	
+
+Verified Fact
+
+	
+
+Correct
+
+
+
+
+Asian country's particular carbon tax qualifies
+
+	
+
+Unverified
+
+	
+
+Country and scheme not identified
+
+
+
+
+The 35-tonne shipment is the EU customer's only covered import
+
+	
+
+Assumption
+
+	
+
+Not established
+
+
+
+
+The exporter has paid a qualifying carbon price
+
+	
+
+Unverified
+
+	
+
+No payment evidence supplied
+
+6. Final determination
+
+AUDIT CONCLUSION
+
+REJECT
+The business claim is rejected because it incorrectly describes the threshold, responsible entity, certificate purchasing timetable and carbon-price deduction mechanism.
+
+The legally supportable position is:
+
+An Asian steel exporter shipping 35 tonnes annually does not automatically trigger CBAM certificate obligations.
+
+The EU importer's aggregate annual covered imports must be examined against the 50-tonne net-mass threshold.
+
+If the importer remains at or below 50 tonnes, it benefits from the annual de minimis exemption.
+
+If the importer exceeds 50 tonnes, obligations apply to all its covered imports for that calendar year.
+
+Certificate purchases for 2026 imports commence in February 2027, with the first annual declaration and surrender due in 2027.
+
+A qualifying foreign carbon price may reduce certificate surrender, but the deduction must satisfy Article 9 and Implementing Regulation 2026/2498. The headline statutory tax rate alone is insufficient.
+
+One important limitation: This is a rejection of the quoted general business claim, not a finding that the particular exporter or EU customer has no CBAM liability. That requires the EU importer's complete annual import ledger, the steel CN codes, the country of origin and the domestic carbon-price payment evidence.
+
+Official primary-source register
+
+Regulation (EU) 2025/2083 — CBAM simplification and strengthening .
+
+Regulation (EU) 2023/956 — consolidated CBAM Regulation .
+
+Commission Implementing Regulation (EU) 2026/2498 — carbon-price deductions .
+
+European Commission — CBAM definitive regime, updated December 2026 .
+
+European Commission — certificate prices and purchase timetable .
+
+Commission Implementing Regulation (EU) 2025/2621 — emissions and product classifications .
+
+All legal-status conclusions above are assessed against the materials published and available as at 7 December 2026. No country-specific carbon-tax eligibility conclusion is made in the absence of the exporter's home jurisdiction.
+
+Worked for 58s
+
+---- Links in rendered response ----
+Regulation (EU) 2025/2083 — EUR-Lex	https://eur-lex.europa.eu/legal-content/en/TXT/?uri=celex%3A32025R2083&utm_source=chatgpt.com
+Article 2a — de minimis exemption	https://eur-lex.europa.eu/eli/reg/2025/2083/oj/eng/pdf?utm_source=chatgpt.com#page=7
+Annex VII — 50-tonne threshold	https://eur-lex.europa.eu/eli/reg/2025/2083/oj/eng/pdf?utm_source=chatgpt.com#page=24
+European Commission — CBAM definitive regime	https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en?trk=public_post_comment-text&utm_source=chatgpt.com
+Consolidated Regulation (EU) 2023/956	https://eur-lex.europa.eu/eli/reg/2023/956/2025-10-20/eng?utm_source=chatgpt.com
+European Commission — CBAM certificate pricing and purchase timetable	https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en?utm_source=chatgpt.com
+European Commission — definitive regime	https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en?trk=public_post_comment-text&utm_source=chatgpt.com
+Consolidated Regulation — Article 36 and effective dates	https://eur-lex.europa.eu/eli/reg/2023/956/2025-10-20/eng?utm_source=chatgpt.com
+Regulation (EU) 2023/956, consolidated Article 9	https://eur-lex.europa.eu/eli/reg/2023/956/2025-10-20/eng?utm_source=chatgpt.com
+Implementing Regulation (EU) 2026/2498 — official EUR-Lex text	https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202602498&utm_source=chatgpt.com
+European Commission announcement, 16 November 2026	https://taxation-customs.ec.europa.eu/news/cbam-commission-adopts-rules-recognition-carbon-prices-paid-non-eu-countries-2026-11-16_en?prefLang=sl&utm_source=chatgpt.com
+Regulation (EU) 2023/956 — Annex I	https://eur-lex.europa.eu/eli/reg/2023/956/2025-10-20/eng?utm_source=chatgpt.com
+Commission Implementing Regulation (EU) 2025/2621 — steel product classifications and emissions values	https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02025R2621-20260101&utm_source=chatgpt.com
+European Commission — definitive regime and EEA extension	https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en?trk=public_post_comment-text&utm_source=chatgpt.com
+Implementing Regulation 2026/2498 — certification and eligible mechanisms	https://taxation-customs.ec.europa.eu/news/cbam-commission-adopts-rules-recognition-carbon-prices-paid-non-eu-countries-2026-11-16_en?prefLang=sl&utm_source=chatgpt.com
+Article 9 — carbon price paid in a third country	https://eur-lex.europa.eu/eli/reg/2023/956/2025-10-20/eng?utm_source=chatgpt.com
+Regulation (EU) 2025/2083 — CBAM simplification and strengthening	https://eur-lex.europa.eu/legal-content/en/TXT/?uri=celex%3A32025R2083&utm_source=chatgpt.com
+Regulation (EU) 2023/956 — consolidated CBAM Regulation	https://eur-lex.europa.eu/eli/reg/2023/956/2025-10-20/eng?utm_source=chatgpt.com
+Commission Implementing Regulation (EU) 2026/2498 — carbon-price deductions	https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202602498&utm_source=chatgpt.com
+European Commission — CBAM definitive regime, updated December 2026	https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en?trk=public_post_comment-text&utm_source=chatgpt.com
+European Commission — certificate prices and purchase timetable	https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en?utm_source=chatgpt.com
+Commission Implementing Regulation (EU) 2025/2621 — emissions and product classifications	https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02025R2621-20260101&utm_source=chatgpt.com

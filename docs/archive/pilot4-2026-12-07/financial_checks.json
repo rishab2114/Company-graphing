@@ -1,0 +1,14 @@
+{
+  "certificate_status": "not_applicable",
+  "reason": "Existing certificate models financed asset revenue sharing; neither claim provides or calls for such a ledger.",
+  "case1": {
+    "increased_to_base_multiple": "5",
+    "rate_difference_percentage_points": "24.00",
+    "basis": "Same hypothetical qualified project investment under two different rates. Does not establish OEM entitlement."
+  },
+  "case4": {
+    "scenario_deposit_sgd": 15000,
+    "scenario_eligible_edge_inflow_sgd": 0,
+    "basis": "Stated 20% local ownership and pre-application deposit fail the published entry conditions; fixed scenario, not a real grant payment."
+  }
+}

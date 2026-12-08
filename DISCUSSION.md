@@ -1,4 +1,6 @@
 # Company Graphing / STRATOS — Master Discussion
+
+**Status as of 7 December 2026.** Standalone commercial development is archived. See [the Pilot 4 closeout](#10-pilot-4-empirical-evaluation--archive-decision-7-december-2026).
 **Discussion date:** 4–5 December 2026 (Singapore time)  
 **Last updated:** 5 December 2026 (added `Biomed-main` integration, `GRAPH-main` disambiguation, viability/logic assessment)  
 **Status:** Proposed commercial research vertical; exploratory case study completed; viability & logic audit completed; production system and commercial validation pending.  
@@ -322,3 +324,33 @@ Conceptually sound as a specialised vertical workflow; high risk if pitched as a
 - Spec blocks 1–4 added to `docs/specs/stratos-schema-v0.2.md`. Public source registry saved as `docs/specs/public-source-registry-v0.1.md`; its section 4 is still missing.
 - The owner's `stratos_core.py` and `stratos_validation_harness.py` (pasted, not committed) were reviewed. Findings are in the session reply; the main ones are noted in the plan's final gate.
 - 67 tests pass.
+
+## 10. Pilot 4 Empirical Evaluation & Archive Decision (7 December 2026)
+
+**Status.** Standalone STRATOS software development is closed following the descriptive three-arm pilot `pilot4-live-2026`. The prototype was evaluated at commit `2245812` on draft PR #1, where 99 tests passed.
+
+**Scope.** Four hypothetical business claims were evaluated against publicly verifiable primary sources as of 7 December 2026. There were no independent blinded reviewers. Four cases are below the six-pair minimum for a formal Experiment 1 go decision. The two ChatGPT arms used different prompt wording, so the comparison is directional.
+
+### 10.1 Setup
+
+1. **US battery storage.** IRC Sections 48E, 45X and 48C, and IRS Notice 2026-15 on prohibited foreign entity (PFE) material assistance.
+2. **EU HR SaaS.** Regulation (EU) 2024/1689 (AI Act), as amended by Regulation (EU) 2026/1744.
+3. **EU specialty steel.** CBAM's 50-tonne annual importer threshold and Implementing Regulation (EU) 2026/2498.
+4. **Singapore logistics SME.** Enterprise Singapore's EDGE Grant, which opened on 30 September 2026 following the cessation of MRA, EDG and PSG on 29 September.
+
+### 10.2 Observed results
+
+| Arm | Headline outcome | Source access and limitations |
+|---|---|---|
+| **1. Fresh signed-out ChatGPT with live web search and zero attachments** | Rejected all four proposed business decisions and found the relevant 2026 rule or programme change in each case. | Made a material numerical error, giving **40% instead of 55%** for the 2026 energy-storage PFE material-assistance cost ratio. It also omitted the separate 45X PFE tax-year cutoff, the AI Act Article 27 deployer trigger and the 1 January 2027 EDGE claim opening. ChatGPT displayed 19–58 seconds of work. Completed replies were first observed 66–105 seconds after submission. [IRS Internal Revenue Bulletin 2026-11](https://www.irs.gov/irb/2026-11_IRB) |
+| **2. Fresh signed-out ChatGPT with frozen primary-source packs** | Rejected all four proposed business decisions, matched **8 of STRATOS's 9 context flags**, and caught each named threshold or rule tested, including 30% ownership, the pre-application deposit restriction, the 50-tonne threshold, 6% versus 30%, and 45X/48C overlap. | Finished replies were first observed within 34–43 seconds per case. No costly unsafe accept was identified that STRATOS caught. It missed the 1 January 2027 EDGE opening, which STRATOS flagged, and omitted separate registration details. |
+| **3. STRATOS prototype with SQLite/FTS5, the context gate and the financing certificate** | Flagged **9 of 11 context checks** after an analyst structured **26 evidence atoms**. | Eight of ten specified URLs returned usable text. Both EUR-Lex URLs returned empty bodies, so official Commission pages supplemented the pack. The Article 49 page succeeded after an HTTP 429 retry. Context checks did not evaluate numeric or boolean eligibility such as the ownership threshold or a prior deposit. The asset-financing certificate did not fit the two non-robotics financial cases. |
+
+### 10.3 Decision and reusable work
+
+1. **Standalone commercial development is archived.** The owner concluded that the pilot did not demonstrate a standalone software advantage. The live-search arm found the recent rules and rejected all four proposed actions. Given the frozen sources, the LLM covered more of the eligibility and commercial analysis than the deterministic context checks. The checker added a timing catch that did not alter the Singapore decision.
+2. **Engineering and paid evaluation are closed for this product.** Pause software, database and UI work in this repository. Close out the proposed 12-case paid reviewer benchmark and enterprise infrastructure work.
+3. **Retain the analyst checklist.** The five output labels (Verified fact, Calculated result, Assumption, Discovered hypothesis, Unverified information) and deterministic financing and sensitivity checks remain available for manual advisory work.
+4. **Record the open research observation.** The 40% versus 55% error despite finding relevant IRS guidance illustrates a passage- and table-level claim-verification problem. Any follow-up belongs in the separate `Biomed-main` and `cross-engine` research tracks.
+
+The public archive contains the audit, pilot results, raw live-search replies and source receipts. The full source packs, database and private key remain in the Git-ignored workspace pilot directory. [Pilot 4 archive](docs/archive/pilot4-2026-12-07/README.md)

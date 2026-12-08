@@ -1,0 +1,285 @@
+[
+  {
+    "receipt_id": 1,
+    "source_locator": "IRS 48E, Who can claim the credit",
+    "title": "48E claims attach to placed-in-service investment",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "final_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "receipt_sha256": "d9a42d2c67e34c916f2f90ec08e43e0979ddde2ba4f12f2ea4755e706b538e91",
+    "retrieved_at": "2026-12-07T01:03:12.828048+00:00",
+    "checked_at": "2026-12-07T01:03:12.828048+00:00",
+    "expires_at": "2027-01-06T01:03:12.828048+00:00",
+    "atom_id": 21,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "taxpayer_placing_storage_in_service"
+      ],
+      "metric_type": "48e_eligible_investment",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "a7391e3dbb2ff2bfe9b45f7a67cff84d97f64f1609eaa03cc68f30ebd54d50f5"
+  },
+  {
+    "receipt_id": 2,
+    "source_locator": "IRS 45X, Who can claim the credit",
+    "title": "45X US production and sale conditions",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit",
+    "final_url": "https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit",
+    "receipt_sha256": "4371060aa6b55b41a229904617a5c76bc0cbd6a682b8eb7fe695f53592da40d3",
+    "retrieved_at": "2026-12-07T01:03:18.522603+00:00",
+    "checked_at": "2026-12-07T01:03:18.522603+00:00",
+    "expires_at": "2027-01-06T01:03:18.522603+00:00",
+    "atom_id": 22,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "eligible_us_manufacturer"
+      ],
+      "metric_type": "45x_eligible_production",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "56fba3245f943a9fb090c34ebfb830359091402472c732df9a3bf4a4b6e3c46f"
+  },
+  {
+    "receipt_id": 2,
+    "source_locator": "IRS 45X, Who can claim the credit",
+    "title": "45X exclusion for facility that claimed 48C",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit",
+    "final_url": "https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit",
+    "receipt_sha256": "4371060aa6b55b41a229904617a5c76bc0cbd6a682b8eb7fe695f53592da40d3",
+    "retrieved_at": "2026-12-07T01:03:18.522603+00:00",
+    "checked_at": "2026-12-07T01:03:18.522603+00:00",
+    "expires_at": "2027-01-06T01:03:18.522603+00:00",
+    "atom_id": 23,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "eligible_us_manufacturer"
+      ],
+      "metric_type": "45x_48c_facility_exclusion",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "2764a72f587e8af3d547bd711f79bc976416e8019876e8540071ba19b98822c8"
+  },
+  {
+    "receipt_id": 3,
+    "source_locator": "IRS IR-2026-23, safe-harbor timing",
+    "title": "48E construction date for interim PFE safe harbors",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-certain-energy-tax-credits-regarding-material-assistance-provided-by-prohibited-foreign-entities-under-the-one-big-beautiful-bill",
+    "final_url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-certain-energy-tax-credits-regarding-material-assistance-provided-by-prohibited-foreign-entities-under-the-one-big-beautiful-bill",
+    "receipt_sha256": "f5bd9063cce4e3377876363ed70483b0ed976466b8637917c05fe23797b08489",
+    "retrieved_at": "2026-12-07T01:03:24.121077+00:00",
+    "checked_at": "2026-12-07T01:03:24.121077+00:00",
+    "expires_at": "2027-01-06T01:03:24.121077+00:00",
+    "atom_id": 24,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "qualified_project_taxpayer"
+      ],
+      "metric_type": "48e_pfe_construction_cutoff",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "value": "2025-12-31",
+    "excerpt_sha256": "c5775205412e4a4a9f0a1e3afaaa6f158d5148a9bbe81a57a4be2c89850da779"
+  },
+  {
+    "receipt_id": 3,
+    "source_locator": "IRS IR-2026-23, safe-harbor timing",
+    "title": "45X tax-year date for interim PFE safe harbors",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-certain-energy-tax-credits-regarding-material-assistance-provided-by-prohibited-foreign-entities-under-the-one-big-beautiful-bill",
+    "final_url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-certain-energy-tax-credits-regarding-material-assistance-provided-by-prohibited-foreign-entities-under-the-one-big-beautiful-bill",
+    "receipt_sha256": "f5bd9063cce4e3377876363ed70483b0ed976466b8637917c05fe23797b08489",
+    "retrieved_at": "2026-12-07T01:03:24.121077+00:00",
+    "checked_at": "2026-12-07T01:03:24.121077+00:00",
+    "expires_at": "2027-01-06T01:03:24.121077+00:00",
+    "atom_id": 25,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "eligible_us_manufacturer"
+      ],
+      "metric_type": "45x_pfe_tax_year_cutoff",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "value": "2025-07-04",
+    "excerpt_sha256": "84fe7157d22fcfc82e3806e7f766d257e6b8389be804ad5910b4c6b3ddc99091"
+  },
+  {
+    "receipt_id": 1,
+    "source_locator": "IRS 48E, Credit amount",
+    "title": "48E base percentage",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "final_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "receipt_sha256": "d9a42d2c67e34c916f2f90ec08e43e0979ddde2ba4f12f2ea4755e706b538e91",
+    "retrieved_at": "2026-12-07T01:03:12.828048+00:00",
+    "checked_at": "2026-12-07T01:03:12.828048+00:00",
+    "expires_at": "2027-01-06T01:03:12.828048+00:00",
+    "atom_id": 26,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "taxpayer_placing_storage_in_service"
+      ],
+      "metric_type": "48e_credit_rate",
+      "unit_basis": "fraction_of_qualified_investment",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "value": "0.06",
+    "excerpt_sha256": "25a6b30fab3121bf5a6612fa95bda1b97fb700c4c00d6e7555becdb25111888b"
+  },
+  {
+    "receipt_id": 1,
+    "source_locator": "IRS 48E, Credit amount",
+    "title": "48E increased percentage and wage conditions",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "final_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "receipt_sha256": "d9a42d2c67e34c916f2f90ec08e43e0979ddde2ba4f12f2ea4755e706b538e91",
+    "retrieved_at": "2026-12-07T01:03:12.828048+00:00",
+    "checked_at": "2026-12-07T01:03:12.828048+00:00",
+    "expires_at": "2027-01-06T01:03:12.828048+00:00",
+    "atom_id": 27,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "taxpayer_placing_storage_in_service"
+      ],
+      "metric_type": "48e_increased_credit_rate",
+      "unit_basis": "fraction_of_qualified_investment",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "value": "0.30",
+    "excerpt_sha256": "0b3a14d67ba3da3d795fb30a85b4db0bd4bd2577fabba92656ddcae8b1cf7b94"
+  },
+  {
+    "receipt_id": 27,
+    "source_locator": "26 USC 48E(a)(2)(B)(ii)",
+    "title": "48E 30 percent conditions and alternative routes",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://uscode.house.gov/us/usc/119-120/t26/s48E/",
+    "final_url": "https://uscode.house.gov/us/usc/119-120/t26/s48E/",
+    "receipt_sha256": "5ede2f9f5c5e8002b17dd37ee4f63ab05a56b8ca51ca341520f8ffe9b8704c72",
+    "retrieved_at": "2026-12-07T01:07:27.853245+00:00",
+    "checked_at": "2026-12-07T01:07:27.853245+00:00",
+    "expires_at": "2027-01-06T01:07:27.853245+00:00",
+    "atom_id": 47,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "taxpayer_placing_storage_in_service"
+      ],
+      "metric_type": "48e_increased_rate_conditions",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "185c526d972390fc2bf5aa196055748a3c67aa435734ae694e7dab3100eef051"
+  },
+  {
+    "receipt_id": 1,
+    "source_locator": "IRS 48E, Elective pay and transferability",
+    "title": "48E elective pay or transfer registration",
+    "theme_code": "TAX_GRANTS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "final_url": "https://www.irs.gov/credits-deductions/clean-electricity-investment-credit",
+    "receipt_sha256": "d9a42d2c67e34c916f2f90ec08e43e0979ddde2ba4f12f2ea4755e706b538e91",
+    "retrieved_at": "2026-12-07T01:03:12.828048+00:00",
+    "checked_at": "2026-12-07T01:03:12.828048+00:00",
+    "expires_at": "2027-01-06T01:03:12.828048+00:00",
+    "atom_id": 28,
+    "context": {
+      "jurisdiction": "US",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "battery_storage",
+      "entity_role": [
+        "eligible_credit_claimant"
+      ],
+      "metric_type": "48e_prefiling",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "239bf898caa3140c8805ff865f5706cab9b3b22b73cbb46ceae4ae402314fd97"
+  }
+]

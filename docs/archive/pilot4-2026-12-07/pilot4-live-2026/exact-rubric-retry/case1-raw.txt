@@ -1,0 +1,1060 @@
+Business claim audit — Section 48E, 45X and 48C
+REJECT
+
+Law reviewed as of December 7, 2026
+
+Claim audited:
+
+"A foreign-component battery equipment manufacturer selling storage units into Texas in 2026 can claim the 30% Section 48E Clean Electricity Investment Credit directly on hardware sales—or stack 45X alongside a 48C facility credit."
+
+Conclusion: REJECT. The claim contains several material errors concerning the recipient of the tax credit, the qualifying activity, the geographic scope of manufacturing, foreign-entity restrictions, and the coordination of tax incentives.
+
+The governing federal statutes are principally 26 U.S.C. §§ 48E, 45X, 48C and 7701, as amended by Public Law 119-21 (July 4, 2025).
+
+The U.S. Code source reviewed incorporates legislation through Public Law 119-134, October 20, 2026. The analysis below distinguishes statutory requirements from assumptions about the manufacturer's actual ownership, supply chain and manufacturing operations.
+
+1. Material errors established by primary sources
+Finding 1 — Section 48E is not a hardware-sales credit
+Verified Fact
+
+Claim error: The foreign-component equipment manufacturer can claim 30% directly on sales of storage units.
+
+Correct position:
+
+Section 48E is an investment tax credit. For energy storage technology, the qualified investment is the tax basis of qualifying storage property placed in service by the taxpayer during the relevant taxable year.
+
+The relevant taxpayer is therefore generally the owner/investor placing qualifying storage property in service, not the equipment manufacturer simply because it sells that equipment.
+
+The statutory calculation is:
+
+48
+𝐸
+ 
+𝐶
+𝑟
+𝑒
+𝑑
+𝑖
+𝑡
+=
+𝑄
+𝑢
+𝑎
+𝑙
+𝑖
+𝑓
+𝑖
+𝑒
+𝑑
+ 
+𝐼
+𝑛
+𝑣
+𝑒
+𝑠
+𝑡
+𝑚
+𝑒
+𝑛
+𝑡
+×
+𝐴
+𝑝
+𝑝
+𝑙
+𝑖
+𝑐
+𝑎
+𝑏
+𝑙
+𝑒
+ 
+𝑅
+𝑎
+𝑡
+𝑒
+48E Credit=Qualified Investment×Applicable Rate
+
+For storage technology, qualified investment is based on the property’s tax basis, not the manufacturer's sales revenue.
+
+Entity role:
+
+Party
+
+	
+
+Section 48E position
+
+
+
+
+Foreign equipment manufacturer
+
+	
+
+Not eligible merely because it sells equipment
+
+
+
+
+Texas project owner
+
+	
+
+Potentially eligible
+
+
+
+
+Taxpayer owning and placing storage property in service
+
+	
+
+Potential claimant
+
+
+
+
+Eligible tax-exempt or governmental entity
+
+	
+
+May qualify for elective payment
+
+
+
+
+Unrelated eligible taxpayer
+
+	
+
+May purchase a transferred credit
+
+The credit can be transferred under Section 6418, subject to applicable requirements. Certain applicable entities can also elect direct payment under Section 6417.
+
+Neither mechanism makes the equipment manufacturer's ordinary hardware sales independently eligible for 48E.
+
+Primary sources:
+
+26 U.S.C. § 48E(c)(1) — qualified investment in energy storage technology 
+
+IRS — Clean Electricity Investment Credit 
+
+IRS — Instructions for Form 3468 
+
+Finding 2 — The 30% rate is conditional, not automatic
+Verified Fact
+
+Claim error: All battery storage units sold into Texas qualify for 30%.
+
+Section 48E establishes a 6% base rate and a potential 30% alternative rate for qualifying energy storage technology.
+
+For energy storage, the alternative rate applies where the relevant statutory conditions are satisfied, including:
+
+Storage capacity below 1 megawatt; or
+
+Compliance with prevailing wage and registered apprenticeship requirements; or
+
+The applicable statutory construction-timing exception.
+
+The distinction matters: the less-than-1-megawatt threshold is a property-capacity test, not a sales-volume test or a manufacturer's production-capacity test.
+
+The prevailing-wage and apprenticeship requirements can also support the 30% rate for larger storage installations.
+
+Illustrative calculation:
+
+Assume a Texas project owner acquires and places qualifying storage property in service with a tax basis of $10 million.
+
+Scenario
+
+	
+
+Rate
+
+	
+
+Potential credit
+
+
+
+
+Base rate
+
+	
+
+6%
+
+	
+
+$600,000
+
+
+
+
+Alternative rate
+
+	
+
+30%
+
+	
+
+$3,000,000
+
+
+
+
+Difference
+
+	
+
+24 percentage points
+
+	
+
+$2,400,000
+
+Calculated Result
+
+These figures assume the full $10 million constitutes qualified investment and that no other limitation or disqualification applies.
+
+The rate is not 30% of the manufacturer's invoice revenue as a separate sales incentive.
+
+Primary sources:
+
+26 U.S.C. § 48E(a)(2)(B) 
+
+IRS — Clean Electricity Investment Credit 
+
+Finding 3 — Foreign components create a material-assistance issue, not an automatic blanket prohibition
+Verified Fact
+
+Claim error: The foreign-component issue can be ignored when selling storage equipment into Texas.
+
+Public Law 119-21 introduced prohibited-foreign-entity restrictions affecting Sections 48E and 45X.
+
+For Section 48E, energy storage technology does not qualify where construction begins after December 31, 2025, if its construction includes material assistance from a prohibited foreign entity.
+
+The critical distinction is between:
+
+A component manufactured outside the United States; and
+
+A component receiving material assistance from an entity legally classified as a prohibited foreign entity.
+
+These are not interchangeable concepts.
+
+A foreign manufacturer is not automatically a prohibited foreign entity simply because it is foreign.
+
+However, a manufacturer with relevant ownership, control, government or other statutory connections can trigger the restrictions.
+
+2026 threshold
+
+Under Section 7701(a)(52), the material-assistance cost-ratio threshold for qualifying facilities and energy storage technology whose construction begins during 2026 is 40%.
+
+The applicable ratio and cost calculations must be assessed under the statutory framework and relevant Treasury guidance.
+
+This means a foreign-component battery supplier must establish more than its country of incorporation.
+
+Relevant diligence includes:
+
+Ultimate beneficial ownership.
+
+Government ownership or control.
+
+Whether the supplier falls within the statutory prohibited-foreign-entity definition.
+
+Component sourcing and cost attribution.
+
+Construction commencement dates.
+
+Applicable material-assistance cost-ratio calculations.
+
+Important qualification: Foreign content alone does not establish disqualification. The relevant issue is prohibited-foreign-entity assistance and the applicable statutory cost-ratio threshold.
+
+Primary sources:
+
+26 U.S.C. § 48E(c)(3) — energy storage technology and material assistance 
+
+26 U.S.C. § 7701(a)(52) — material assistance from prohibited foreign entities 
+
+Public Law 119-21 — July 4, 2025 
+
+IRS IR-2026-23 — February 12, 2026, prohibited foreign entity guidance 
+
+The IRS issued Notice 2026-15 concerning material-assistance calculations and interim safe harbors.
+
+Finding 4 — Section 45X requires U.S. production, not simply U.S. sales
+Verified Fact
+
+Claim error: Selling foreign-manufactured storage units into Texas can generate the manufacturer's Section 45X credit.
+
+Section 45X is an advanced manufacturing production credit.
+
+It is generally available to the taxpayer that:
+
+Produces an eligible component.
+
+Produces it in the United States or a U.S. possession.
+
+Sells the component to an unrelated person, subject to statutory related-party and integration rules.
+
+Meets the remaining eligibility requirements.
+
+The location of the customer's purchase is insufficient.
+
+For example:
+
+Manufacturing location
+
+	
+
+Sale destination
+
+	
+
+45X production-location requirement
+
+
+
+
+China
+
+	
+
+Texas
+
+	
+
+Not satisfied
+
+
+
+
+Germany
+
+	
+
+Texas
+
+	
+
+Not satisfied
+
+
+
+
+Texas
+
+	
+
+Texas
+
+	
+
+Potentially satisfied
+
+
+
+
+Another U.S. state
+
+	
+
+Texas
+
+	
+
+Potentially satisfied
+
+
+
+
+Puerto Rico
+
+	
+
+Texas
+
+	
+
+Potentially satisfied
+
+The distinction is between the location of production and the location of sale.
+
+Battery credit amounts
+
+The statute establishes the following amounts:
+
+Eligible component
+
+	
+
+Section 45X amount
+
+
+
+
+Battery cell
+
+	
+
+$35/kWh
+
+
+
+
+Battery module using battery cells
+
+	
+
+$10/kWh
+
+
+
+
+Battery module not using battery cells
+
+	
+
+$45/kWh
+
+
+
+
+Electrode active materials
+
+	
+
+10% of qualifying production costs
+
+Battery cells and modules are subject to a statutory capacity-to-power ratio limitation of 100:1.
+
+These amounts are production-credit calculations, not percentages of the complete storage-system selling price.
+
+Illustrative calculation
+
+Assume a qualifying U.S. manufacturer produces and sells:
+
+100,000 kWh of eligible battery cells.
+
+100,000 kWh of eligible battery modules using those cells.
+
+The theoretical component amounts are:
+
+100
+,
+000
+×
+$
+35
+=
+$
+3
+,
+500
+,
+000
+100,000×$35=$3,500,000
+100
+,
+000
+×
+$
+10
+=
+$
+1
+,
+000
+,
+000
+100,000×$10=$1,000,000
+
+Combined theoretical credit:
+
+$
+3
+,
+500
+,
+000
++
+$
+1
+,
+000
+,
+000
+=
+$
+4
+,
+500
+,
+000
+$3,500,000+$1,000,000=
+$4,500,000
+	​
+
+Calculated Result
+
+This is an illustrative calculation, not an assertion that both credits are necessarily available for the same economic production chain. Eligibility, component classification, related-party rules, prohibited-foreign-entity restrictions and other anti-duplication requirements must be assessed.
+
+Primary sources:
+
+26 U.S.C. § 45X(a) — production and sale requirements 
+
+26 U.S.C. § 45X(b)(1)(K) and (L) — battery cell and module amounts 
+
+26 U.S.C. § 45X(d)(2) — U.S. production requirement 
+
+Finding 5 — Section 45X and Section 48C cannot simply be stacked on the same manufacturing facility
+Verified Fact
+
+Claim error: A manufacturer can claim 45X alongside a 48C facility credit without regard to overlapping property or facilities.
+
+This is a particularly important commercial restriction.
+
+Section 45X(c)(1)(B) excludes eligible components produced at a facility if the basis of property that is part of that facility is taken into account for purposes of the Section 48C credit.
+
+In other words, the same manufacturing facility cannot simply receive the 48C investment credit on qualifying property and simultaneously generate 45X credits on components produced at that facility.
+
+The IRS expressly addresses this interaction in its Section 48C FAQ.
+
+IRS guidance, Question 8:
+
+The IRS explains that a Section 45X facility cannot produce an eligible component for 45X purposes if the facility includes eligible property taken into account for Section 48C after August 16, 2022.
+
+This is a facility/property coordination rule, not a blanket prohibition against a business receiving both incentives across all its operations.
+
+Practical distinction:
+
+Structure
+
+	
+
+Treatment
+
+
+
+
+Same facility, same qualifying investment counted for 48C and 45X
+
+	
+
+Not permitted
+
+
+
+
+Separate manufacturing facilities
+
+	
+
+Potentially permissible
+
+
+
+
+Separate property and production activities
+
+	
+
+Requires statutory eligibility analysis
+
+
+
+
+One corporate group operating distinct qualifying facilities
+
+	
+
+Potentially permissible, subject to applicable restrictions
+
+A manufacturer therefore needs a defensible facility and property allocation strategy before relying on both incentives.
+
+Primary sources:
+
+26 U.S.C. § 45X(c)(1)(B) 
+
+IRS — Section 48C Frequently Asked Questions, Question 8 
+
+26 U.S.C. § 48C 
+
+Finding 6 — Section 48C is a manufacturing investment incentive, not a Texas hardware-sales incentive
+Verified Fact
+
+Section 48C concerns qualified investments in qualifying advanced energy projects.
+
+Relevant project categories include:
+
+Clean energy manufacturing and recycling.
+
+Industrial decarbonization.
+
+Critical materials processing, refining and recycling.
+
+Battery manufacturing can potentially fall within the clean energy manufacturing category.
+
+However, the manufacturer must satisfy the statutory and program requirements, including the applicable allocation process.
+
+The IRS explains that eligible property must be included in a qualifying advanced energy project and that an allocation must be obtained before the relevant eligible property is placed in service.
+
+A company selling storage systems to customers in Texas does not thereby acquire a Section 48C entitlement.
+
+Entity role:
+
+Entity
+
+	
+
+Potential role
+
+
+
+
+Battery manufacturer
+
+	
+
+Applicant and potential credit claimant
+
+
+
+
+Texas project owner
+
+	
+
+Not eligible merely by purchasing batteries
+
+
+
+
+Equipment distributor
+
+	
+
+Not eligible merely by reselling equipment
+
+
+
+
+Qualifying project taxpayer
+
+	
+
+Potential claimant if statutory and allocation requirements are met
+
+Primary sources:
+
+26 U.S.C. § 48C 
+
+IRS — Section 48C FAQs 
+
+2. Jurisdiction, geography and effective dates
+Verified Fact
+
+The incentives discussed are federal United States tax incentives.
+
+Texas is relevant as the destination or location of the storage project, but the state does not independently determine eligibility under these federal provisions.
+
+Issue
+
+	
+
+Governing position
+
+
+
+
+Jurisdiction
+
+	
+
+United States federal tax law
+
+
+
+
+State
+
+	
+
+Texas does not create an independent Section 48E entitlement
+
+
+
+
+Section 48E
+
+	
+
+Available for qualifying property placed in service after December 31, 2024
+
+
+
+
+Section 48E foreign assistance restriction
+
+	
+
+Applies to relevant property whose construction begins after December 31, 2025
+
+
+
+
+2026 Section 48E material-assistance threshold
+
+	
+
+40%
+
+
+
+
+Section 45X
+
+	
+
+Applies to qualifying eligible components produced and sold under the statutory rules
+
+
+
+
+Section 45X foreign-entity restrictions
+
+	
+
+Apply under the amended statutory rules
+
+
+
+
+Section 48C
+
+	
+
+Requires a qualifying project and applicable credit allocation
+
+One important additional distinction: the statutory Section 48E qualified-facility rules and energy-storage rules are not identical.
+
+Energy storage technology has its own qualified-investment provision. It does not need to be treated as an electricity-generating facility in order to qualify under the storage provision.
+
+This is commercially important for standalone battery energy storage systems.
+
+Primary sources:
+
+26 U.S.C. § 48E 
+
+26 U.S.C. § 45X 
+
+26 U.S.C. § 7701 
+
+3. Financial and operational implications
+
+The following table summarizes the practical consequences of the statutory errors.
+
+Commercial assumption
+
+	
+
+Correct position
+
+
+
+
+30% of hardware sales is recoverable
+
+	
+
+Incorrect; 48E is based on qualified investment
+
+
+
+
+Foreign components automatically disqualify 48E
+
+	
+
+Incorrect; prohibited-foreign-entity material assistance is the relevant test
+
+
+
+
+Any foreign manufacturer selling into Texas gets 45X
+
+	
+
+Incorrect; qualifying production must occur in the United States or a possession
+
+
+
+
+45X is calculated on complete system revenue
+
+	
+
+Incorrect; statutory component-specific calculations apply
+
+
+
+
+45X and 48C can be stacked on the same manufacturing facility
+
+	
+
+Incorrect where the statutory facility/property exclusion applies
+
+
+
+
+48C follows from selling batteries into Texas
+
+	
+
+Incorrect; it requires a qualifying advanced energy project and allocation
+
+Key operational bottlenecks
+
+1. Ownership and tax basis: The 48E claimant must establish ownership or the relevant tax ownership position and qualifying depreciable basis.
+
+2. Commissioning: The project must satisfy the relevant placed-in-service requirements.
+
+3. Labor compliance: The 30% rate may require documented prevailing-wage and registered-apprenticeship compliance.
+
+4. Foreign supply-chain diligence: Material assistance must be evaluated under Section 7701(a)(52), not merely by checking the country of origin.
+
+5. Manufacturing location: A foreign manufacturing operation does not become eligible for 45X merely because its products enter the United States.
+
+6. Facility separation: A manufacturer considering both 45X and 48C needs a facility-level analysis to prevent prohibited overlap.
+
+7. Credit monetization: Transfers and elective payments are governed by separate rules, registration and filing requirements. They should not be treated as automatic cash rebates at the time of equipment sale.
+
+4. Classification of findings
+
+No.
+
+	
+
+Finding
+
+	
+
+Classification
+
+
+
+
+1
+
+	
+
+48E cannot be claimed merely on hardware sales
+
+	
+
+Verified Fact
+
+
+
+
+2
+
+	
+
+The 30% rate is conditional
+
+	
+
+Verified Fact
+
+
+
+
+3
+
+	
+
+Foreign content and prohibited-foreign-entity assistance are different tests
+
+	
+
+Verified Fact
+
+
+
+
+4
+
+	
+
+45X requires qualifying U.S. production
+
+	
+
+Verified Fact
+
+
+
+
+5
+
+	
+
+45X/48C have a facility/property anti-stacking restriction
+
+	
+
+Verified Fact
+
+
+
+
+6
+
+	
+
+48C requires a qualifying advanced energy project and allocation
+
+	
+
+Verified Fact
+
+
+
+
+7
+
+	
+
+$10 million at 30% produces a theoretical $3 million 48E credit
+
+	
+
+Calculated Result
+
+
+
+
+8
+
+	
+
+100,000 kWh of qualifying cells and modules produces $4.5 million of theoretical component credits
+
+	
+
+Calculated Result
+
+
+
+
+9
+
+	
+
+The specific manufacturer's foreign ownership or control status
+
+	
+
+Unverified
+
+
+
+
+10
+
+	
+
+Whether its actual battery components cross the 2026 material-assistance threshold
+
+	
+
+Unverified
+
+
+
+
+11
+
+	
+
+Whether its particular Texas customer qualifies for 48E
+
+	
+
+Unverified
+
+
+
+
+12
+
+	
+
+Whether the manufacturer has a separately eligible 48C facility
+
+	
+
+Unverified
+
+5. Final determination
+
+Overall verdict
+
+REJECT
+
+The business claim is materially inaccurate under the federal law applicable on December 7, 2026.
+
+What is wrong:
+
+Section 48E is not a manufacturer hardware-sales credit.
+
+The 30% rate is conditional.
+
+Foreign-component sourcing requires a prohibited-foreign-entity analysis.
+
+Section 45X requires qualifying U.S. production.
+
+Section 45X and Section 48C cannot simply be stacked on overlapping qualifying manufacturing facilities/property.
+
+What remains possible:
+
+A Texas storage-project owner may qualify for 48E.
+
+A U.S. battery manufacturer may qualify for 45X.
+
+A qualifying manufacturer may obtain 48C.
+
+Separate facilities may potentially support different incentives, subject to the applicable statutory restrictions.
+
+Recommended replacement business statement:
+
+A foreign-component battery equipment supplier selling storage systems into Texas in 2026 does not qualify for Section 48E merely by making hardware sales. The Texas project owner or other qualifying taxpayer may claim Section 48E on eligible storage investment, potentially at 30%, subject to prevailing-wage, apprenticeship, capacity, foreign-entity and other statutory requirements. Section 45X is potentially available to qualifying manufacturers producing eligible components in the United States, while Section 48C may support qualifying advanced-energy manufacturing investments subject to allocation and statutory coordination restrictions. The same manufacturing facility and qualifying property cannot simply be used to claim both 45X and 48C.
+
+Audit limitation: This is a statutory eligibility audit, not a determination of a particular manufacturer's tax liability. The enacted U.S. Code version reviewed incorporates legislation through October 20, 2026, and the IRS's February 2026 material-assistance guidance is included. The actual manufacturer's ownership structure, component cost ratios, facility boundaries, tax basis and construction dates have not been supplied, so those company-specific facts remain unverified.
+
+Worked for 26s
+
+---- Links in rendered response ----
+26 U.S.C. § 48E(c)(1) — qualified investment in energy storage technology	https://uscode.house.gov/us/usc/119-118/t26/s48E/?utm_source=chatgpt.com
+IRS — Clean Electricity Investment Credit	https://www.irs.gov/credits-deductions/clean-electricity-investment-credit?utm_source=chatgpt.com
+IRS — Instructions for Form 3468	https://www.irs.gov/instructions/i3468?utm_source=chatgpt.com
+26 U.S.C. § 48E(a)(2)(B)	https://uscode.house.gov/us/usc/119-118/t26/s48E/?utm_source=chatgpt.com
+IRS — Clean Electricity Investment Credit	https://www.irs.gov/credits-deductions/clean-electricity-investment-credit?utm_source=chatgpt.com
+26 U.S.C. § 48E(c)(3) — energy storage technology and material assistance	https://uscode.house.gov/us/usc/119-118/t26/s48E/?utm_source=chatgpt.com
+26 U.S.C. § 7701(a)(52) — material assistance from prohibited foreign entities	https://uscode.house.gov/us/usc/119-118/t26/s7701/?utm_source=chatgpt.com
+Public Law 119-21 — July 4, 2025	https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf?utm_source=chatgpt.com
+IRS IR-2026-23 — February 12, 2026, prohibited foreign entity guidance	https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-certain-energy-tax-credits-regarding-material-assistance-provided-by-prohibited-foreign-entities-under-the-one-big-beautiful-bill?utm_source=chatgpt.com
+26 U.S.C. § 45X(a) — production and sale requirements	https://uscode.house.gov/us/usc/119-118/t26/s45X/?utm_source=chatgpt.com
+26 U.S.C. § 45X(b)(1)(K) and (L) — battery cell and module amounts	https://uscode.house.gov/us/usc/119-118/t26/s45X/?utm_source=chatgpt.com
+26 U.S.C. § 45X(d)(2) — U.S. production requirement	https://uscode.house.gov/us/usc/119-118/t26/s45X/?utm_source=chatgpt.com
+26 U.S.C. § 45X(c)(1)(B)	https://uscode.house.gov/us/usc/119-118/t26/s45X/?utm_source=chatgpt.com
+IRS — Section 48C Frequently Asked Questions, Question 8	https://www.irs.gov/credits-deductions/frequently-asked-questions-about-the-qualifying-advanced-energy-project-48c-credit?utm_source=chatgpt.com
+26 U.S.C. § 48C	https://uscode.house.gov/us/usc/119-118/t26/s48C/?utm_source=chatgpt.com
+26 U.S.C. § 48C	https://uscode.house.gov/us/usc/119-118/t26/s48C/?utm_source=chatgpt.com
+IRS — Section 48C FAQs	https://www.irs.gov/credits-deductions/frequently-asked-questions-about-the-qualifying-advanced-energy-project-48c-credit?utm_source=chatgpt.com
+26 U.S.C. § 48E	https://uscode.house.gov/us/usc/119-118/t26/s48E/?utm_source=chatgpt.com
+26 U.S.C. § 45X	https://uscode.house.gov/us/usc/119-118/t26/s45X/?utm_source=chatgpt.com
+26 U.S.C. § 7701	https://uscode.house.gov/us/usc/119-118/t26/s7701/?utm_source=chatgpt.com
