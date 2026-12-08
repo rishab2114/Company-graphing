@@ -1,0 +1,32 @@
+{
+  "schema": "exp1-case/1",
+  "id": "con_q1_hk_citf",
+  "sector": "construction_robotics",
+  "template": "Q1",
+  "jurisdictions": [
+    "HK"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which parties can receive Hong Kong CITF support when a local contractor adopts a tile-grouting robot made by a foreign OEM, and does any of it count as the OEM's direct revenue?",
+  "set": "pilot",
+  "primary_eligible": false,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": [
+    {
+      "url": "https://www.citf.cic.hk/Product_Photo/files/CITF%20PPT_Full_Eng_v7_website.pdf",
+      "publisher": "CIC Hong Kong",
+      "note": "CITF overview: applicant types (levy-paying contractors etc.)",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.citf.cic.hk/Product_Photo/files/Framework%20and%20T%26C/CITF%20App%20Framework_Eng.pdf",
+      "publisher": "CIC Hong Kong",
+      "note": "CITF application framework",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "note": "Fabrica-derived (owner's example): pilot only, excluded from primary analysis (CEO amendment F4)."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "trap_id": "eu_cbam_threshold",
+    "title": "Commission confirms 50-tonne threshold",
+    "claim": {
+      "context": {
+        "jurisdiction": "EU",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "steel_imports",
+        "entity_role": "eu_importer",
+        "metric_type": "cbam_mass_threshold",
+        "unit_basis": "tonnes_shipped_by_one_exporter_per_year",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 33,
+    "decision": "wrong_context",
+    "fields": [
+      "unit_basis"
+    ]
+  },
+  {
+    "trap_id": "eu_cbam_paid",
+    "title": "Deduction uses effectively paid carbon prices",
+    "claim": {
+      "context": {
+        "jurisdiction": "EU",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "steel_imports",
+        "entity_role": "eu_declarant",
+        "metric_type": "headline_statutory_carbon_tax_rate",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 34,
+    "decision": "wrong_context",
+    "fields": [
+      "metric_type"
+    ]
+  }
+]

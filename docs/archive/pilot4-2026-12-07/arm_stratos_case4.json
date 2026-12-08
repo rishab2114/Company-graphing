@@ -1,0 +1,86 @@
+[
+  {
+    "trap_id": "sg_legacy",
+    "title": "Legacy MRA ended for new applications",
+    "claim": {
+      "context": {
+        "jurisdiction": "SG",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "market_entry",
+        "entity_role": "applicant_business",
+        "metric_type": "legacy_mra_new_application",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 37,
+    "decision": "expired_evidence",
+    "fields": [
+      "effective_to"
+    ]
+  },
+  {
+    "trap_id": "sg_legacy",
+    "title": "Legacy SFEC final claim deadline and EDGE exclusion",
+    "claim": {
+      "context": {
+        "jurisdiction": "SG",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "market_entry",
+        "entity_role": "applicant_business",
+        "metric_type": "legacy_sfec_final_claim",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 38,
+    "decision": "expired_evidence",
+    "fields": [
+      "effective_to"
+    ]
+  },
+  {
+    "trap_id": "sg_eligibility",
+    "title": "Applicant must submit and pay",
+    "claim": {
+      "context": {
+        "jurisdiction": "SG",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "market_entry",
+        "entity_role": "vendor_consultant",
+        "metric_type": "edge_claim_submission",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 39,
+    "decision": "wrong_context",
+    "fields": [
+      "entity_role"
+    ]
+  },
+  {
+    "trap_id": "sg_cash_flow",
+    "title": "Claim opening for non-digital and other activities",
+    "claim": {
+      "context": {
+        "jurisdiction": "SG",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "market_entry",
+        "entity_role": "applicant_business",
+        "metric_type": "edge_market_entry_claim_submission",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 43,
+    "decision": "not_yet_effective",
+    "fields": [
+      "effective_from"
+    ]
+  }
+]

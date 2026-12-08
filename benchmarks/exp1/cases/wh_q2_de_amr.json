@@ -1,0 +1,17 @@
+{
+  "schema": "exp1-case/1",
+  "id": "wh_q2_de_amr",
+  "sector": "warehouse_automation",
+  "template": "Q2",
+  "jurisdictions": [
+    "DE",
+    "GB"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which manual warehouse picking roles in Germany and the UK are exposed to substitution by autonomous mobile robots, and where do labour economics fail to clear payback?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

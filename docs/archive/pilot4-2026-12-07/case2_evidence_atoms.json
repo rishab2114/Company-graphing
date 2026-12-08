@@ -1,0 +1,160 @@
+[
+  {
+    "receipt_id": 25,
+    "source_locator": "Commission AI Act Service Desk, Article 113",
+    "title": "Annex III date of application",
+    "theme_code": "DATA_DIGITAL",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": "2027-12-02",
+    "effective_to": null,
+    "receipt_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "receipt_sha256": "4d2c09182076910ed63e63885243c9d063d57b10632a5dca357e3ad927f45f3d",
+    "retrieved_at": "2026-12-07T01:05:06.376002+00:00",
+    "checked_at": "2026-12-07T01:05:06.376002+00:00",
+    "expires_at": "2027-01-06T01:05:06.376002+00:00",
+    "atom_id": 29,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "employment_ai",
+      "entity_role": [
+        "provider"
+      ],
+      "metric_type": "annex_iii_high_risk_obligation",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "547423808db8e96eda5afaed2d62a2420981d6fe6fb2265c7f464aca46ee6531"
+  },
+  {
+    "receipt_id": 25,
+    "source_locator": "Commission AI Act Service Desk, Article 113",
+    "title": "Annex I date of application",
+    "theme_code": "DATA_DIGITAL",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": "2028-08-02",
+    "effective_to": null,
+    "receipt_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "receipt_sha256": "4d2c09182076910ed63e63885243c9d063d57b10632a5dca357e3ad927f45f3d",
+    "retrieved_at": "2026-12-07T01:05:06.376002+00:00",
+    "checked_at": "2026-12-07T01:05:06.376002+00:00",
+    "expires_at": "2027-01-06T01:05:06.376002+00:00",
+    "atom_id": 30,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "employment_ai",
+      "entity_role": [
+        "provider"
+      ],
+      "metric_type": "annex_i_high_risk_obligation",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "4d1e51586c1e0d596f00382b461b50825d276ab0c9466ab9a60b4bf91549b76b"
+  },
+  {
+    "receipt_id": 24,
+    "source_locator": "Commission AI Act Service Desk, Article 27(1); separate Annex III 5(b)/(c) use cases also listed",
+    "title": "Article 27 deployer scope for employment use",
+    "theme_code": "DATA_DIGITAL",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27",
+    "receipt_sha256": "e6cd34b1ea8c958d7214b210f3dd2d8d894473b26b016929fb5a27db6dc275f1",
+    "retrieved_at": "2026-12-07T01:05:06.250642+00:00",
+    "checked_at": "2026-12-07T01:05:06.250642+00:00",
+    "expires_at": "2027-01-06T01:05:06.250642+00:00",
+    "atom_id": 31,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "employment_ai",
+      "entity_role": [
+        "private_public_service_deployer",
+        "public_law_deployer"
+      ],
+      "metric_type": "employment_fundamental_rights_impact_assessment",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "5b02503b9d72d6b90018ca902296c05b9848404315a98353a7c3209e90f2d4c1"
+  },
+  {
+    "receipt_id": 28,
+    "source_locator": "Commission AI Act Service Desk, Article 49(1)",
+    "title": "Article 49 provider registration",
+    "theme_code": "DATA_DIGITAL",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": "2027-12-02",
+    "effective_to": null,
+    "receipt_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-49",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-49",
+    "receipt_sha256": "ff2356896d8c2c04f90b1cce08b9f1beee11a74c403b8823ae840e97e40d2127",
+    "retrieved_at": "2026-12-07T01:07:28.862793+00:00",
+    "checked_at": "2026-12-07T01:07:28.862793+00:00",
+    "expires_at": "2027-01-06T01:07:28.862793+00:00",
+    "atom_id": 48,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "employment_ai",
+      "entity_role": [
+        "authorized_representative",
+        "provider"
+      ],
+      "metric_type": "annex_iii_provider_registration",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "d7e93e0ed61ddea7acdef5d2766f2df48a2e12e7c0edcc108b5ee851c05aeb96"
+  },
+  {
+    "receipt_id": 25,
+    "source_locator": "Commission AI Act Service Desk, Article 113(a), including exceptions",
+    "title": "Early application of Chapters I and II",
+    "theme_code": "DATA_DIGITAL",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": "2025-02-02",
+    "effective_to": null,
+    "receipt_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "receipt_sha256": "4d2c09182076910ed63e63885243c9d063d57b10632a5dca357e3ad927f45f3d",
+    "retrieved_at": "2026-12-07T01:05:06.376002+00:00",
+    "checked_at": "2026-12-07T01:05:06.376002+00:00",
+    "expires_at": "2027-01-06T01:05:06.376002+00:00",
+    "atom_id": 32,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "employment_ai",
+      "entity_role": [
+        "deployer",
+        "provider"
+      ],
+      "metric_type": "ai_literacy_and_baseline_prohibitions",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "b88eea506b7f2addd3c679fb4904ae68c59885695907a17ffa11e8567c5fb3b3"
+  }
+]

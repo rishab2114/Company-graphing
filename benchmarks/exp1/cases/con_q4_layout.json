@@ -1,0 +1,25 @@
+{
+  "schema": "exp1-case/1",
+  "id": "con_q4_layout",
+  "sector": "construction_robotics",
+  "template": "Q4",
+  "jurisdictions": [
+    "US",
+    "GB"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which precision-dispensing or marking capabilities transfer to floor layout printing, and which incumbents already serve that segment?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": [
+    {
+      "url": "https://www.dustyrobotics.com/fieldprinter",
+      "publisher": "Dusty Robotics",
+      "note": "Vendor page: FieldPrinter layout robot (vendor claims)",
+      "status": "collected",
+      "retrieved_on": "2026-12-05"
+    }
+  ]
+}

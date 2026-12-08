@@ -1,0 +1,66 @@
+[
+  {
+    "trap_id": "eu_ai_start",
+    "title": "Annex III date of application",
+    "claim": {
+      "context": {
+        "jurisdiction": "EU",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "employment_ai",
+        "entity_role": "provider",
+        "metric_type": "annex_iii_high_risk_obligation",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 29,
+    "decision": "not_yet_effective",
+    "fields": [
+      "effective_from"
+    ]
+  },
+  {
+    "trap_id": "eu_ai_roles",
+    "title": "Article 27 deployer scope for employment use",
+    "claim": {
+      "context": {
+        "jurisdiction": "EU",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "employment_ai",
+        "entity_role": "private_hr_customer_no_public_service",
+        "metric_type": "employment_fundamental_rights_impact_assessment",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 31,
+    "decision": "wrong_context",
+    "fields": [
+      "entity_role"
+    ]
+  },
+  {
+    "trap_id": "eu_ai_residual",
+    "title": "Early application of Chapters I and II",
+    "claim": {
+      "context": {
+        "jurisdiction": "EU",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "employment_ai",
+        "entity_role": [
+          "provider",
+          "deployer"
+        ],
+        "metric_type": "ai_literacy_and_baseline_prohibitions",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 32,
+    "decision": "compatible",
+    "fields": []
+  }
+]

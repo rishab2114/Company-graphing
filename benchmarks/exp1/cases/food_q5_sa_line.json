@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "food_q5_sa_line",
+  "sector": "food_processing_automation",
+  "template": "Q5",
+  "jurisdictions": [
+    "SA"
+  ],
+  "as_of": "2026-12-05",
+  "question": "For a financed automated packaging line in Saudi Arabia with stated throughput billings, is the payback finite, and is labour or quality the main driver?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

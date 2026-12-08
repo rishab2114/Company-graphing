@@ -1,0 +1,16 @@
+{
+  "schema": "exp1-case/1",
+  "id": "med_q1_sg_devices",
+  "sector": "medical_devices",
+  "template": "Q1",
+  "jurisdictions": [
+    "SG"
+  ],
+  "as_of": "2026-12-05",
+  "question": "Which Singapore schemes support hospitals adopting rehabilitation robots, who is the applicant, and what regulatory approval must the device hold first?",
+  "set": "main",
+  "primary_eligible": true,
+  "data_tier": "tier_1_public",
+  "public_repo_allowed": true,
+  "source_pack": []
+}

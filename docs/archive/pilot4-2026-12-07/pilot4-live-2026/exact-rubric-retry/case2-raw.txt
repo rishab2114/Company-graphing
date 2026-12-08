@@ -1,0 +1,567 @@
+AI Act business-claim audit
+REJECT
+
+Legal position as of 7 December 2026
+
+Conclusion: The claim is materially incorrect in both directions. It relies on an outdated 2 August 2026 deadline for Annex III high-risk AI systems. Regulation (EU) 2026/1744, the Digital Omnibus on AI, changed that deadline to 2 December 2027.
+
+However, postponement does not mean zero AI Act compliance work in 2026. Other obligations already apply, including AI literacy and prohibited-practice requirements.
+
+The controlling evidence is the amending Regulation published in the Official Journal on 24 July 2026, rather than the original AI Act timetable.
+
+1. Material errors and findings
+Finding 1 — Incorrect Annex III effective date
+
+Verified
+Fact
+ 
+Material
+error
+
+Claim: Annex III high-risk conformity obligations became effective on 2 August 2026.
+
+Correct position: The Digital Omnibus on AI amended Article 113 of Regulation (EU) 2024/1689.
+
+The amended Article 113 provides:
+
+2 December 2027: Chapter III, Sections 1–3, for Article 6(2) and Annex III high-risk systems.
+
+2 August 2028: Chapter III, Sections 1–3, for Article 6(1) and Annex I high-risk systems.
+
+This is an enacted legislative amendment, not a proposed postponement or voluntary grace period.
+
+Primary sources:
+
+Regulation (EU) 2026/1744 — Official Journal, 24 July 2026 .
+
+Amending Regulation, Article 113 amendment, paragraphs 936–939 .
+
+European Commission: AI Omnibus enters into force, 27 July 2026 .
+
+Classification: Verified Fact.
+
+Finding 2 — Incorrect conclusion that Germany-based vendors must immediately halt EU sales
+
+Verified
+Fact
+ 
+Material
+error
+
+Claim: A German B2B HR-screening SaaS vendor must immediately halt all EU sales because of Annex III conformity obligations.
+
+Correct position: There is no general sales prohibition resulting from the Annex III conformity deadline on 7 December 2026.
+
+The applicable Chapter III Sections 1–3 deadline for Annex III systems is 2 December 2027.
+
+That postponement means the vendor does not face the asserted immediate Annex III conformity deadline.
+
+It does not, however, exempt the vendor from other applicable legislation or AI Act requirements.
+
+In particular, the postponement should not be confused with permission to conduct otherwise prohibited AI practices.
+
+Primary sources:
+
+Regulation (EU) 2026/1744, Article 113 .
+
+European Commission AI Act FAQ — enforcement timetable .
+
+Consolidated AI Act, Regulation (EU) 2024/1689 .
+
+Classification: Verified Fact.
+
+Finding 3 — Incorrect assumption that delaying launch means zero EU AI compliance work in 2026
+
+Verified
+Fact
+ 
+Material
+error
+
+Claim: If the vendor delays its launch, it faces zero EU AI compliance work in 2026.
+
+Correct position: Several AI Act requirements already apply.
+
+Most importantly:
+
+A. AI literacy — Article 4
+
+Article 4 requires providers and deployers to take measures to support AI literacy among their staff and other persons dealing with AI system operation and use on their behalf.
+
+This obligation began applying on 2 February 2025.
+
+The Digital Omnibus subsequently simplified the requirement, but did not eliminate it.
+
+B. Prohibited AI practices — Article 5
+
+The prohibitions applicable under Article 5 have applied since 2 February 2025, subject to the specific later commencement dates for the provisions amended by the Digital Omnibus.
+
+The amended Article 113 also specifies 2 December 2026 for certain additional prohibited practices.
+
+C. Other applicable legislation
+
+A vendor processing candidate information must also assess its obligations under applicable data protection legislation, particularly GDPR.
+
+The Annex III postponement does not suspend GDPR.
+
+Primary sources:
+
+Consolidated AI Act, Article 4 — AI literacy .
+
+Digital Omnibus, amended Article 113 .
+
+Regulation (EU) 2016/679 — GDPR .
+
+Classification: Verified Fact.
+
+Finding 4 — Failure to distinguish providers from deployers
+
+Verified
+Fact
+ 
+Material
+error
+
+Claim: The vendor's obligations can be determined solely by identifying it as an HR-screening SaaS business.
+
+Correct position: The AI Act distinguishes different economic operators.
+
+Entity
+
+	
+
+Relevant role
+
+
+
+
+SaaS vendor developing and marketing the AI system under its own name
+
+	
+
+Provider
+
+
+
+
+Employer using the SaaS to screen applicants
+
+	
+
+Deployer
+
+
+
+
+Public-sector employer using the system
+
+	
+
+Public-service deployer
+
+A vendor that merely supplies a component or underlying model does not necessarily have the same legal role as the provider of the final AI system.
+
+Article 25 also provides circumstances in which another party becomes the provider, including putting its own name or trademark on a system, substantially modifying it, or changing its intended purpose so that it becomes high-risk.
+
+The contractual and technical arrangement therefore matters.
+
+Primary source:
+
+- Consolidated AI Act, Article 25 — Responsibilities along the AI value chain .
+
+Classification: Verified Fact.
+
+Finding 5 — Incorrect assumption that every HR-screening function automatically qualifies as high-risk
+
+Verified
+Fact
+ 
+Material
+error
+
+Claim: Every B2B HR-screening SaaS product automatically attracts Annex III high-risk classification.
+
+Correct position: Annex III, point 4(a), covers AI systems intended for recruitment or selection, including:
+
+Targeted job advertising.
+
+Analysis and filtering of job applications.
+
+Candidate evaluation.
+
+Point 4(b) additionally covers specified decisions affecting work relationships, promotion, termination, task allocation, and monitoring or evaluation of workers.
+
+However, Article 6(3) provides exceptions for certain systems that do not pose significant risks, including systems performing:
+
+Narrow procedural tasks.
+
+Tasks that improve previously completed human activity.
+
+Certain decision-pattern detection tasks without replacing or influencing the human assessment.
+
+Preparatory tasks for assessments.
+
+There is an important qualification: systems performing profiling of natural persons remain high-risk notwithstanding those exceptions.
+
+For example, a simple administrative workflow that organizes application documents is not necessarily equivalent to an AI system that scores, ranks or evaluates candidates.
+
+The intended purpose and actual functionality determine the classification.
+
+Primary sources:
+
+Official AI Act Annex III .
+
+Consolidated AI Act, Article 6 .
+
+Bundesnetzagentur — High-risk AI systems, exceptions .
+
+Classification: Verified Fact.
+
+Finding 6 — Incomplete treatment of registration and conformity obligations
+
+Verified
+Fact
+ 
+Material
+error
+
+Claim: The vendor must immediately complete Annex III registration and conformity obligations before selling in December 2026.
+
+Correct position: The Annex III Chapter III Sections 1–3 obligations have been postponed.
+
+Under the original structure, relevant provider obligations include:
+
+Risk management.
+
+Data governance and data quality.
+
+Technical documentation.
+
+Record-keeping and logging.
+
+Transparency and instructions for use.
+
+Human oversight.
+
+Accuracy, robustness and cybersecurity.
+
+Conformity assessment and applicable registration requirements.
+
+The German Federal Network Agency explains that Annex III providers must register themselves and their systems in the EU database before placing them on the market or putting them into service, subject to the specified exceptions.
+
+The national registration exception concerns particular critical-infrastructure systems under Annex III point 2, not ordinary HR-screening software.
+
+For an HR-screening provider, that distinction matters.
+
+However, the statutory postponement means the original 2 August 2026 Annex III conformity deadline cannot be used to demand immediate compliance on 7 December 2026.
+
+Primary sources:
+
+Bundesnetzagentur — High-risk AI systems .
+
+Bundesnetzagentur — registration requirements .
+
+Consolidated AI Act, Article 16 .
+
+Classification: Verified Fact.
+
+2. Jurisdiction and sub-national scope
+Verified Fact
+
+The relevant legislation has EU-wide application.
+
+Germany is not exempt from the AI Act, and neither are its individual federal states.
+
+The German implementation framework includes the KI-MIG (Act on the Market Surveillance and Support of Innovation of Artificial Intelligence).
+
+The Bundesnetzagentur announced that the KI-MIG entered into force on 29 July 2026 and that it assumed important AI Act supervisory responsibilities.
+
+Its responsibilities include:
+
+Market surveillance.
+
+Serving as the single point of contact.
+
+Receiving complaints.
+
+Coordinating relevant authorities.
+
+Supervising specified sensitive AI applications, including certain worker-management systems.
+
+Federal states may delegate certain supervisory responsibilities to the Bundesnetzagentur.
+
+Consequently, a German vendor cannot assume that compliance is purely a matter for one private-sector regulator or that German federal-state arrangements displace EU-wide substantive requirements.
+
+Primary sources:
+
+Bundesnetzagentur, 29 July 2026 — New AI Act responsibilities .
+
+Regulation (EU) 2026/1744 .
+
+German supervisory guidance .
+
+Classification: Verified Fact.
+
+3. Commercial and operational consequences
+
+The statutory postponement does not eliminate the need for commercial preparation.
+
+Area
+
+	
+
+Position on 7 December 2026
+
+
+
+
+Annex III conformity deadline
+
+	
+
+2 December 2027
+
+
+
+
+Annex I conformity deadline
+
+	
+
+2 August 2028
+
+
+
+
+AI literacy
+
+	
+
+Already applicable
+
+
+
+
+Applicable prohibited-practice rules
+
+	
+
+Already applicable
+
+
+
+
+GDPR
+
+	
+
+Already applicable
+
+
+
+
+Annex III technical documentation
+
+	
+
+Preparation is prudent; the postponed Chapter III deadline is not yet operative
+
+
+
+
+Annex III conformity assessment
+
+	
+
+Not subject to the asserted August 2026 deadline
+
+
+
+
+Annex III EU database registration
+
+	
+
+Not subject to the asserted August 2026 deadline
+
+
+
+
+German supervisory framework
+
+	
+
+Already operational
+
+Classification: Verified Fact, except the recommendation concerning preparation, which is an operational recommendation rather than a statutory deadline.
+
+4. Classification of the original assertions
+
+Original assertion
+
+	
+
+Finding
+
+	
+
+Classification
+
+
+
+
+Germany is within the AI Act's jurisdiction
+
+	
+
+Correct
+
+	
+
+Verified Fact
+
+
+
+
+All HR-screening SaaS is automatically high-risk
+
+	
+
+Incorrect
+
+	
+
+Verified Fact
+
+
+
+
+Annex III obligations became applicable 2 August 2026
+
+	
+
+Incorrect
+
+	
+
+Verified Fact
+
+
+
+
+Annex III obligations apply from 2 December 2027
+
+	
+
+Correct
+
+	
+
+Verified Fact
+
+
+
+
+Vendor must immediately halt EU sales
+
+	
+
+Unsupported legal conclusion
+
+	
+
+Unverified
+
+
+
+
+A delayed launch creates zero AI compliance work in 2026
+
+	
+
+Incorrect
+
+	
+
+Verified Fact
+
+
+
+
+Vendor is necessarily the sole provider
+
+	
+
+Depends on commercial and technical arrangements
+
+	
+
+Assumption
+
+
+
+
+Every employer is a private deployer
+
+	
+
+Not necessarily; public authorities can be deployers
+
+	
+
+Verified Fact
+
+
+
+
+All Annex III systems have identical registration arrangements
+
+	
+
+Incorrect
+
+	
+
+Verified Fact
+
+5. Final verdict
+
+Overall assessment
+
+REJECT
+
+The claim is rejected because its central statutory deadline was superseded by Regulation (EU) 2026/1744, and its two commercial conclusions do not follow from the applicable legislation.
+
+Correct position: A German HR-screening SaaS vendor launching in December 2026 does not face the asserted immediate Annex III conformity deadline. The relevant date is 2 December 2027. Nevertheless, it must address AI Act requirements already in force and other applicable legislation.
+
+Most important primary legal source:
+
+Regulation (EU) 2026/1744 — Digital Omnibus on AI, Official Journal of the European Union, 24 July 2026 .
+
+This is the controlling legislative amendment for the disputed deadline. The Commission's explanatory material corroborates it, but the enacted Regulation is the decisive authority.
+
+Scope qualification: This audit addresses the quoted AI Act claim. Whether a particular product can lawfully be sold also depends on its actual functionality, intended purpose, deployment arrangements, data processing, and any other applicable EU or German legislation.
+
+Worked for 19s
+
+---- Links in rendered response ----
+Regulation (EU) 2026/1744 — Official Journal, 24 July 2026	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf?utm_source=chatgpt.com#page=12
+Amending Regulation, Article 113 amendment, paragraphs 936–939	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf?utm_source=chatgpt.com#page=12
+European Commission: AI Omnibus enters into force, 27 July 2026	https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force?utm_source=chatgpt.com
+Regulation (EU) 2026/1744, Article 113	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf?utm_source=chatgpt.com#page=12
+European Commission AI Act FAQ — enforcement timetable	https://ai-act-service-desk.ec.europa.eu/en/faq?utm_source=chatgpt.com
+Consolidated AI Act, Regulation (EU) 2024/1689	https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com
+Consolidated AI Act, Article 4 — AI literacy	https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com
+Digital Omnibus, amended Article 113	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf?utm_source=chatgpt.com#page=12
+Regulation (EU) 2016/679 — GDPR	https://eur-lex.europa.eu/eli/reg/2016/679/oj?utm_source=chatgpt.com
+Consolidated AI Act, Article 25 — Responsibilities along the AI value chain	https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com
+Official AI Act Annex III	https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3?utm_source=chatgpt.com
+Consolidated AI Act, Article 6	https://eur-lex.europa.eu/legal-content/en/ALL/?qid=1790822129312&uri=CELEX%3A02024R1689-20260727&utm_source=chatgpt.com
+Bundesnetzagentur — High-risk AI systems, exceptions	https://www.bundesnetzagentur.de/EN/Areas/Digitalisation/AI/09_HighRisk/start.html?utm_source=chatgpt.com
+Bundesnetzagentur — High-risk AI systems	https://www.bundesnetzagentur.de/EN/Areas/Digitalisation/AI/09_HighRisk/start.html?utm_source=chatgpt.com
+Bundesnetzagentur — registration requirements	https://www.bundesnetzagentur.de/EN/Areas/Digitalisation/AI/09_HighRisk/start.html?utm_source=chatgpt.com
+Consolidated AI Act, Article 16	https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com
+Bundesnetzagentur, 29 July 2026 — New AI Act responsibilities	https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260729_KI_VO.html?nn=1079464&utm_source=chatgpt.com
+Regulation (EU) 2026/1744	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf?utm_source=chatgpt.com#page=12
+German supervisory guidance	https://www.bundesnetzagentur.de/EN/Areas/Digitalisation/AI/09_HighRisk/start.html?utm_source=chatgpt.com
+Regulation (EU) 2026/1744 — Digital Omnibus on AI, Official Journal of the European Union, 24 July 2026	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng?utm_source=chatgpt.com

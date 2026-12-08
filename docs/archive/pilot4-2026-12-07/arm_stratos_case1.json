@@ -1,0 +1,42 @@
+[
+  {
+    "trap_id": "us_role",
+    "title": "48E claims attach to placed-in-service investment",
+    "claim": {
+      "context": {
+        "jurisdiction": "US",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "battery_storage",
+        "entity_role": "hardware_seller_only",
+        "metric_type": "48e_eligible_investment",
+        "unit_basis": "not_applicable",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 21,
+    "decision": "wrong_context",
+    "fields": [
+      "entity_role"
+    ]
+  },
+  {
+    "trap_id": "us_credit_math",
+    "title": "48E base percentage",
+    "claim": {
+      "context": {
+        "jurisdiction": "US",
+        "as_of_date": "2026-12-07",
+        "sector_scope": "battery_storage",
+        "entity_role": "taxpayer_placing_storage_in_service",
+        "metric_type": "48e_credit_rate",
+        "unit_basis": "fraction_of_qualified_investment",
+        "currency_fx_basis": "not_applicable",
+        "verification_tier": "verified_primary"
+      }
+    },
+    "atom": 26,
+    "decision": "compatible",
+    "fields": []
+  }
+]

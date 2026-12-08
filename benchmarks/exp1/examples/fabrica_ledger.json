@@ -1,0 +1,69 @@
+{
+  "schema": "stratos.certificate.v0.1",
+  "compounding": "monthly",
+  "public_repo_allowed": true,
+  "data_tier": "tier_1_public",
+  "note": "Fabrica illustrative base case from DISCUSSION.md section 1.5-1.6. Assumptions, not company financials.",
+  "assumptions": [
+    {
+      "name": "asset_cost",
+      "value": "12000",
+      "unit": "USD",
+      "source": "assumed (DISCUSSION 1.5)"
+    },
+    {
+      "name": "annual_rate",
+      "value": "0.08",
+      "unit": "per year",
+      "source": "assumed loan example (DISCUSSION 1.6)"
+    },
+    {
+      "name": "loan_months",
+      "value": 36,
+      "unit": "months",
+      "source": "assumed loan example"
+    },
+    {
+      "name": "annual_gross_billings",
+      "value": "12600",
+      "unit": "USD/yr",
+      "source": "36,000 m2 accepted x USD 0.35/m2 (assumed)"
+    },
+    {
+      "name": "operator_share",
+      "value": "0.65",
+      "unit": "share",
+      "source": "assumed split"
+    },
+    {
+      "name": "partner_direct_cost_annual",
+      "value": "1800",
+      "unit": "USD/yr",
+      "source": "assumed"
+    },
+    {
+      "name": "operator_support_cost_annual",
+      "value": "3000",
+      "unit": "USD/yr",
+      "source": "assumed"
+    },
+    {
+      "name": "recovery_months",
+      "value": 24,
+      "unit": "months",
+      "source": "assumed target"
+    },
+    {
+      "name": "monthly_service_cost",
+      "value": "250",
+      "unit": "USD/month",
+      "source": "assumed"
+    },
+    {
+      "name": "monthly_units",
+      "value": 3000,
+      "unit": "m2 accepted/month",
+      "source": "assumed"
+    }
+  ]
+}

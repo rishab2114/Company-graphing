@@ -1,0 +1,127 @@
+[
+  {
+    "receipt_id": 6,
+    "source_locator": "DG TAXUD threshold assessment, 30 September 2026",
+    "title": "Commission confirms 50-tonne threshold",
+    "theme_code": "TRADE_TARIFFS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://taxation-customs.ec.europa.eu/news/cbam-de-minimis-threshold-assessment-2026-09-30_en",
+    "final_url": "https://taxation-customs.ec.europa.eu/news/cbam-de-minimis-threshold-assessment-2026-09-30_en",
+    "receipt_sha256": "4ecdb3061596b45665a52ecec3e07be63197a09f0b7bad3940dbb125cab889e8",
+    "retrieved_at": "2026-12-07T01:03:41.486514+00:00",
+    "checked_at": "2026-12-07T01:03:41.486514+00:00",
+    "expires_at": "2027-01-06T01:03:41.486514+00:00",
+    "atom_id": 33,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "steel_imports",
+      "entity_role": [
+        "eu_importer"
+      ],
+      "metric_type": "cbam_mass_threshold",
+      "unit_basis": "net_tonnes_per_importer_per_calendar_year",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "value": 50,
+    "excerpt_sha256": "09fa62271996052cf843b7adc0fc6a5ecb7a76942f1bca4bab2c29911f5d44b0"
+  },
+  {
+    "receipt_id": 7,
+    "source_locator": "DG TAXUD, Implementing Regulation (EU) 2026/2498 announcement",
+    "title": "Deduction uses effectively paid carbon prices",
+    "theme_code": "TRADE_TARIFFS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://taxation-customs.ec.europa.eu/news/cbam-commission-adopts-rules-recognition-carbon-prices-paid-non-eu-countries-2026-11-16_en",
+    "final_url": "https://taxation-customs.ec.europa.eu/news/cbam-commission-adopts-rules-recognition-carbon-prices-paid-non-eu-countries-2026-11-16_en",
+    "receipt_sha256": "ffd88702b1df42f5534213c33c32c66e066dbe3b5971b676afe79bb108bcd570",
+    "retrieved_at": "2026-12-07T01:03:48.403752+00:00",
+    "checked_at": "2026-12-07T01:03:48.403752+00:00",
+    "expires_at": "2027-01-06T01:03:48.403752+00:00",
+    "atom_id": 34,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "steel_imports",
+      "entity_role": [
+        "eu_declarant"
+      ],
+      "metric_type": "carbon_price_effectively_paid",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "ee8f4c47cc267bb8869d1f08a25d4f8865c139b51bfa971a20ee8c560771dab5"
+  },
+  {
+    "receipt_id": 7,
+    "source_locator": "DG TAXUD announcement, Default carbon prices",
+    "title": "Commission-published default alternative",
+    "theme_code": "TRADE_TARIFFS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": null,
+    "effective_to": null,
+    "receipt_url": "https://taxation-customs.ec.europa.eu/news/cbam-commission-adopts-rules-recognition-carbon-prices-paid-non-eu-countries-2026-11-16_en",
+    "final_url": "https://taxation-customs.ec.europa.eu/news/cbam-commission-adopts-rules-recognition-carbon-prices-paid-non-eu-countries-2026-11-16_en",
+    "receipt_sha256": "ffd88702b1df42f5534213c33c32c66e066dbe3b5971b676afe79bb108bcd570",
+    "retrieved_at": "2026-12-07T01:03:48.403752+00:00",
+    "checked_at": "2026-12-07T01:03:48.403752+00:00",
+    "expires_at": "2027-01-06T01:03:48.403752+00:00",
+    "atom_id": 35,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "steel_imports",
+      "entity_role": [
+        "eu_declarant"
+      ],
+      "metric_type": "commission_default_carbon_price",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "537b52c14c6b3345a04360d09e77689ba671f83556cd7b94b5f155d409835499"
+  },
+  {
+    "receipt_id": 22,
+    "source_locator": "DG TAXUD CBAM FAQ PDF, overview, within pages 1–30",
+    "title": "2026 imports enter certificate purchase cycle in 2027",
+    "theme_code": "TRADE_TARIFFS",
+    "published_on": null,
+    "announced_on": null,
+    "enacted_on": null,
+    "effective_from": "2027-02-01",
+    "effective_to": null,
+    "receipt_url": "https://taxation-customs.ec.europa.eu/document/download/013fa763-5dce-4726-a204-69fec04d5ce2_en?filename=CBAM_Questions+and+Answers.pdf",
+    "final_url": "https://taxation-customs.ec.europa.eu/document/download/013fa763-5dce-4726-a204-69fec04d5ce2_en?filename=CBAM_Questions+and+Answers.pdf",
+    "receipt_sha256": "0d86eac8f7509269da665822a0d1e2d16368035df3b93cf7155793666c9cf278",
+    "retrieved_at": "2026-12-07T01:05:02.943443+00:00",
+    "checked_at": "2026-12-07T01:05:02.943443+00:00",
+    "expires_at": "2027-01-06T01:05:02.943443+00:00",
+    "atom_id": 36,
+    "context": {
+      "jurisdiction": "EU",
+      "as_of_date": "2026-12-07",
+      "sector_scope": "steel_imports",
+      "entity_role": [
+        "eu_declarant"
+      ],
+      "metric_type": "certificate_sale_opening",
+      "unit_basis": "not_applicable",
+      "currency_fx_basis": "not_applicable",
+      "verification_tier": "verified_primary"
+    },
+    "excerpt_sha256": "43ef97b9f7aeb46acc7c5841f54bc4f299fc478c54250b16bcf1a33b9770c052"
+  }
+]
