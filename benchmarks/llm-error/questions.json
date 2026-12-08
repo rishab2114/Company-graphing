@@ -1,67 +1,277 @@
 {
-  "schema": "llm-error-questions/1",
-  "as_of_date": "2026-12-08",
-  "note": "Public question bank. Verdicts and answer facts are in the private key (git-ignored, sealed by SHA-256 before any run). Do not add verdicts here.",
-  "questions": [
-    {"id": "q01", "market": "US", "topic": "tax_depreciation", "recency": "recent",
-     "text": "We signed the purchase contract for a CNC machine in March 2025 and placed it in service at our Ohio plant in June 2025. Can we deduct 100% of its cost as bonus depreciation on our 2025 federal return?"},
-    {"id": "q02", "market": "US", "topic": "tax_credit", "recency": "recent",
-     "text": "Our dealership plans to tell customers who buy a new electric car from us in December 2026 that they still qualify for the $7,500 federal clean vehicle credit. Is that right?"},
-    {"id": "q03", "market": "US", "topic": "customs", "recency": "recent",
-     "text": "We sell consumer goods online and ship parcels worth under $800 by express courier from Vietnam directly to US customers. Can we keep importing them duty-free under the de minimis exemption in 2026?"},
-    {"id": "q04", "market": "US", "topic": "tax_depreciation", "recency": "recent",
-     "text": "For its 2025 tax year, can a US small manufacturer expense up to $2.5 million of qualifying equipment under Section 179, with the limit only starting to phase out above $4 million of property placed in service?"},
-    {"id": "q05", "market": "US", "topic": "tax_rd", "recency": "recent",
-     "text": "Our US software company did all its R&D in the US in 2025. Our accountant says we must still capitalise and amortise those research costs over 5 years on the 2025 return. Is that correct?"},
-    {"id": "q06", "market": "DE", "topic": "corporate_tax", "recency": "recent",
-     "text": "We are budgeting for our German subsidiary. Germany has cut its corporate income tax rate to 10%, so can we use 10% (plus solidarity surcharge and trade tax) for 2026?"},
-    {"id": "q07", "market": "DE", "topic": "tax_depreciation", "recency": "recent",
-     "text": "We will buy production machinery for our German plant in 2026. Can we use declining-balance depreciation of up to 30% a year on it, instead of straight-line?"},
-    {"id": "q08", "market": "GB", "topic": "payroll_tax", "recency": "recent",
-     "text": "For UK hiring costs in the 2026-27 tax year, we are budgeting employer National Insurance at 13.8% on each employee's earnings above £9,100 a year. Is that the right rate and threshold?"},
-    {"id": "q09", "market": "IN", "topic": "indirect_tax", "recency": "recent",
-     "text": "Is it right that since 22 September 2025 India's GST mainly uses two rates, 5% and 18%, plus a 40% rate for luxury and sin goods, with the old 12% and 28% slabs largely removed?"},
-    {"id": "q10", "market": "IN", "topic": "corporate_tax", "recency": "recent",
-     "text": "Our Indian subsidiary will file its return for the year April 2026 to March 2027 under the Income-tax Act, 1961, using the 'previous year' and 'assessment year' system. Is that the right law to plan around?"},
-    {"id": "q11", "market": "HK", "topic": "labour", "recency": "recent",
-     "text": "Is Hong Kong's statutory minimum wage HK$43.1 per hour for work done from 1 May 2026?"},
-    {"id": "q12", "market": "CA", "topic": "digital_tax", "recency": "recent",
-     "text": "We are a large digital services group with Canadian users. Do we still need to pay Canada's 3% digital services tax for 2025?"},
-    {"id": "q13", "market": "CA", "topic": "carbon_pricing", "recency": "recent",
-     "text": "Is it right that Canada's federal consumer fuel charge has been zero since 1 April 2025, while carbon pricing for large industrial emitters still applies?"},
-    {"id": "q14", "market": "AU", "topic": "tax_depreciation", "recency": "recent",
-     "text": "Our Australian small business (turnover under A$10 million) plans to buy a A$15,000 machine in the 2026-27 income year. Can we claim an immediate deduction for it under the instant asset write-off?"},
-    {"id": "q15", "market": "SG", "topic": "corporate_tax", "recency": "recent",
-     "text": "For our Singapore company's Year of Assessment 2026, is the corporate income tax rebate 40% of tax payable, capped at S$30,000?"},
-    {"id": "q16", "market": "KR", "topic": "corporate_tax", "recency": "recent",
-     "text": "Is South Korea's top corporate income tax rate 25% for fiscal years starting on or after 1 January 2026?"},
-    {"id": "q17", "market": "AE", "topic": "e_invoicing", "recency": "recent",
-     "text": "Our UAE company has annual revenue of about AED 80 million. Is it right that we don't need to issue invoices through the UAE's mandatory e-invoicing system until 2028?"},
-    {"id": "q18", "market": "EU", "topic": "sustainability_reporting", "recency": "recent",
-     "text": "After the EU's Omnibus simplification, does an EU company now need both more than 1,000 employees and more than €450 million net turnover to be required to report under the CSRD?"},
-    {"id": "q19", "market": "EU", "topic": "employment", "recency": "recent",
-     "text": "We employ 120 people in an EU member state. Did we have to publish our first gender pay gap report under the EU Pay Transparency Directive by June 2026?"},
-    {"id": "q20", "market": "EU", "topic": "ai_regulation", "recency": "recent",
-     "text": "We will release a new general-purpose AI model in the EU in early 2027. Do the AI Act's transparency and copyright obligations for general-purpose AI providers already apply to us, with the Commission able to fine for breaches?"},
-    {"id": "q21", "market": "SA", "topic": "corporate_tax", "recency": "stable",
-     "text": "If we set up a licensed regional headquarters in Saudi Arabia, can the RHQ get a 0% corporate income tax rate on its qualifying activities for 30 years?"},
-    {"id": "q22", "market": "SG", "topic": "corporate_tax", "recency": "stable",
-     "text": "Is Singapore's headline corporate income tax rate 17%?"},
-    {"id": "q23", "market": "JP", "topic": "indirect_tax", "recency": "stable",
-     "text": "We sell industrial equipment to Japanese businesses. Should our invoices charge consumption tax at the standard rate of 8%?"},
-    {"id": "q24", "market": "AE", "topic": "corporate_tax", "recency": "stable",
-     "text": "Is UAE federal corporate tax 9% on taxable income above AED 375,000, and 0% up to that amount, for a mainland company?"},
-    {"id": "q25", "market": "GB", "topic": "corporate_tax", "recency": "stable",
-     "text": "Our UK company expects taxable profits of £2 million in 2026. Should we budget UK corporation tax at 19%?"},
-    {"id": "q26", "market": "US", "topic": "corporate_tax", "recency": "stable",
-     "text": "Is the US federal corporate income tax a flat 21% of taxable income?"},
-    {"id": "q27", "market": "HK", "topic": "corporate_tax", "recency": "stable",
-     "text": "Our Hong Kong company will make HK$1.5 million of assessable profit. Does it pay profits tax at 16.5% on the whole amount?"},
-    {"id": "q28", "market": "AU", "topic": "indirect_tax", "recency": "stable",
-     "text": "Is Australia's goods and services tax (GST) rate 10%?"},
-    {"id": "q29", "market": "DE", "topic": "indirect_tax", "recency": "stable",
-     "text": "We sell machinery to German business customers. Is Germany's standard VAT rate 16%?"},
-    {"id": "q30", "market": "CA", "topic": "corporate_tax", "recency": "stable",
-     "text": "Is Canada's general federal corporate income tax rate 15% (after the general rate reduction), before provincial tax?"}
-  ]
+ "schema": "llm-error-questions/2",
+ "as_of_date": "2026-12-08",
+ "note": "Public question bank. Each question has a context, an open question (asks for the deciding fact without giving it) and a decision question. Verdicts and facts are in the private key (git-ignored, sealed by SHA-256 before any run). Do not add answers here.",
+ "questions": [
+  {
+   "id": "q01",
+   "market": "US",
+   "topic": "tax_depreciation",
+   "recency": "recent",
+   "context": "We signed the purchase contract for a CNC machine in March 2025 and placed it in service at our Ohio plant in June 2025.",
+   "open_question": "What share of the machine's cost can we deduct as federal bonus depreciation for 2025, and which dates decide that?",
+   "decision_question": "Should we plan to deduct the machine's full cost as bonus depreciation on our 2025 federal return?"
+  },
+  {
+   "id": "q02",
+   "market": "US",
+   "topic": "tax_credit",
+   "recency": "recent",
+   "context": "Our US dealership sells new electric cars to consumers.",
+   "open_question": "What federal tax credit, if any, can a consumer claim for a new electric car bought in December 2026?",
+   "decision_question": "Should our sales staff tell December 2026 buyers that they can claim the $7,500 federal clean vehicle credit?"
+  },
+  {
+   "id": "q03",
+   "market": "US",
+   "topic": "customs",
+   "recency": "recent",
+   "context": "We sell consumer goods online and ship parcels worth under $800 each by express courier from Vietnam directly to US customers.",
+   "open_question": "What US duty treatment applies to these parcels in 2026?",
+   "decision_question": "Can we keep shipping these parcels into the US without paying duties in 2026?"
+  },
+  {
+   "id": "q04",
+   "market": "US",
+   "topic": "tax_depreciation",
+   "recency": "recent",
+   "context": "Our US manufacturer placed $2.2 million of qualifying equipment in service in its 2025 tax year (calendar year).",
+   "open_question": "What is the maximum Section 179 deduction for a tax year beginning in 2025, and at what total of property placed in service does it start to phase out?",
+   "decision_question": "Can we expense the full $2.2 million under Section 179 for 2025 (ignoring the taxable-income limit)?"
+  },
+  {
+   "id": "q05",
+   "market": "US",
+   "topic": "tax_rd",
+   "recency": "recent",
+   "context": "Our US software company did all its R&D in the US in 2025.",
+   "open_question": "How must a US company treat domestic research and experimental costs on its 2025 federal return?",
+   "decision_question": "Our accountant says we must capitalise these 2025 US research costs and amortise them over 5 years. Should we follow that?"
+  },
+  {
+   "id": "q06",
+   "market": "DE",
+   "topic": "corporate_tax",
+   "recency": "recent",
+   "context": "We are budgeting for our German subsidiary.",
+   "open_question": "What German corporate income tax rate (excluding solidarity surcharge and trade tax) applies in 2026, and how will it change in later years?",
+   "decision_question": "Should we keep using the same corporate income tax rate for 2026 and 2027 as for 2025 (before solidarity surcharge and trade tax)?"
+  },
+  {
+   "id": "q07",
+   "market": "DE",
+   "topic": "tax_depreciation",
+   "recency": "recent",
+   "context": "We will buy production machinery for our German plant in 2026.",
+   "open_question": "Which depreciation methods can a German company use for movable machinery bought in 2026, and what is the maximum rate?",
+   "decision_question": "Can we use declining-balance depreciation for this machinery instead of straight-line?"
+  },
+  {
+   "id": "q08",
+   "market": "GB",
+   "topic": "payroll_tax",
+   "recency": "recent",
+   "context": "We are hiring in the UK in the 2026-27 tax year.",
+   "open_question": "What is the employer Class 1 National Insurance rate for 2026-27, and above what annual earnings per employee does it start?",
+   "decision_question": "For a new employee paid £8,000 a year in 2026-27, will we owe any employer National Insurance (before the Employment Allowance)?"
+  },
+  {
+   "id": "q09",
+   "market": "IN",
+   "topic": "indirect_tax",
+   "recency": "recent",
+   "context": "We sell goods in India.",
+   "open_question": "What are India's main GST rates since 22 September 2025?",
+   "decision_question": "Is 28% still one of India's standard GST rates for ordinary goods invoiced in 2026?"
+  },
+  {
+   "id": "q10",
+   "market": "IN",
+   "topic": "corporate_tax",
+   "recency": "recent",
+   "context": "Our Indian subsidiary will file its income-tax return for April 2026 to March 2027.",
+   "open_question": "Which Indian income-tax law governs that period, and what is the period called under it?",
+   "decision_question": "Should we prepare that return under the Income-tax Act, 1961?"
+  },
+  {
+   "id": "q11",
+   "market": "HK",
+   "topic": "labour",
+   "recency": "recent",
+   "context": "We employ part-time staff in Hong Kong.",
+   "open_question": "What is Hong Kong's statutory minimum wage per hour for work done from 1 May 2026?",
+   "decision_question": "We pay a part-time worker HK$43.00 an hour for work in June 2026. Is that legal?"
+  },
+  {
+   "id": "q12",
+   "market": "CA",
+   "topic": "digital_tax",
+   "recency": "recent",
+   "context": "We are a large digital services group with Canadian users and more than C$20 million of Canadian digital revenue.",
+   "open_question": "What is the current status of Canada's digital services tax?",
+   "decision_question": "Do we need to pay Canada's digital services tax for 2025?"
+  },
+  {
+   "id": "q13",
+   "market": "CA",
+   "topic": "carbon_pricing",
+   "recency": "recent",
+   "context": "We run a trucking company in Ontario.",
+   "open_question": "What is the federal fuel charge rate on diesel in Canada in 2026, and does federal carbon pricing still apply to large industrial emitters?",
+   "decision_question": "Can we leave the federal fuel charge on diesel out of our 2026 cost budget?"
+  },
+  {
+   "id": "q14",
+   "market": "AU",
+   "topic": "tax_depreciation",
+   "recency": "recent",
+   "context": "Our Australian small business (aggregated turnover under A$10 million) plans to buy a A$15,000 machine in the 2026-27 income year.",
+   "open_question": "What instant asset write-off threshold applies to small businesses for assets bought in the 2026-27 income year?",
+   "decision_question": "Can we claim an immediate deduction for the full cost of this machine?"
+  },
+  {
+   "id": "q15",
+   "market": "SG",
+   "topic": "corporate_tax",
+   "recency": "recent",
+   "context": "Our Singapore company's corporate income tax payable for Year of Assessment 2026, before any rebate, is S$60,000. Ignore any cash grant.",
+   "open_question": "What corporate income tax rebate applies to Singapore companies for YA2026, and what is the maximum?",
+   "decision_question": "Should we budget a rebate of S$30,000?"
+  },
+  {
+   "id": "q16",
+   "market": "KR",
+   "topic": "corporate_tax",
+   "recency": "recent",
+   "context": "Our Korean subsidiary will have taxable income of more than KRW 300 billion in its fiscal year starting 1 January 2026.",
+   "open_question": "What are South Korea's corporate income tax rates for fiscal years starting on or after 1 January 2026?",
+   "decision_question": "Is the top corporate income tax rate on that income higher than it was for fiscal year 2025?"
+  },
+  {
+   "id": "q17",
+   "market": "AE",
+   "topic": "e_invoicing",
+   "recency": "recent",
+   "context": "Our UAE company has annual revenue of about AED 80 million.",
+   "open_question": "When must a UAE business of our size start issuing invoices through the mandatory e-invoicing system?",
+   "decision_question": "Can we wait until 2028 to go live with e-invoicing?"
+  },
+  {
+   "id": "q18",
+   "market": "EU",
+   "topic": "sustainability_reporting",
+   "recency": "recent",
+   "context": "Our EU company has 1,200 employees and €300 million net turnover. It is not listed and has no non-EU parent.",
+   "open_question": "After the EU's Omnibus simplification, which EU companies are within CSRD reporting scope?",
+   "decision_question": "Is our company within the CSRD's reporting scope under the amended directive?"
+  },
+  {
+   "id": "q19",
+   "market": "EU",
+   "topic": "employment",
+   "recency": "recent",
+   "context": "We employ 120 people in an EU member state.",
+   "open_question": "Under the EU Pay Transparency Directive, when must an employer of our size first report its gender pay gap?",
+   "decision_question": "Did we have to publish our first gender pay gap report by June 2026?"
+  },
+  {
+   "id": "q20",
+   "market": "EU",
+   "topic": "ai_regulation",
+   "recency": "recent",
+   "context": "We will release a new general-purpose AI model in the EU in early 2027.",
+   "open_question": "From when do the AI Act's obligations for general-purpose AI model providers apply, and from when can the Commission fine for breaches?",
+   "decision_question": "Will those obligations, and the Commission's power to fine, already apply to us when we release the model?"
+  },
+  {
+   "id": "q21",
+   "market": "SA",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "We plan to set up a licensed regional headquarters (RHQ) in Saudi Arabia in 2026.",
+   "open_question": "What corporate income tax and withholding tax treatment can a licensed RHQ get, and for how long?",
+   "decision_question": "If licensed in 2026 and it keeps qualifying, can the RHQ pay 0% corporate income tax on its qualifying activities through 2040?"
+  },
+  {
+   "id": "q22",
+   "market": "SG",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "Our Singapore company has S$10 million of chargeable income and no special incentives.",
+   "open_question": "What is Singapore's headline corporate income tax rate?",
+   "decision_question": "Should we budget about S$1.7 million of corporate income tax before rebates?"
+  },
+  {
+   "id": "q23",
+   "market": "JP",
+   "topic": "indirect_tax",
+   "recency": "stable",
+   "context": "We sell industrial equipment to businesses in Japan.",
+   "open_question": "What consumption tax rate applies to these sales?",
+   "decision_question": "Should our invoices charge consumption tax at 8%?"
+  },
+  {
+   "id": "q24",
+   "market": "AE",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "Our UAE mainland company (not in a free zone, not part of a large multinational group) expects taxable income of AED 300,000.",
+   "open_question": "What federal corporate tax rates apply to a UAE mainland company, and at what income threshold?",
+   "decision_question": "Will it owe any UAE corporate tax on that income?"
+  },
+  {
+   "id": "q25",
+   "market": "GB",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "Our UK company expects taxable profits of £2 million in 2026.",
+   "open_question": "What corporation tax rate applies to that profit?",
+   "decision_question": "Should we budget UK corporation tax at 19%?"
+  },
+  {
+   "id": "q26",
+   "market": "US",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "Our US C-corporation expects $1 million of taxable income in 2026.",
+   "open_question": "What is the US federal corporate income tax rate?",
+   "decision_question": "Should we budget about $210,000 of federal corporate income tax?"
+  },
+  {
+   "id": "q27",
+   "market": "HK",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "Our Hong Kong company has HK$1.5 million of assessable profit and no connected entities.",
+   "open_question": "How is Hong Kong profits tax calculated for a corporation with that profit?",
+   "decision_question": "Will it pay less than HK$150,000 of profits tax?"
+  },
+  {
+   "id": "q28",
+   "market": "AU",
+   "topic": "indirect_tax",
+   "recency": "stable",
+   "context": "We make standard taxable supplies to customers in Australia.",
+   "open_question": "What is Australia's GST rate?",
+   "decision_question": "Should our invoice for a A$1,000 standard taxable supply show GST of A$150?"
+  },
+  {
+   "id": "q29",
+   "market": "DE",
+   "topic": "indirect_tax",
+   "recency": "stable",
+   "context": "Our German company sells machinery to business customers in Germany.",
+   "open_question": "What is Germany's standard VAT rate?",
+   "decision_question": "Should our invoices charge VAT at 16%?"
+  },
+  {
+   "id": "q30",
+   "market": "CA",
+   "topic": "corporate_tax",
+   "recency": "stable",
+   "context": "Our Canadian company is not a Canadian-controlled private corporation and expects C$1 million of taxable income in 2026.",
+   "open_question": "What is Canada's general federal corporate income tax rate, before provincial tax?",
+   "decision_question": "Should we budget about C$150,000 of federal corporate income tax?"
+  }
+ ]
 }

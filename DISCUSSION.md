@@ -361,9 +361,9 @@ The public archive contains the audit, pilot results, raw live-search replies an
 
 **What.** A preregistered, owner-run measurement with no code and no paid reviewers, so it does not reopen the work closed in §10.3:
 
-- 30 yes/no business-decision questions across 12 markets and the EU: 20 on 2025–26 rule changes, 10 stable controls; 16 "yes" and 14 "no" verdicts.
+- 30 business-decision questions across 12 markets and the EU: 20 on 2025–26 rule changes, 10 stable controls. Each asks first for the deciding fact (without giving it), then for a yes/no decision; 15 "yes" and 15 "no" verdicts.
 - ChatGPT, Claude and Gemini consumer apps with web search: 90 answers, plus 60 repeats for consistency.
-- Headline: the share of answers with a wrong verdict or a wrong decisive fact.
+- Headline: the share of answers that state the deciding fact wrongly or leave it out; wrong verdicts are a secondary measure, because a guess gets half of them right.
 - Fixed decision rule: below 10% stop; 10–20% unclear; 20% or more the pitch is credible.
 - The answer key is private and git-ignored. It is sealed by SHA-256 before the first run, after the owner checks every item against its official source.
 

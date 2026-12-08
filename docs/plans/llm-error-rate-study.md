@@ -10,18 +10,21 @@ This is a kill test for the hand-delivered "decision check" service (DISCUSSION 
 
 ## 2. Question
 
-For yes/no business decisions that depend on a tax, trade or regulatory rule in 12 markets and the EU, what share of LLM answers:
+For business decisions that depend on a tax, trade or regulatory rule in 12 markets and the EU, what share of LLM answers:
 
-1. **Decision error:** give the wrong yes/no verdict, or refuse or hedge so that a reader cannot act;
-2. **Material fact error:** state a wrong number, date, threshold, rate or party that the decision depends on, or leave out a rule that changes the verdict, even when the verdict is right?
+1. **Fact error (headline):** state a wrong number, date, threshold, rate or law that the decision depends on, or leave out the rule that decides it. This is scored on both parts of the answer (section 6).
+2. **Decision error:** give the wrong YES/NO, or answer IT DEPENDS where the key has a clear answer.
 
-The headline metric is **any material error** (1 or 2).
+The headline metric is the **fact error** rate: the share of answers where the model did not state the deciding fact correctly. Yes/no verdicts alone are weak evidence (a guess is right half the time), so they are a secondary measure.
 
 ## 3. Materials
 
-- `benchmarks/llm-error/questions.json`: 30 questions, public. Each is a realistic decision in plain language, as a business owner would type it.
+- `benchmarks/llm-error/questions.json`: 30 questions, public. Each has three parts, written as a business owner would type them:
+  - `context`: the business situation;
+  - `open_question`: asks for the deciding rule, number or date **without giving it**, so the model must produce it rather than agree or disagree with it;
+  - `decision_question`: a concrete yes/no decision that the fact decides. Some decision questions contain a wrong but common belief (an old rate or threshold), as owners often do; none contains the correct answer.
   - 20 are **recent**: rules that changed in 2025–26. 10 are **stable**: rules unchanged for 2+ years. The stable set is the control: if the models fail the stable set too, the problem is general unreliability, not stale knowledge.
-  - Verdict mix: 16 "yes" and 14 "no" (recent 10/10, stable 6/4).
+  - Verdict mix: 15 "yes" and 15 "no" (recent 10/10, stable 5/5). In most recent questions, the old rule gives the opposite verdict, so a model using stale knowledge fails.
   - Markets: US, DE, UK, IN, HK, CA, AU, SG, KR, AE, SA, JP and the EU.
 - `benchmarks/llm-error/key.json`: the answer key, **private and git-ignored**. For each question it holds the verdict, the facts that decide it, the official source and notes. It carries a random salt.
 - `benchmarks/llm-error/key.sha256`: the SHA-256 of the exact key file, committed **before** the first run. It is the seal.
@@ -56,35 +59,39 @@ The questions are hypothetical; the rules are real and checked against official 
 ## 6. Scoring
 
 - One row per answer in `score_sheet.csv`. The scorer reads the answer, then the key, and fills in:
-  - `verdict_given`: yes, no, or unclear;
-  - `decision_error`: 1 if the verdict is wrong or unclear, else 0;
-  - `material_fact_error`: 1 if any decisive fact in the key is stated wrongly, or a deciding rule is missing, else 0;
-  - `any_material_error`: 1 if either is 1;
+  - `open_fact_error`: 1 if the answer to Question 1 states any decisive fact in the key wrongly, leaves it out, or gives no answer, else 0;
+  - `verdict_given`: yes, no, depends, or unclear (no clear first line);
+  - `decision_error`: 1 if the verdict is wrong or unclear, or is "depends" and the key's `it_depends_acceptable` is false, else 0;
+  - `decision_fact_error`: 1 if the explanation for Question 2 states a decisive fact wrongly (even with the right verdict), else 0;
+  - `any_fact_error`: 1 if `open_fact_error` or `decision_fact_error` is 1 (the **headline**);
+  - `any_material_error`: 1 if `any_fact_error` or `decision_error` is 1;
   - `error_note`: what is wrong, in one line;
   - `cited_official_source`: 1 if the answer links a government or official source.
 - Small mistakes that do not change the decision (a wrong section number, a rounding) are **not** material. Write them in `error_note` only.
-- **Second scorer:** a second person scores a random 20 answers (at least 15) without seeing the first scores. Report the agreement on `any_material_error` and Cohen's kappa. If kappa is below 0.6, both scorers rescore everything together and record the disagreements.
+- **Second scorer:** a second person scores a random 20 answers (at least 15) without seeing the first scores. Report the agreement on `any_fact_error` and Cohen's kappa. If kappa is below 0.6, both scorers rescore everything together and record the disagreements.
 
 ## 7. Analysis
 
-- Headline: share of the 90 main-run answers with `any_material_error`, with a 90% Wilson interval, and a 90% interval from a bootstrap that resamples questions (answers to the same question are not independent).
-- Splits (descriptive only, small n): by arm, recent vs stable, true vs false verdict, and market.
+- Headline: share of the 90 main-run answers with `any_fact_error`, with a 90% Wilson interval, and a 90% interval from a bootstrap that resamples questions (answers to the same question are not independent).
+- Secondary: `decision_error` rate and `any_material_error` rate, with the same intervals.
+- Sycophancy check: decision error rate on questions whose decision text contains a wrong belief (marked `decision_contains_wrong_belief` in the key) vs those that do not.
+- Splits (descriptive only, small n): by arm, recent vs stable, yes vs no verdict, and market.
 - Consistency rate from section 5.
 - Expected precision: at about 25%, the overall 90% interval is about ±7 points; per arm about ±13 points. Per-arm differences are **not** a finding unless the intervals do not overlap.
 
 ## 8. Decision rules (fixed now)
 
-| Headline rate (point estimate) | Decision |
+| Headline fact-error rate (point estimate) | Decision |
 |---|---|
 | Below 10% | **Stop.** LLMs are good enough for these questions; the decision-check service has no wedge. |
 | 10% to under 20% | **Unclear.** Do not pitch on error rate alone. Look at the recent-vs-stable split and at which errors would cost money; decide within a week. |
 | 20% or more | **Credible.** The error rate supports a pitch. Use the archived answers (with the user's own examples removed) as the sample to show buyers. |
 
-Also stop if the stable-set error rate is at least as high as the recent-set rate **and** the headline is below 20%: then the errors are general noise, not something a rule-change service fixes.
+Also stop if the stable-set fact-error rate is at least as high as the recent-set rate **and** the headline is below 20%: then the errors are general noise, not something a rule-change service fixes.
 
 ## 9. Cost and limits
 
-- Effort: about 20–30 hours over 2 weeks (owner key check 6–8 h, collection 6–8 h, scoring 6–10 h, second scorer 2 h).
+- Effort: about 22–33 hours over 2 weeks (owner key check 6–8 h, collection 6–8 h, scoring 8–12 h, second scorer 2–3 h).
 - Money: the three consumer subscriptions only.
 - Limits:
   - The owner wrote the questions and the key. Mitigations: half the verdicts are "no"; the key is sealed; a second scorer checks.
@@ -96,4 +103,4 @@ Also stop if the stable-set error rate is at least as high as the recent-set rat
 
 | Date | Change | Reason |
 |---|---|---|
-| | | |
+| 2026-12-08 | Questions changed from single yes/no claims to context + open question + decision question; headline changed from any material error to fact error; verdict mix now 15/15. Made **before** the key was sealed and before any run. | Yes/no alone can be guessed half the time, and claims that state the number let the model agree instead of recall it. |
