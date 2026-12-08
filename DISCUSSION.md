@@ -354,3 +354,19 @@ Conceptually sound as a specialised vertical workflow; high risk if pitched as a
 4. **Record the open research observation.** The 40% versus 55% error despite finding relevant IRS guidance illustrates a passage- and table-level claim-verification problem. Any follow-up belongs in the separate `Biomed-main` and `cross-engine` research tracks.
 
 The public archive contains the audit, pilot results, raw live-search replies and source receipts. The full source packs, database and private key remain in the Git-ignored workspace pilot directory. [Pilot 4 archive](docs/archive/pilot4-2026-12-07/README.md)
+
+## 11. LLM error-rate study (8 December 2026)
+
+**Why.** Pilot 4 (§10) and Experiment 1 tested whether STRATOS catches errors, on 4 cases. Neither measured how often general LLMs get dated rule-change questions wrong in the first place. Pilot 4's live-search arm got all 4 verdicts right but stated one decisive number wrongly (40% instead of 55%). If such errors are rare, the hand-delivered "decision check" service has no wedge. If they are common, the archived answers become the sample to show buyers.
+
+**What.** A preregistered, owner-run measurement with no code and no paid reviewers, so it does not reopen the work closed in §10.3:
+
+- 30 yes/no business-decision questions across 12 markets and the EU: 20 on 2025–26 rule changes, 10 stable controls; 16 "yes" and 14 "no" verdicts.
+- ChatGPT, Claude and Gemini consumer apps with web search: 90 answers, plus 60 repeats for consistency.
+- Headline: the share of answers with a wrong verdict or a wrong decisive fact.
+- Fixed decision rule: below 10% stop; 10–20% unclear; 20% or more the pitch is credible.
+- The answer key is private and git-ignored. It is sealed by SHA-256 before the first run, after the owner checks every item against its official source.
+
+Protocol: [docs/plans/llm-error-rate-study.md](docs/plans/llm-error-rate-study.md). Materials: `benchmarks/llm-error/`.
+
+**Next.** The owner verifies and seals the key, then collects answers within 7 days.

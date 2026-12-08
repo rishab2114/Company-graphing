@@ -14,3 +14,9 @@ benchmarks/exp1/**/key.json
 *.sqlite-*
 *.db
 *.db-*
+
+# Private answer keys anywhere in the repo: never commit before scoring
+key.json
+**/key.json
+*.key.json
+key.json.*
